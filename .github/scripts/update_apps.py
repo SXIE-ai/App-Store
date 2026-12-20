@@ -2,9 +2,9 @@
 """Rebuild Apps.json from upstream soci-art/3uFPSync-iOS GitHub Releases.
 
 Runs inside GitHub Actions; the repo's GITHUB_TOKEN is passed via env.
-Only the `versions` array of the 3uFPSync app is replaced, all other
-metadata in Apps.json is preserved. Versions are sorted newest-first
-because LiveContainer treats versions[0] as the latest version.
+Only the `versions` array of the 3uFPSync app is replaced, while the
+icon and all other metadata in Apps.json are preserved. Versions are
+sorted newest-first because LiveContainer treats versions[0] as latest.
 """
 import json
 import os
@@ -12,6 +12,7 @@ import urllib.request
 
 UPSTREAM = "soci-art/3uFPSync-iOS"
 BUNDLE_ID = "com.sociart.fpsync"
+ICON_URL = "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 )
@@ -56,6 +57,8 @@ def main():
         data = json.load(f)
     app = next(a for a in data["apps"] if a["bundleIdentifier"] == BUNDLE_ID)
     app["versions"] = versions
+    app["iconURL"] = ICON_URL
+    data["iconURL"] = ICON_URL
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)

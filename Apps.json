@@ -36,7 +36,9 @@
           "size": 5609147,
           "localizedDescription": "## 功能\n\n- 无线自配对（iOS 27，配对码显示在 App 与灵动岛），或导入远程配对文件（RPPairing）\n- 内置回环：App 自带 packet tunnel 扩展，把 `10.7.0.1` 反射到本机 `10.7.1.1`，不依赖外部回环 App\n- 3u AirFair 授权同步：设备信息 → step2 → ATC RequestingSync/ReadyForSync → afsync.rq(.sig) → step3 → 写回 afsync.rs(.sig) → FinishedSyncingMetadata\n- 一键安装内置 LocalDevVPN（已安装时自动跳过）\n- 安装 3u/c1f2 凭证加密的 App Store 下架加密 IPA（仅限 c1f2 SINF 的包，不是任意 App Store 原始包）：自动重写 `SC_Info/*.sinf`（e3cfae50 / 00000002 / Anonymous），上传 `/PublicStaging` 并通过 InstallationProxy 安装；同 Bundle ID 已安装时自动使用 Upgrade；未加密或已解密的 IPA 不提供安装\n- 设备授权状态与上次授权时间显示，支持「重新授权」\n- 全程连续的 0–100% 安装进度与各阶段状态展示\n- 从文件 App 选择 IPA 与配对文件\n- 安装日志查看、复制与导出 txt\n\n## Features\n\n- Wireless self-pairing (iOS 27; pairing code shown in the App and in the Dynamic Island), or import a remote pairing file (RPPairing)\n- Built-in loopback: the App ships its own packet tunnel extension that reflects `10.7.0.1` to local `10.7.1.1`, with no dependency on an external loopback App\n- 3u AirFair authorization sync: device info → step2 → ATC RequestingSync/ReadyForSync → afsync.rq(.sig) → step3 → write back afsync.rs(.sig) → FinishedSyncingMetadata (skips when already authorized, with automatic re-authorization fallback)\n- One-tap installation of the built-in LocalDevVPN (automatically skipped if already installed)\n- Install App Store delisted/encrypted IPAs encrypted with 3u/c1f2 credentials (only packages with c1f2 SINF, not arbitrary original App Store packages): automatically rewrites `SC_Info/*.sinf` (e3cfae50 / 00000002 / Anonymous), uploads to `/PublicStaging` and installs via InstallationProxy; automatically uses Upgrade when the same Bundle ID is already installed; installation is not offered for unencrypted or already-decrypted IPAs\n- Device authorization status and last authorization time display, with \"Reauthorize\" support\n- Continuous 0–100% installation progress throughout, with per-stage status display\n- Pick IPAs and pairing files from the Files app\n- View, copy, and export installation logs as txt\n"
         }
-      ]
+      ],
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"
     }
-  ]
+  ],
+  "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"
 }
