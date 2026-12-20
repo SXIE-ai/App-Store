@@ -55,6 +55,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
         {
+          "version": "0.9.6",
+          "date": "2026-12-20T17:24:11Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.6/account-manager-ios-unsigned.ipa",
+          "size": 23068308,
+          "localizedDescription": "- release: v0.9.6\n- chore: update community QR labels to group 3 and author QQ/WeChat\n- chore: update community QR codes to group 3 and author QQ\n"
+        },
+        {
           "version": "0.9.5",
           "date": "2026-12-19T15:05:12Z",
           "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.5/account-manager-ios-unsigned.ipa",
