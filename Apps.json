@@ -9,6 +9,13 @@
       "developerName": "soci-art",
       "versions": [
         {
+          "version": "1.0.4",
+          "date": "2026-12-20T10:29:43Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.4/3uFPSync-iOS-1.0.4-unsigned.ipa",
+          "size": 5957882,
+          "localizedDescription": "## 新增\n\n- 补全日志、状态/错误信息、隧道名称与 Live Activity（灵动岛/锁屏）的本地化文案，覆盖 6 种语言（含阿拉伯语）\n- 本地化文案扩展到 473 个 key × 6 种语言（zh-Hant / en / ja / ko / es / ar），全部通过占位符一致性检查\n- Live Activity 标题跟随 App 内当前语言（由主 App 传入）\n- 配对类型显示名称本地化（`PairingKind.displayName`，内部 rawValue 不变）\n- `L10n.swift` 移到 `Shared/`，主 App、小组件与回环扩展共用同一份语言表\n\n## 改进\n\n- CI 的 L10n 检查扩展到全部 473 个 key；IPA 测试改为用 `L()` key 断言\n- 合并贡献者 hfip 的 PR #4，并已在 iOS 27.0.1 实机验证阿拉伯语布局与文案\n- 中文（zh-Hans）显示保持原样\n\n## Added\n\n- Localized the remaining log lines, status/error messages, tunnel name and Live Activity (Dynamic Island / Lock Screen) strings into all 6 supported languages (including Arabic)\n- Expanded the localization table to 473 keys × 6 languages (zh-Hant / en / ja / ko / es / ar), with placeholder parity checked\n- The Live Activity title now follows the in-app language (passed from the main app)\n- Localized pairing type display names (`PairingKind.displayName`; raw values unchanged)\n- Moved `L10n.swift` into `Shared/` so the app, widgets and tunnel extension share one language table\n\n## Changed\n\n- CI L10n check now covers all 473 keys; IPA tests assert via `L()` keys\n- Merged contributor hfip's PR #4, verified on a real iPhone running iOS 27.0.1 (Arabic layout and strings)\n- Simplified Chinese (zh-Hans) display is unchanged\n\n## 安装说明\n\n- 附件 `3uFPSync-iOS-1.0.4-unsigned.ipa` 是未签名 IPA，安装前需自行重签名并注入：\n  - 主 App：`FPSync.entitlements`\n  - `PlugIns/FPSyncTunnel.appex`：`FPSyncTunnel.entitlements`\n- IPA SHA-256：`4529316a5920129df45d3d4ea7620e5fe3fe06ef9282207ea4014ac9a8ccd5af`\n"
+        },
+        {
           "version": "1.0.3",
           "date": "2026-12-20T08:33:12Z",
           "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.3/3uFPSync-iOS-1.0.3-unsigned.ipa",
@@ -38,6 +45,177 @@
         }
       ],
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"
+    },
+    {
+      "name": "叠号",
+      "bundleIdentifier": "com.ldjx.accountmanager",
+      "developerName": "ldjx7",
+      "subtitle": "AI 助手多账号隔离与多智能体群聊",
+      "localizedDescription": "基于 Tauri 2 构建的跨平台 AI 助手多账号隔离、多智能体群聊编排与本地/远程电脑操控工作台。支持 Muse、Hark、Cue、小豆、ChatGPT·Dot 等多平台账号隔离与原生协议直连、端到端加密多端同步、代理池与 iOS 内置 sing-box。安装后应用名称为「叠号」。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
+      "versions": [
+        {
+          "version": "0.9.5",
+          "date": "2026-12-19T15:05:12Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.5/account-manager-ios-unsigned.ipa",
+          "size": 22652906,
+          "localizedDescription": "- release: v0.9.5\n"
+        },
+        {
+          "version": "0.9.4",
+          "date": "2026-12-18T07:01:59Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.4/account-manager-ios-unsigned.ipa",
+          "size": 23500870,
+          "localizedDescription": "- fix(android): convert Array<String> to List<String> for LegacyCookieVault\n- release: v0.9.4\n"
+        },
+        {
+          "version": "0.9.3",
+          "date": "2026-12-18T04:38:01Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.3/account-manager-ios-unsigned.ipa",
+          "size": 17250283,
+          "localizedDescription": "- release: v0.9.3\n"
+        },
+        {
+          "version": "0.9.2",
+          "date": "2026-12-18T03:34:48Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.2/account-manager-ios-unsigned.ipa",
+          "size": 17249358,
+          "localizedDescription": "- release: v0.9.2\n"
+        },
+        {
+          "version": "0.9.1",
+          "date": "2026-12-17T11:27:21Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.1/account-manager-ios-unsigned.ipa",
+          "size": 23949318,
+          "localizedDescription": "- release: v0.9.1\n"
+        },
+        {
+          "version": "0.9.0",
+          "date": "2026-12-16T16:07:56Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.0/account-manager-ios-unsigned.ipa",
+          "size": 23081000,
+          "localizedDescription": "- ci(android): pass --min-sdk-version 23 to apksigner verify for v1+v2+v3 check\n- feat: release v0.9.0 with doc extraction, protocol/group chat fixes, and Pro extension hooks\n"
+        },
+        {
+          "version": "0.8.0",
+          "date": "2026-12-14T14:46:38Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.8.0/account-manager-ios-unsigned.ipa",
+          "size": 21670077,
+          "localizedDescription": "- feat(mobile): apply Liquid Glass UI with floating capsules and bottom sheets\n- fix(android): remove duplicate JSONObject import in AccountWebActivity\n- feat: release v0.8.0 with Liquid Glass UI, SQLite storage, and extension overlay\n"
+        },
+        {
+          "version": "0.7.0",
+          "date": "2026-12-10T10:45:01Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.7.0/account-manager-ios-unsigned.ipa",
+          "size": 19547884,
+          "localizedDescription": "- chore(release): v0.7.0 — built-in brain, local & remote computer use, MCP bridge, group chat & proxy pool upgrades\n"
+        },
+        {
+          "version": "0.6.2",
+          "date": "2026-12-09T11:29:34Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.6.2/account-manager-ios-unsigned.ipa",
+          "size": 19411280,
+          "localizedDescription": "- chore(release): v0.6.2 — mobile sing-box, IPv6, custom sorting, HTTPS proxy, and group chat fixes\n- fix: upgrade sync-server Docker rust base image and complete self-hosted sync EN translations\n"
+        },
+        {
+          "version": "0.6.1",
+          "date": "2026-12-08T10:20:42Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.6.1/account-manager-ios-unsigned.ipa",
+          "size": 11537277,
+          "localizedDescription": "- release: v0.6.1 新增自建零知识 WebSocket 实时同步与加密媒体互通（Docker GHCR + CF 一键部署），修复 Android 群聊 Muse 自动审批与逐级返回，精简云同步界面\n"
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-08T03:06:40Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.6.0/account-manager-ios-unsigned.ipa",
+          "size": 11158962,
+          "localizedDescription": "- release: v0.6.0 新增浏览器伴侣扩展与热更新多语言、代理池云同步与动态轮换 IP、全局笔记本与外部消息通道，优化桌面设置弹窗与 iOS 全屏适配\n- chore: update wechat community qr\n"
+        },
+        {
+          "version": "0.5.1",
+          "date": "2026-12-05T14:17:36Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.5.1/account-manager-ios-unsigned.ipa",
+          "size": 9020623,
+          "localizedDescription": "- release: v0.5.1 新增多后端零信任云同步与失效账号删除入口，完善全端国际化，移除 Hark 亮色模式 Hook 并默认关闭同代理仅保活\n"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-12-04T09:12:20Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.5.0/account-manager-ios-unsigned.ipa",
+          "size": 8927760,
+          "localizedDescription": "- release: v0.5.0 新增 ChatGPT Dot、Cue 多角色、字体缩放、内置提示音与左侧额度展示，修复多角色串聊天记录\n"
+        },
+        {
+          "version": "0.4.2",
+          "date": "2026-12-03T16:06:45Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.4.2/account-manager-ios-unsigned.ipa",
+          "size": 8346313,
+          "localizedDescription": "- release: v0.4.2 支持中英文界面切换\n"
+        },
+        {
+          "version": "0.4.1",
+          "date": "2026-12-03T09:58:58Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.4.1/account-manager-ios-unsigned.ipa",
+          "size": 8314766,
+          "localizedDescription": "- release: v0.4.1 代理池订阅测速与绕过TUN、消息平台筛选，修复Windows切号卡顿、Muse误登出、弹窗下载与iPhone横屏适配\n"
+        },
+        {
+          "version": "0.4.0",
+          "date": "2026-12-02T10:24:57Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.4.0/account-manager-ios-unsigned.ipa",
+          "size": 7527852,
+          "localizedDescription": "- release: v0.4.0 新增小豆与桌面左侧栏独立折叠缩放，修复 Muse 远端画面、Cue 漏消息与移动端麦克风权限\n"
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-01T10:40:26Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.3.0/account-manager-ios-unsigned.ipa",
+          "size": 6946906,
+          "localizedDescription": "- ci: build macOS DMG directly with retry to avoid hdiutil busy\n- release: v0.3.0\n- docs: add per-account proxy configuration guide and screenshots\n"
+        },
+        {
+          "version": "0.2.4",
+          "date": "2026-11-27T07:57:27Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.2.4/account-manager-ios-unsigned.ipa",
+          "size": 3186918,
+          "localizedDescription": "- chore: bump version to v0.2.4\n- feat: support selecting specific accounts for sync and export\n"
+        },
+        {
+          "version": "0.2.3",
+          "date": "2026-11-27T07:32:23Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.2.3/account-manager-ios-unsigned.ipa",
+          "size": 3172337,
+          "localizedDescription": "- fix: v0.2.3 allow Meta CAPTCHA iframe hosts on desktop\n"
+        },
+        {
+          "version": "0.2.2",
+          "date": "2026-11-27T07:05:39Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.2.2/account-manager-ios-unsigned.ipa",
+          "size": 3172348,
+          "localizedDescription": "- fix: v0.2.2 prevent desktop OTP login refresh and add optional proxy sync toggle\n- docs: update README for v0.2.1 WebDAV sync\n"
+        },
+        {
+          "version": "0.2.1",
+          "date": "2026-11-27T02:22:19Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.2.1/account-manager-ios-unsigned.ipa",
+          "size": 3172592,
+          "localizedDescription": "- feat: v0.2.1 fix iOS login refresh loop and add cross-platform WebDAV encrypted sync\n- docs: update README for v0.2.0 iOS, E2E sync, and keep-alive settings\n"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-11-26T07:31:15Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.2.0/account-manager-ios-unsigned.ipa",
+          "size": 3117244,
+          "localizedDescription": "- feat: v0.2.0 multi-device encrypted sync, QR scan, CF relay, and configurable proxy keep-alive\n"
+        },
+        {
+          "version": "0.1.10",
+          "date": "2026-11-25T10:17:00Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.1.10/account-manager-ios-unsigned.ipa",
+          "size": 2810557,
+          "localizedDescription": "- 叠号 v0.1.10 新增 iOS 无签名 IPA 支持与单账号自定义时区，优化群聊评审流顺序、超长转附件、Hark 卡片展开与只读同步回复\n- docs: 补充群聊协作、Cookie 导入与自动审批使用说明及预览截图\n"
+        }
+      ]
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"

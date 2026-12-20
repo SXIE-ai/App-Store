@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
-"""Rebuild Apps.json from upstream soci-art/3uFPSync-iOS GitHub Releases.
+"""Rebuild Apps.json versions from upstream GitHub Releases.
 
 Runs inside GitHub Actions; the repo's GITHUB_TOKEN is passed via env.
-Only the `versions` array of the 3uFPSync app is replaced, while the
-icon and all other metadata in Apps.json are preserved. Versions are
-sorted newest-first because LiveContainer treats versions[0] as latest.
+For every configured app, only release assets ending in ``.ipa`` are
+collected. Versions are sorted newest-first because LiveContainer treats
+versions[0] as the latest version. Other fields in Apps.json (name,
+description, icon, etc.) are preserved.
 """
 import json
 import os
 import urllib.request
 
-UPSTREAM = "soci-art/3uFPSync-iOS"
-BUNDLE_ID = "com.sociart.fpsync"
-ICON_URL = "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"
+ICON_BASE = "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/"
+
+APPS = [
+    {
+        "upstream": "soci-art/3uFPSync-iOS",
+        "bundleIdentifier": "com.sociart.fpsync",
+        "icon": "3uFPSync.png",
+    },
+    {
+        "upstream": "ldjx7/multi-agent-account-manager",
+        "bundleIdentifier": "com.ldjx.accountmanager",
+        "icon": "diehao.png",
+    },
+]
+
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 )
@@ -32,15 +45,15 @@ def api(url):
         return json.load(resp)
 
 
-def main():
-    releases = api("https://api.github.com/repos/%s/releases?per_page=100" % UPSTREAM)
+def fetch_versions(upstream):
+    releases = api("https://api.github.com/repos/%s/releases?per_page=100" % upstream)
     versions = []
     for rel in releases:
         if rel.get("draft"):
             continue
         date = rel.get("published_at") or rel.get("created_at")
         for asset in rel.get("assets", []):
-            if not asset["name"].lower().endswith(".ipa"):
+            if not asset.get("name", "").lower().endswith(".ipa"):
                 continue
             versions.append({
                 "version": rel["tag_name"].lstrip("v"),
@@ -50,20 +63,35 @@ def main():
                 "localizedDescription": rel.get("body") or "",
             })
     versions.sort(key=lambda v: v["date"] or "", reverse=True)
-    if not versions:
-        raise SystemExit("No .ipa assets found in upstream releases")
+    return versions
 
+
+def main():
     with open(OUT, encoding="utf-8") as f:
         data = json.load(f)
-    app = next(a for a in data["apps"] if a["bundleIdentifier"] == BUNDLE_ID)
-    app["versions"] = versions
-    app["iconURL"] = ICON_URL
-    data["iconURL"] = ICON_URL
+
+    for cfg in APPS:
+        versions = fetch_versions(cfg["upstream"])
+        if not versions:
+            raise SystemExit("No .ipa assets found in upstream releases for %s" % cfg["upstream"])
+
+        app = next((a for a in data.get("apps", []) if a.get("bundleIdentifier") == cfg["bundleIdentifier"]), None)
+        if app is None:
+            app = {
+                "name": cfg["upstream"].split("/")[1],
+                "bundleIdentifier": cfg["bundleIdentifier"],
+                "developerName": cfg["upstream"].split("/")[0],
+            }
+            data.setdefault("apps", []).append(app)
+
+        app["versions"] = versions
+        app["iconURL"] = ICON_BASE + cfg["icon"]
+        print("%s latest=%s date=%s versions=%d" % (
+            cfg["bundleIdentifier"], versions[0]["version"], versions[0]["date"], len(versions)))
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print("latest=%s date=%s versions=%d" % (versions[0]["version"], versions[0]["date"], len(versions)))
 
 
 if __name__ == "__main__":
