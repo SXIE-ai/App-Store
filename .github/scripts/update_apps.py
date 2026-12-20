@@ -12,7 +12,9 @@ import urllib.request
 
 UPSTREAM = "soci-art/3uFPSync-iOS"
 BUNDLE_ID = "com.sociart.fpsync"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+)
 OUT = os.path.join(ROOT, "Apps.json")
 
 
