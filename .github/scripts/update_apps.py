@@ -24,6 +24,11 @@ APPS = [
         "bundleIdentifier": "com.ldjx.accountmanager",
         "icon": "diehao.png",
     },
+    {
+        "upstream": "linqianyi-vip/ai-tongchou",
+        "bundleIdentifier": "com.example.aigroup",
+        "icon": "aitongchou.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
