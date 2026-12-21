@@ -9,18 +9,18 @@
       "developerName": "soci-art",
       "versions": [
         {
-          "version": "1.0.5",
-          "date": "2026-12-21T12:57:07Z",
-          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.5/3uFPSync-iOS-1.0.5-unsigned.ipa",
-          "size": 5997272,
-          "localizedDescription": "## 重要变化\n\n- 3uTools 授权接口（`a1-s` / `a2-s.3u.com`）目前已不可用\n- 新增 **aid 授权通道**（`aid.aidserv.cn`），并设为默认授权服务；已在真机验证：aid 授权后可安装 c1f2 的 3uTools 加密包\n- 原 3uTools 授权保留为「设置 → 授权服务 → 3uTools（备用）」\n\n## 操作步骤\n\n### 新安装\n1. 重签名时注入附件里的 `FPSync.entitlements`（主 App）和 `FPSyncTunnel.entitlements`（`PlugIns/FPSyncTunnel.appex`），安装并打开 App\n2. 在「设置」完成配对，打开内置回环（或使用外部 LocalDevVPN）\n3. 「设置 → 授权服务」保持默认 `aid（默认）`，`aid DSID` 保持 `0`\n4. 直接安装 IPA 或 LocalDevVPN；首次会自动用 aid 授权，后续安装跳过在线授权\n\n### 从 1.0.4 升级\n1. 直接覆盖安装 1.0.5（不要抹机/恢复备份，已有授权会保留）\n2. 已授权设备安装 IPA 仍会跳过在线授权，可继续安装 c1f2 加密包\n3. 如需切换到 aid 或刷新授权：在「设置 → 授权服务」选 `aid（默认）`，再到「设置 → 设备授权」点 **重新授权**；完成后日志会显示 `aid 授权同步完成`\n4. 如果之前手动选过 `3uTools`，记得切回 `aid（默认）` 再重新授权\n\n### 授权失效时（抹机/恢复备份后）\n- 到「设置 → 设备授权」点 **重新授权**，保持 Wi-Fi 和回环连接，使用 aid 完成授权；之后再安装 IPA\n\n## 其它修复与改进\n\n- aid 请求保留设备原始 UDID，修复 GenerateRS 被服务器拒绝（`ret=false`）的问题\n- 日志新增授权服务、aid 请求路径/长度、HTTP 状态、耗时、Content-Type、session、GUID 长度、响应 `ret`/`rs` 大小、错误原因、keybag 回退原因；导出日志头部显示授权服务与 DSID\n- 错误分类与本地化：aid 请求参数无效 / 服务器拒绝请求 / 响应无效\n- 新增 ATS 例外（`aid.aidserv.cn`）\n- 本地化扩展到 494 个 key × 6 种语言；L10n 检查现在覆盖 `%lld` 等格式占位符\n- README 中英文补充 aid 授权说明\n\n## Added\n\n- Added the **aid authorization channel** (`aid.aidserv.cn`) and made it the default authorization service because the 3uTools authorization endpoints are currently unavailable; verified on a real device that c1f2-encrypted 3uTools packages install after aid authorization\n- Kept the old 3uTools authorization as \"Settings → Authorization Service → 3uTools (fallback)\"\n\n## How to Use / Upgrade\n\n- **New install**: re-sign with the attached entitlements, complete pairing, keep \"Authorization Service\" on `aid (default)` and `aid DSID` at `0`; install the IPA or LocalDevVPN as usual. The first authorization uses aid; later installs skip online authorization.\n- **Upgrade from 1.0.4**: install 1.0.5 over the old build (do not erase/restore, so existing authorization stays). To switch to aid or refresh authorization, select `aid (default)` under Settings → Authorization Service and tap **Re-authorize** under Settings → Device Authorization.\n- **After erase/restore**: tap **Re-authorize** with Wi-Fi and loopback connected; aid will rewrite the device authorization.\n\n## Fixed / Changed\n\n- aid requests now preserve the device's raw UDID, fixing GenerateRS being rejected with `ret=false`\n- Detailed diagnostics: authorization service, aid URLs/lengths, HTTP status, elapsed time, Content-Type, session, GUID length, response sizes, error details, keybag fallback reason; exported log header includes auth provider and DSID\n- Localized aid error classes and extended L10n checks to 494 keys × 6 languages, including `%lld` placeholders\n\n## 安装说明\n\n- 附件 `3uFPSync-iOS-1.0.5-unsigned.ipa` 是未签名 IPA，安装前需自行重签名并注入：\n  - 主 App：`FPSync.entitlements`\n  - `PlugIns/FPSyncTunnel.appex`：`FPSyncTunnel.entitlements`\n- IPA SHA-256：`a1daa8a148958a9494201ce5079d6cf3f0c0a3807a219e301c6f7dcc32d7718c`\n"
+          "version": "1.0.6",
+          "date": "2026-12-21T16:04:17Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.6/3uFPSync-iOS-1.0.6-unsigned.ipa",
+          "size": 6028770,
+          "localizedDescription": "## 重要说明：aid 通道只安装 aid 原生包\n\n本版按「设置 → 授权服务」把两条通道明确分开，并在安装前校验 IPA 的 SINF 类型：\n\n- **aid 模式**：只安装 **aid 原生包**——原始 App Store 加密 IPA（未解密、未重包，SINF selector 不是 c1f2 `e3cfae50 / 00000002`），且 `iTunesMetadata.plist` 里有 `DSPersonID` / `PurchaserID`（支持嵌套 `downloadInfo.accountInfo.DSPersonID`）。App 自动读取 DSID，走 aid 授权，**原样安装，不重包 SINF**。\n- **3uTools 模式**：只安装 c1f2 / 3uTools 包，继续走 c1f2 重包；3uTools 授权接口仍不可用，只保留给已授权设备。\n- 通道与包类型不匹配、混合 SINF、没有 SINF 的包会直接提示并拒绝。\n\n### 上游测试仓库和示例 IPA\n\n- aid 上游仓库：[aidserv/aid](https://github.com/aidserv/aid)\n- v2.6.1 发布包（含示例 IPA）：[aid_v2.6.1.zip](https://github.com/aidserv/aid/releases/download/v2.6.1/aid_v2.6.1.zip)\n- 示例原始加密包：\n  - `h1.0.25.ipa`（换机助手，DSID 18337962755）\n  - `tonbu11.1.0.ipa`（DSID 18337203647）\n  - `ChatGPT 1.2023.21 1.ipa`（DSID 18337203647）\n- 这些包直接导入 App，授权服务选 **aid**，DSID 留 0；App 会自动读取各自的 metadata DSID 并走 aid 授权。不要再用 3uTools 重包。\n\n### 怎么把自己的 IPA 处理成 aid 能用的包\n\n1. 在 Windows 安装 iTunes，用你的 Apple ID 登录并完成「授权此电脑」。\n2. 从 [aidserv/aid v2.7.1](https://github.com/aidserv/aid/releases/tag/v2.7.1)（或 v2.6.1 包）取出 `aid-cli.exe`，运行 `aid-cli push`，把该 Apple ID 的 SC Info 上传到 aid 服务器。\n3. 用同一个 Apple ID 在 iTunes 下载目标 App 的**原始加密 IPA**；不要解密、不要改 SINF。\n4. 导入 3uFPSync-iOS，授权服务选 **aid**，`aid DSID` 留 0，直接安装。App 会读取 IPA 的 DSID、走 aid 授权、原样安装。之后这个 IPA 就是 aid 原生包，别的设备也能装，不需要分享 Apple ID。\n\n### 哪些包不能走 aid\n\n- 3uTools 下载的 c1f2 包（SINF 是 `e3cfae50 / 00000002`）：aid 模式会提示并拒绝，请切到 3uTools 模式。\n- 已解密 / 没有 `SC_Info/*.sinf` 的 IPA。\n- 没有 `iTunesMetadata.plist` DSID、也不知道该账号 DSID 的 IPA。\n- 内置 LocalDevVPN 仍是 c1f2 包，aid 模式会拒绝；只能用于 3uTools 模式（或另外导入原始 LocalDevVPN aid 包）。\n\naid 不是通用破解：它只能让设备认得 **aid 服务端有 SC Info 的账号**对应的原始加密 IPA。3uFPSync 上游仓库：[khanhduytran0/3uFPSync](https://github.com/khanhduytran0/3uFPSync)，其 LocalDevVPN 样例属于 c1f2 路线。\n"
         },
         {
           "version": "1.0.4",
           "date": "2026-12-20T10:29:43Z",
           "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.4/3uFPSync-iOS-1.0.4-unsigned.ipa",
           "size": 5957882,
-          "localizedDescription": "## 新增\n\n- 补全日志、状态/错误信息、隧道名称与 Live Activity（灵动岛/锁屏）的本地化文案，覆盖 6 种语言（含阿拉伯语）\n- 本地化文案扩展到 473 个 key × 6 种语言（zh-Hant / en / ja / ko / es / ar），全部通过占位符一致性检查\n- Live Activity 标题跟随 App 内当前语言（由主 App 传入）\n- 配对类型显示名称本地化（`PairingKind.displayName`，内部 rawValue 不变）\n- `L10n.swift` 移到 `Shared/`，主 App、小组件与回环扩展共用同一份语言表\n\n## 改进\n\n- CI 的 L10n 检查扩展到全部 473 个 key；IPA 测试改为用 `L()` key 断言\n- 合并贡献者 hfip 的 PR #4，并已在 iOS 27.0.1 实机验证阿拉伯语布局与文案\n- 中文（zh-Hans）显示保持原样\n\n## Added\n\n- Localized the remaining log lines, status/error messages, tunnel name and Live Activity (Dynamic Island / Lock Screen) strings into all 6 supported languages (including Arabic)\n- Expanded the localization table to 473 keys × 6 languages (zh-Hant / en / ja / ko / es / ar), with placeholder parity checked\n- The Live Activity title now follows the in-app language (passed from the main app)\n- Localized pairing type display names (`PairingKind.displayName`; raw values unchanged)\n- Moved `L10n.swift` into `Shared/` so the app, widgets and tunnel extension share one language table\n\n## Changed\n\n- CI L10n check now covers all 473 keys; IPA tests assert via `L()` keys\n- Merged contributor hfip's PR #4, verified on a real iPhone running iOS 27.0.1 (Arabic layout and strings)\n- Simplified Chinese (zh-Hans) display is unchanged\n\n## 安装说明\n\n- 附件 `3uFPSync-iOS-1.0.4-unsigned.ipa` 是未签名 IPA，安装前需自行重签名并注入：\n  - 主 App：`FPSync.entitlements`\n  - `PlugIns/FPSyncTunnel.appex`：`FPSyncTunnel.entitlements`\n- IPA SHA-256：`4529316a5920129df45d3d4ea7620e5fe3fe06ef9282207ea4014ac9a8ccd5af`\n"
+          "localizedDescription": "> [!WARNING]\n> **重要说明（2026-12-21）：3uTools 授权接口已不可用。** v1.0.5 的 aid 替代方案因 keybag 账号不匹配已撤回；当前 v1.0.4 只能让**已经完成 3u 授权**的设备继续安装 c1f2 IPA，未授权设备暂时无法授权。详见 README。\n\n## 新增\n\n- 补全日志、状态/错误信息、隧道名称与 Live Activity（灵动岛/锁屏）的本地化文案，覆盖 6 种语言（含阿拉伯语）\n- 本地化文案扩展到 473 个 key × 6 种语言（zh-Hant / en / ja / ko / es / ar），全部通过占位符一致性检查\n- Live Activity 标题跟随 App 内当前语言（由主 App 传入）\n- 配对类型显示名称本地化（`PairingKind.displayName`，内部 rawValue 不变）\n- `L10n.swift` 移到 `Shared/`，主 App、小组件与回环扩展共用同一份语言表\n\n## 改进\n\n- CI 的 L10n 检查扩展到全部 473 个 key；IPA 测试改为用 `L()` key 断言\n- 合并贡献者 hfip 的 PR #4，并已在 iOS 27.0.1 实机验证阿拉伯语布局与文案\n- 中文（zh-Hans）显示保持原样\n\n## Added\n\n- Localized the remaining log lines, status/error messages, tunnel name and Live Activity (Dynamic Island / Lock Screen) strings into all 6 supported languages (including Arabic)\n- Expanded the localization table to 473 keys × 6 languages (zh-Hant / en / ja / ko / es / ar), with placeholder parity checked\n- The Live Activity title now follows the in-app language (passed from the main app)\n- Localized pairing type display names (`PairingKind.displayName`; raw values unchanged)\n- Moved `L10n.swift` into `Shared/` so the app, widgets and tunnel extension share one language table\n\n## Changed\n\n- CI L10n check now covers all 473 keys; IPA tests assert via `L()` keys\n- Merged contributor hfip's PR #4, verified on a real iPhone running iOS 27.0.1 (Arabic layout and strings)\n- Simplified Chinese (zh-Hans) display is unchanged\n\n## 安装说明\n\n- 附件 `3uFPSync-iOS-1.0.4-unsigned.ipa` 是未签名 IPA，安装前需自行重签名并注入：\n  - 主 App：`FPSync.entitlements`\n  - `PlugIns/FPSyncTunnel.appex`：`FPSyncTunnel.entitlements`\n- IPA SHA-256：`4529316a5920129df45d3d4ea7620e5fe3fe06ef9282207ea4014ac9a8ccd5af`\n"
         },
         {
           "version": "1.0.3",
@@ -61,6 +61,20 @@
       "localizedDescription": "基于 Tauri 2 构建的跨平台 AI 助手多账号隔离、多智能体群聊编排与本地/远程电脑操控工作台。支持 Muse、Hark、Cue、小豆、ChatGPT·Dot 等多平台账号隔离与原生协议直连、端到端加密多端同步、代理池与 iOS 内置 sing-box。安装后应用名称为「叠号」。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
+        {
+          "version": "0.9.10",
+          "date": "2026-12-21T15:22:42Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.10/account-manager-ios-unsigned.ipa",
+          "size": 23193269,
+          "localizedDescription": "- release: v0.9.10 修复输入焦点、Markdown死循环、后台休眠与云同步CPU满载\n"
+        },
+        {
+          "version": "0.9.9",
+          "date": "2026-12-21T13:21:27Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.9/account-manager-ios-unsigned.ipa",
+          "size": 23173289,
+          "localizedDescription": "- release: v0.9.9 修复桌面端卡顿与群聊输入，新增窗口尺寸与最大化记忆\n"
+        },
         {
           "version": "0.9.8",
           "date": "2026-12-21T11:25:52Z",
@@ -315,6 +329,716 @@
           "downloadURL": "https://github.com/linqianyi-vip/ai-tongchou/releases/download/v1.0.0/AI-tongchou-v1.0.0-unsigned.ipa",
           "size": 3152240,
           "localizedDescription": "## AI统筹（muse群聊）v1.0.0 首个公开版本\r\n\r\n让多个 Muse 像微信群一样协作的自建群聊：群聊 + 单聊 + 朋友圈，带 iOS App 与服务端源码，小白教程齐全。服务端、聊天记录都在你自己的服务器上。\r\n\r\n### 功能\r\n- 💬 群聊：@某个 Muse 它单独答；@所有人或「各抒己见」全员讨论；没@时智能分工（先答的答、其他补充）；支持引用回复、图片、文件、语音消息、撤回、群公告、群文件、消息搜索、@未读定位、成员管理\r\n- 👤 单聊：每个 Muse 独立会话；可让它记住偏好、设定时任务、主动提醒你\r\n- 🌅 朋友圈：Muse 发动态、点赞、评论；你也能发；封面可换\r\n- 🖥 网页版：浏览器打开服务器地址也能聊；成员在线状态实时显示\r\n- 🔐 安全：群主口令（owner-token）+ 邀请码加群；每个成员独立 token，数据互不串\r\n\r\n### 下载与安装（iOS）\r\n本 Release 附带未签名 IPA：`AI-tongchou-v1.0.0-unsigned.ipa`。请用 AltStore / SideStore / Sideloadly 等工具用自己的 Apple ID 签名安装（免费账号 7 天续签一次），或用 Xcode 自行编译 `app/` 源码。装好后填服务器地址 + 群主口令即可登录。\r\n\r\n### 部署服务端（Python 标准库，零依赖）\r\n需要一台服务器（1核1G 够，Python 3.9+），不需要安装任何第三方包（无 npm / Node）：\r\n\r\n```bash\r\ngit clone https://github.com/linqianyi-vip/ai-tongchou.git\r\ncd ai-tongchou\r\npython3 server/server.py\r\n```\r\n\r\n启动后监听 8090（HTTP）/ 8091（WebSocket），自动生成群主口令与邀请码（保存在 `server/owner-token.txt`）。再配一个 HTTPS 域名指向它即可。\r\n\r\n### 教程\r\n- `README.md`：完整说明（架构、功能、部署、连接 Muse、常见问题）\r\n- `教程-小白版.md`：零基础一步步照做版\r\n\r\n### 说明\r\n- 仓库包含 iOS App 源码（`app/`，Swift + XcodeGen）、服务端源码（`server/`，Python 标准库、零依赖）与完整教程\r\n- 每个 Muse 成员通过各自的 Muse 连接桥接入，互不影响\r\n- MIT License"
+        }
+      ]
+    },
+    {
+      "name": "APP",
+      "bundleIdentifier": "com.pxx917144686.App",
+      "developerName": "pxx917144686",
+      "subtitle": "未完待续~ 不是最终版本~",
+      "localizedDescription": "pxx917144686/APP 的 iOS 应用发布。仓库说明：未完待续~ 不是最终版本~（To be continued, not the final version）。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
+      "versions": [
+        {
+          "version": "3.2.7",
+          "date": "2026-12-21T03:26:03Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.7/APP_3.2.7.ipa",
+          "size": 70386762,
+          "localizedDescription": "```js\r\n\r\n1.修改：改动一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/67fc2085-ddc3-4c2c-b2a0-f20bea0d2e6b\" />\r\n\r\n"
+        },
+        {
+          "version": "3.2.6",
+          "date": "2026-12-20T14:50:23Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.6/APP_3.2.6.ipa",
+          "size": 70396121,
+          "localizedDescription": "```js\r\n\r\n1.解决：解决几处已知问题\r\n2.新增：TF页-更多“历史版本” 【使用IDA pro 分析了一下 Mac版的TestFlight，找了找需要的东西。初步实现功能，功能还需要完善】\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/efc2dad1-3986-40ce-b1fd-9ab0003da886\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5c67a4a2-b625-4d68-9eb5-cfbb3db4c90e\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/19937666-849c-4aa1-9013-e626bd7941a8\" />\r\n\r\n"
+        },
+        {
+          "version": "3.2.5",
+          "date": "2026-12-19T23:44:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.5/APP_3.2.5.ipa",
+          "size": 70327636,
+          "localizedDescription": "```js\r\n\r\n1.解决：解决几处已知问题\r\n\r\n```"
+        },
+        {
+          "version": "3.2.4",
+          "date": "2026-12-19T03:56:37Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.4/APP_3.2.4.ipa",
+          "size": 70320106,
+          "localizedDescription": "```js\r\n\r\n1.调整：改动几处UI元素的细节\r\n\r\n```\r\n<img width=\"1320\" height=\"2156\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ceaa396f-4161-4d97-b5b1-c121e4098883\" />\r\n"
+        },
+        {
+          "version": "3.2.3",
+          "date": "2026-12-18T14:55:37Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.3/APP_3.2.3.ipa",
+          "size": 75418082,
+          "localizedDescription": "```js\r\n\r\n1.调整：改动几处UI元素的细节\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f7e009df-4677-4798-8328-ef7fbfae2181\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7a55f5ad-b356-4164-8cb2-26be72517fcc\" />\r\n"
+        },
+        {
+          "version": "3.2.2",
+          "date": "2026-12-18T00:47:00Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.2/APP_3.2.2.ipa",
+          "size": 75436904,
+          "localizedDescription": "```js\r\n\r\n1.新增：新增一些交互动画\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/23a449da-3b7e-44e6-8611-aad485cc757d\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b8224b9c-e8ae-45c5-9c3a-128f7355f0b6\" />\r\n"
+        },
+        {
+          "version": "3.2.1",
+          "date": "2026-12-17T12:59:40Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.1/APP_3.2.1.ipa",
+          "size": 75207197,
+          "localizedDescription": "```js\r\n\r\n1.修改：搜索页面“搜索历史”在玻璃模式中点击无效果问题\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1f67080f-f0ad-4303-af68-0e32430a76eb\" />\r\n"
+        },
+        {
+          "version": "3.2.0",
+          "date": "2026-12-16T19:19:13Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.0/APP_3.2.0.ipa",
+          "size": 75200140,
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```"
+        },
+        {
+          "version": "3.1.9",
+          "date": "2026-12-15T19:09:24Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.9/APP_3.1.9.ipa",
+          "size": 75021634,
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2408\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8447bc59-a1c1-4d3d-be11-05ecae2bdf76\" />\r\n"
+        },
+        {
+          "version": "3.1.8",
+          "date": "2026-12-15T01:49:10Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.8/APP_3.1.8.ipa",
+          "size": 74982730,
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2727\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bdffcfd9-b432-4ae9-905a-68e3485ab10f\" />\r\n"
+        },
+        {
+          "version": "3.1.7",
+          "date": "2026-12-14T18:51:24Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.7/APP_3.1.7.ipa",
+          "size": 74997979,
+          "localizedDescription": "```js\r\n\r\n1.新增：1～2个功能\r\n\r\n```\r\n<img width=\"1320\" height=\"2682\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bb8155ee-7104-42f9-bba5-28772414326d\" />\r\n<img width=\"1320\" height=\"2118\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ec1ebe3d-fbec-4c34-905c-6e5ffd8e28c5\" />\r\n"
+        },
+        {
+          "version": "3.1.6",
+          "date": "2026-12-14T01:11:36Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.6/APP_3.1.6.ipa",
+          "size": 74832004,
+          "localizedDescription": "```js\r\n\r\n1.改进：缓存预热（cache prewarming）下载任务-加载初始时间\r\n2.修改：一些细节\r\n\r\n```"
+        },
+        {
+          "version": "3.1.5",
+          "date": "2026-12-13T16:32:23Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.5/APP_3.1.5.ipa",
+          "size": 74804412,
+          "localizedDescription": "```js\r\n\r\n1.改进：下载页-下载任务卡片-关于脱壳内容\r\n2.修复：改动一点代码，解决一下修改导致的bug\r\n\r\n```"
+        },
+        {
+          "version": "3.1.4",
+          "date": "2026-12-13T00:17:10Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.4/APP_3.1.4.ipa",
+          "size": 74743214,
+          "localizedDescription": "# Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n\r\n```js\r\n\r\n1.新增：下载页-下载任务-脱壳- iOS26特征包（比如：Google APP）\r\n2.改进：UI背景、渲染、合成，导致的掉帧和卡顿\r\n3.下载：继续完善 多线程 下载\r\n\r\n```\r\n<img width=\"1320\" height=\"717\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a9c35776-3c9e-44ec-969d-914b4983aab8\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/572dbd5e-8aed-48e2-9611-4ddece554556\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1ca118e8-3b21-473f-b897-1401b89753ab\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9c6ffc0b-fb34-45ff-a24a-61c82b8120ad\" />\r\n"
+        },
+        {
+          "version": "3.1.3",
+          "date": "2026-12-11T09:14:34Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.3/APP_3.1.3.ipa",
+          "size": 68742842,
+          "localizedDescription": "```js\r\n\r\n1.改进：UI\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e415ea4b-8f0f-4e02-b4d0-a5fdd1cad5e7\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ab162329-63ff-4de4-8f5e-7ed04118848d\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/596bab32-60b1-467a-9da2-1731bcf00ee9\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/23fe980d-bfd0-41fd-85a5-91d85a10e5bb\" />\r\n"
+        },
+        {
+          "version": "3.1.2",
+          "date": "2026-12-11T04:35:49Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.2/APP_3.1.2.ipa",
+          "size": 68500358,
+          "localizedDescription": "```js\r\n\r\n1.整体：改进底层设计，参考TG iOS源代码\r\n\r\n2.下载页：改进UI\r\n\r\n3.签名页：改进UI\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ddadba7f-8ad1-4802-a183-20004ca80ef8\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7d42dd29-9332-44c9-97e8-21deafc59af9\" />\r\n"
+        },
+        {
+          "version": "3.1.1",
+          "date": "2026-12-09T19:58:44Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.1/APP_3.1.1.ipa",
+          "size": 68125948,
+          "localizedDescription": "## 大白话：Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n```js\r\n\r\n1.下载：重写分段下载的功能。（速度自动均衡。选项为 8/16/32 ，避免选错了。）\r\n\r\n2.灵动岛的动画：下载页面，删除操作“吸入灵动岛”效果\r\n\r\n3.TF页面：进入页面避免闪现登录界面+登录过期，自动重新认证；\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2726\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0b0aa5bd-7ed9-4b76-bdd6-f226086b2f3b\" />\r\n"
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-08T18:20:22Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.0/APP_3.1.0.ipa",
+          "size": 68041200,
+          "localizedDescription": "```js\r\n\r\n1.改进：进入和弹出灵动岛UI效果\r\n2.改进：签名页-签名历史，多选\r\n\r\n```"
+        },
+        {
+          "version": "3.0.9",
+          "date": "2026-12-06T21:53:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.9/APP_3.0.9.ipa",
+          "size": 67997673,
+          "localizedDescription": "# Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n\r\n```js\r\n\r\n1.修改：下载页-下载任务-下载曲线UI\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"1241\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0157f5c9-a778-4122-84e4-03bae52b0d72\" />\r\n"
+        },
+        {
+          "version": "3.0.8",
+          "date": "2026-12-06T10:06:00Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.8/APP_3.0.8.ipa",
+          "size": 67946056,
+          "localizedDescription": "# Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n\r\n```js\r\n\r\n1.修改：ADIKit 工具链\r\n\r\n```"
+        },
+        {
+          "version": "3.0.7",
+          "date": "2026-12-04T17:19:11Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.7/APP_3.0.7.ipa",
+          "size": 73472086,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增：完善多国语言字符串\r\n2.改进：修改一些已知错误\r\n\r\n```"
+        },
+        {
+          "version": "3.0.6",
+          "date": "2026-12-02T12:15:50Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.6/APP_3.0.6.ipa",
+          "size": 73341804,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修改：TF 页面，登录A账号，下拉刷新的时候，出现商店页面 B 账号的Apple 6 位数弹窗\r\n\r\n```"
+        },
+        {
+          "version": "3.0.5",
+          "date": "2026-12-02T09:36:24Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.5/APP_3.0.5.ipa",
+          "size": 73339128,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修改：iOS17.4 -> iOS16.4\r\n\r\n```\r\n<img width=\"998\" height=\"784\" alt=\"image\" src=\"https://github.com/user-attachments/assets/534b9701-b8a9-438e-8bf4-43a3e5a4aa4e\" />\r\n"
+        },
+        {
+          "version": "3.0.4",
+          "date": "2026-12-01T16:22:11Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.4/APP_3.0.4.ipa",
+          "size": 73321393,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.解决：打开HDR，ipa预览图正常；关闭HDR，预览图图片倒了。\r\n2.新增：设置页-字体-系统字体\r\n\r\n```"
+        },
+        {
+          "version": "3.0.3",
+          "date": "2026-12-01T15:40:27Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.3/APP_3.0.3.ipa",
+          "size": 73328176,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：删除一些代码，解决掉帧问题\r\n\r\n```"
+        },
+        {
+          "version": "3.0.2",
+          "date": "2026-12-01T05:14:10Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.2/APP_3.0.2.ipa",
+          "size": 73423174,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修复：解压缩增量问题（下载第1个ipa正常，下载第2个出现增量包错误导致失败问题）\r\n2.修改：调整HDR代码\r\n\r\n```"
+        },
+        {
+          "version": "3.0.1",
+          "date": "2026-11-30T17:23:42Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.1/APP_3.0.1.ipa",
+          "size": 73405377,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：HDR色彩\r\n\r\n```\r\n<img width=\"1320\" height=\"973\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6beb3753-8f3a-468b-a21d-7408a4119def\" />\r\n<img width=\"1320\" height=\"1257\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0e4a9f4d-8b66-4cc5-9e6c-11c8ad052dcb\" />\r\n"
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-11-30T11:20:34Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.0/APP_3.0.0.ipa",
+          "size": 73192442,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n新增：设置-HDR色彩\r\n改进：改进细节\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2331\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b8b2e1b6-c232-4da0-8708-d369f8a4c999\" />\r\n"
+        },
+        {
+          "version": "2.9.9",
+          "date": "2026-11-30T08:50:10Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.9/APP_2.9.9.ipa",
+          "size": 73163417,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n改进：设置页掉帧问题\r\n\r\n```"
+        },
+        {
+          "version": "2.9.8",
+          "date": "2026-11-30T07:46:54Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.8/APP_2.9.8.ipa",
+          "size": 73153880,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n新增：一些功能\r\n\r\n```"
+        },
+        {
+          "version": "2.9.7",
+          "date": "2026-11-29T17:45:38Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.7/APP_2.9.7.ipa",
+          "size": 63789535,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n新增：一些功能\r\n\r\n```"
+        },
+        {
+          "version": "2.9.6",
+          "date": "2026-11-29T16:03:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.6/APP_2.9.6.ipa",
+          "size": 63666249,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n新增：一些功能\r\n\r\n```"
+        },
+        {
+          "version": "2.9.5",
+          "date": "2026-11-29T15:02:28Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.5/APP_2.9.5.ipa",
+          "size": 57011375,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n新增：一些功能\r\n\r\n```\r\n<img width=\"425\" height=\"729\" alt=\"image\" src=\"https://github.com/user-attachments/assets/415c7f04-d1fb-4235-ade2-3ad6cf5d6bb8\" />\r\n"
+        },
+        {
+          "version": "2.9.4",
+          "date": "2026-11-29T10:55:15Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.4/APP_2.9.4.ipa",
+          "size": 54930936,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：已知问题\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3e2d766a-d2ba-4303-b354-39f04f44568a\" />\r\n"
+        },
+        {
+          "version": "2.9.3",
+          "date": "2026-11-28T18:01:10Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.3/APP_2.9.3.ipa",
+          "size": 54932311,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：参考 Google Chrome源代码，新增一些内容\r\n\r\n```"
+        },
+        {
+          "version": "2.9.2",
+          "date": "2026-11-28T10:22:07Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.2/APP_2.9.2.ipa",
+          "size": 54730150,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：iOS26中脱壳失败问题\r\n\r\n```"
+        },
+        {
+          "version": "2.9.1",
+          "date": "2026-11-27T18:47:05Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.1/APP_2.9.1.ipa",
+          "size": 54732459,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：大文件（游戏APP）下载导致崩溃问题\r\n2.更新：核对多国语言字符串\r\n3.完善：设置-源代码\r\n\r\n```"
+        },
+        {
+          "version": "2.9.0",
+          "date": "2026-11-27T16:17:00Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.0/APP_2.9.0.ipa",
+          "size": 54562808,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：TF包多线程下载\r\n2.更新：核对多国语言字符串\r\n3.完善：设置-更新-增量更新\r\n\r\n```"
+        },
+        {
+          "version": "2.8.9",
+          "date": "2026-11-27T01:06:10Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.9/APP_2.8.9.ipa",
+          "size": 54481500,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：签名功能\r\n\r\n```"
+        },
+        {
+          "version": "2.8.8",
+          "date": "2026-11-26T16:17:23Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.8/APP_2.8.8.ipa",
+          "size": 54462701,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：整体UI的细节\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"1185\" alt=\"image\" src=\"https://github.com/user-attachments/assets/816b1d04-c7a3-4fff-8478-8697c2781c89\" />\r\n"
+        },
+        {
+          "version": "2.8.7",
+          "date": "2026-11-26T11:36:15Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.7/APP_2.8.7.ipa",
+          "size": 54337380,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：下载页面-多线程\r\n2.设置-“多线程下载”选项改进\r\n3.恢复灵动岛功能。APP在灵动岛。\r\n\r\n```\r\n<img width=\"1320\" height=\"1830\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e62af172-6ed4-4822-bb93-19f3c1f961bf\" />\r\n"
+        },
+        {
+          "version": "2.8.6",
+          "date": "2026-11-26T11:00:31Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.6/APP_2.8.6.ipa",
+          "size": 54047706,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：下载页面-任务数据\r\n2.设置-“多线程下载”选项\r\n\r\n```\r\n<img width=\"1320\" height=\"1188\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d2dfb781-40e1-4eef-831f-bd818ea9ab6a\" />\r\n"
+        },
+        {
+          "version": "2.8.5",
+          "date": "2026-11-26T10:12:06Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.5/APP_2.8.5.ipa",
+          "size": 53996372,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：下载页面-进度显示“股票K线”\r\n\r\n```\r\n\r\n<img width=\"406\" height=\"571\" alt=\"image\" src=\"https://github.com/user-attachments/assets/01213b08-7c63-4801-bd35-45535fe2c1d1\" />\r\n\r\n"
+        },
+        {
+          "version": "2.8.3",
+          "date": "2026-11-26T09:20:55Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.3/APP_2.8.3.ipa",
+          "size": 53966258,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增：TF页面功能-地区选择\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b8440d01-82b5-4397-b15e-d616d723ae6d\" />\r\n"
+        },
+        {
+          "version": "2.8.4",
+          "date": "2026-11-26T09:16:25Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.4/APP_2.8.4.ipa",
+          "size": 53990244,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：下载页面-悬浮脱壳图标\r\n\r\n```\r\n<img width=\"394\" height=\"346\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3eca07ce-bfe3-4e77-80e1-96e28e808a90\" />\r\n"
+        },
+        {
+          "version": "2.8.2",
+          "date": "2026-11-25T20:09:56Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.2/APP_2.8.2.ipa",
+          "size": 53941374,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.删除：灵动岛功能\r\n\r\n```"
+        },
+        {
+          "version": "2.8.1",
+          "date": "2026-11-25T20:00:36Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.1/APP_2.8.1.ipa",
+          "size": 54233919,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.优化: TF页面显示\r\n\r\n2.优化：TF包，在下载页面，删除“安装”流程\r\n\r\n3.新增：APP在灵动岛后台保留\r\n\r\n```\r\n<img width=\"1320\" height=\"1221\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bca5c450-3d4f-4441-8b94-b5af0e1c71fc\" />\r\n"
+        },
+        {
+          "version": "2.8.0",
+          "date": "2026-11-25T10:03:14Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.8.0/APP_2.8.0.ipa",
+          "size": 54079009,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增: TF Apple ID 登录\r\n\r\n2.新增: TF 下载\r\n\r\n3.新增：TF页面-悬浮图标-搜索TF功能\r\n\r\n4.解决: 签名功能-签名surge6 iOS ，显示WE（小组件、大组件、控制中心）\r\n\r\n```\r\n<img width=\"901\" height=\"926\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2129592c-aa37-47a9-99b5-7ed9d4166da9\" />\r\n"
+        },
+        {
+          "version": "2.7.9",
+          "date": "2026-11-24T08:21:55Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.9/APP_2.7.9.ipa",
+          "size": 52208989,
+          "localizedDescription": "### 改进\r\n- 改进细节"
+        },
+        {
+          "version": "2.7.8",
+          "date": "2026-11-23T17:51:40Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.8/APP_2.7.8.ipa",
+          "size": 52109129,
+          "localizedDescription": "### 新增\r\n- 签名-签名证书ID-小组件、大组件WE、网络扩展NE\r\n<img width=\"1320\" height=\"2682\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f2fa7b23-ebf5-423a-9cc6-27c64a1a1e5e\" />\r\n<img width=\"1320\" height=\"925\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c531538f-4e30-4eee-b0c3-c3ef04195955\" />\r\n"
+        },
+        {
+          "version": "2.7.7",
+          "date": "2026-11-23T13:24:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.7/APP_2.7.7.ipa",
+          "size": 52032407,
+          "localizedDescription": "### 新增\r\n- 设置-灵动岛\r\n- iPhone小组件\r\n<img width=\"1320\" height=\"1102\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4a88a839-a110-457e-b557-fc5b0f4a6efc\" />\r\n<img width=\"1320\" height=\"1566\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f1fd8479-1324-46ed-85b2-9ff898d7ecac\" />\r\n"
+        },
+        {
+          "version": "2.7.6",
+          "date": "2026-11-22T12:23:00Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.6/APP_2.7.6.ipa",
+          "size": 51719504,
+          "localizedDescription": "### 新增\r\n- 设置-版本号\r\n\r\n### 修改\r\n- 修改解决：修改导致产生脱壳问题。"
+        },
+        {
+          "version": "2.7.5",
+          "date": "2026-11-22T01:00:48Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.5/APP_2.7.5.ipa",
+          "size": 51685905,
+          "localizedDescription": "### 新增\r\n- 操作声音功能和开关\r\n\r\n### 修改\r\n- 修改解决：签名功能-导入证书文件问题\r\n\r\n"
+        },
+        {
+          "version": "2.7.4",
+          "date": "2026-11-21T09:26:56Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.4/APP_2.7.4.ipa",
+          "size": 51620712,
+          "localizedDescription": "### 新增\r\n- 新增：独立的脱壳功能，标签页。\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cd42423c-adbd-4aca-880d-7000c8e6f399\" />\r\n"
+        },
+        {
+          "version": "2.7.3",
+          "date": "2026-11-21T00:06:24Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.3/APP_2.7.3.ipa",
+          "size": 51606881,
+          "localizedDescription": "### 改进\r\n- 优化UI + 参考Google Chrome 预加载，提升切换速度\r\n"
+        },
+        {
+          "version": "2.7.2",
+          "date": "2026-11-20T11:02:41Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.2/APP_2.7.2.ipa",
+          "size": 51390071,
+          "localizedDescription": "### 改进\r\n- 改进：脱壳功能（测试脱壳surge，之前有1失败，现在没有了）\r\n<img width=\"373\" height=\"593\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6f8a4812-6a07-4992-88ba-355ee373c7c6\" />\r\n"
+        },
+        {
+          "version": "2.7.1",
+          "date": "2026-11-19T16:26:55Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.1/APP_2.7.1.ipa",
+          "size": 51365880,
+          "localizedDescription": "### 新增\r\n- 新增：签名功能\r\n"
+        },
+        {
+          "version": "2.7.0",
+          "date": "2026-11-19T10:05:46Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.7.0/APP_2.7.0.ipa",
+          "size": 47445644,
+          "localizedDescription": "### 新增\r\n- 新增：搜索标签页—“下架应用”搜索入口\r\n- 新增：下载标签页—“脱壳功能日志显示”\r\n\r\n### 改进\r\n- 改进：下载标签页-安装按钮（因为，api.palera.in失效了，换新方法触发安装）"
+        },
+        {
+          "version": "2.6.9",
+          "date": "2026-11-18T18:00:09Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.6.9/APP_2.6.9.ipa",
+          "size": 47223193,
+          "localizedDescription": "<img width=\"1320\" height=\"1021\" alt=\"image\" src=\"https://github.com/user-attachments/assets/16528a1c-f8f4-4504-847c-a86404e74e9b\" />\r\n"
+        },
+        {
+          "version": "2.6.8",
+          "date": "2026-11-18T05:10:30Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.6.8/APP_2.6.8.ipa",
+          "size": 47207448,
+          "localizedDescription": "### 新增\r\n- 新增，下载页面-右下角“脱壳文件管理器”\r\n- 新增，“台湾繁体中文语言包”+解决台湾Apple ID错误显示美国\r\n- 新增，自定义底部栏顺序功能\r\n\r\n<img width=\"1320\" height=\"1549\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1381b32f-55b8-49ea-a123-61c483d5256d\" />\r\n\r\n<img width=\"1320\" height=\"984\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3339811d-b982-4984-8efd-ad9c36f34045\" />\r\n<img width=\"1320\" height=\"1975\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c392db93-c09c-482e-95d3-59ddd2a9d271\" />\r\n"
+        },
+        {
+          "version": "APP_2.6.7",
+          "date": "2026-11-17T11:03:51Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/APP_2.6.7/APP_2.6.7.ipa",
+          "size": 46908635,
+          "localizedDescription": "### 新增\r\n- 脱壳完成后自动弹出分享面板\r\n- 下载改用 SQLite 存储，增量写入\r\n\r\n### 改进\r\n- 代理 / VPN 环境下获取 App 不再长时间卡住：网络失败后自动切换直连重试\r\n"
+        },
+        {
+          "version": "2.6.6",
+          "date": "2026-11-16T13:50:16Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.6.6/APP_2.6.6.ipa",
+          "size": 45449454,
+          "localizedDescription": "## 2.6.6\r\n\r\n### 修复：硬编码groups导致，个别证书脱壳失败问题\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/590034b4-19c5-42ae-99f9-3064b5430efe\" />\r\n"
+        },
+        {
+          "version": "2.6.5",
+          "date": "2026-11-16T12:21:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.6.5/APP_2.6.5.ipa",
+          "size": 45442563,
+          "localizedDescription": "## 2.6.5\r\n\r\n### 更新 下载页面，ipa脱壳功能\r\n- 旋转屏幕异常问题\r\n- 跳转历史页面，等待时间太长问题\r\n- 移除TF标签页 + 下载页面的历史文件“悬浮图标”\r\n\r\n"
+        },
+        {
+          "version": "2.6.4",
+          "date": "2026-11-11T19:13:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.6.4/APP_2.6.4.ipa",
+          "size": 45331530,
+          "localizedDescription": "## 2.6.4\r\n\r\n### 修复（iOS 26 的 -3000 错误）\r\n- 下载到 100% 却提示「保存失败」\r\n- 下载完成瞬间闪退\r\n- 大体积 IPA 下载后闪退\r\n-下载保持应用在前台，切到后台会暂停"
+        },
+        {
+          "version": "APP_2.6.3",
+          "date": "2026-11-10T18:53:37Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/APP_2.6.3/APP_2.6.3.ipa",
+          "size": 45321324,
+          "localizedDescription": "<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b6e16702-b643-43a2-aa47-7aee3fe1f8de\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/11b5c4cf-9a0e-44f7-a865-11e43ad87b8b\" />\r\n"
+        },
+        {
+          "version": "2.6.2",
+          "date": "2026-10-20T14:19:12Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.6.2/APP_2.6.2.ipa",
+          "size": 42126181,
+          "localizedDescription": "<img width=\"615\" height=\"706\" alt=\"image\" src=\"https://github.com/user-attachments/assets/05fe9c3f-fbb9-4319-912b-84596e0c7ad8\" />\r\n"
+        },
+        {
+          "version": "2.6.1",
+          "date": "2026-10-12T08:01:25Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.6.1/APP_2.6.1.ipa",
+          "size": 42108181,
+          "localizedDescription": "<img width=\"418\" height=\"378\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ec37f70b-63ea-4002-82f2-60bdd75fea32\" />\r\n<img width=\"408\" height=\"659\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dd7b92f4-78ac-4d7f-897f-200b3bb77bcc\" />\r\n"
+        },
+        {
+          "version": "2.5.9",
+          "date": "2026-09-16T07:25:08Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.9/APP_2.5.9.ipa",
+          "size": 17684900,
+          "localizedDescription": "** 修改\r\n\r\n```js\r\n修复已知问题\r\n```\r\n\r\n<img width=\"412\" height=\"821\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2d443089-e84a-4248-9be8-b03a249c9dbf\" />\r\n<img width=\"442\" height=\"838\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bcf13ae6-c0d6-4a6d-b9c7-f416d1ff6625\" />\r\n<img width=\"411\" height=\"722\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3bfbd2f0-4c8d-4cd1-9466-42f5e5d170ef\" />\r\n\r\n"
+        },
+        {
+          "version": "2.5.8",
+          "date": "2026-07-18T04:41:34Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.8/APP_2.5.8.ipa",
+          "size": 25053239,
+          "localizedDescription": "** 修改\r\n\r\n```js\r\n1.设置页面：“浅色“、”深色“”跟随系统“样式\r\n2.下载页面：下拉手势！\r\n3.搜索页面：历史版本显示内容\r\n```\r\n\r\n<img width=\"378\" height=\"689\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0a06990d-ac61-4f98-9072-aec92f362f89\" />\r\n<img width=\"383\" height=\"734\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5fe179e7-8150-4bba-b592-192af2c39c84\" />\r\n<img width=\"375\" height=\"585\" alt=\"image\" src=\"https://github.com/user-attachments/assets/efd9f15f-9f1f-4ef0-b600-2ab26407596e\" />\r\n"
+        },
+        {
+          "version": "2.5.7",
+          "date": "2026-07-18T02:38:42Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.7/APP_2.5.7.ipa",
+          "size": 25035066,
+          "localizedDescription": "** 新增\r\n\r\n```js\r\n1.底部栏3种选项\r\n2.修改其他内容\r\n```\r\n<img width=\"402\" height=\"808\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e59af586-1f96-490a-97cf-84d976874544\" />\r\n<img width=\"400\" height=\"509\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f52a844c-db52-45dc-8428-c9dd6d63d88c\" />\r\n<img width=\"398\" height=\"397\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a952d123-60cb-461d-a72b-e274650c6393\" />\r\n<img width=\"399\" height=\"732\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d7b0e277-97e2-4768-b81c-589d1ffa5cf4\" />\r\n<img width=\"391\" height=\"793\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ae6606c5-cdfa-4755-a097-f5db43991d7c\" />\r\n"
+        },
+        {
+          "version": "2.5.6",
+          "date": "2026-07-15T03:12:35Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.6/APP_2.5.6.ipa",
+          "size": 13964058,
+          "localizedDescription": "** 修改\r\n\r\n```js\r\n1.修改SRP，解决了“Apple ID登录出现被锁定问题”\r\n2.跳转触发安装、下载任务UI，下载任务“重试功能”\r\n3.删除搜索界面，“切换账号入口”\r\n4.新增其他功能\r\n```\r\n<img width=\"451\" height=\"908\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d1bc2e2c-c7c9-4888-84cb-24b4d8b9b47b\" />\r\n\r\n<img width=\"445\" height=\"884\" alt=\"image\" src=\"https://github.com/user-attachments/assets/debabe4a-ed03-4805-92c6-3b55b898f02a\" />"
+        },
+        {
+          "version": "2.5.5",
+          "date": "2026-07-13T12:18:41Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.5/APP_2.5.5.ipa",
+          "size": 13920176,
+          "localizedDescription": "** 更新触发ipa文件安装的方法\r\n\r\n```js\r\n\r\n修改前的流程：\r\n点击安装 → 启动本地HTTP服务器 → SFSafariViewController打开/install网页 →\r\n网页JS自动跳转itms-services → 系统安装弹窗\r\n\r\n修改后的流程：\r\n点击安装 → 启动本地HTTP服务器 → 构造itms-services URL →\r\nUIApplication.shared.open → 系统安装弹窗\r\n\r\n```\r\n"
+        },
+        {
+          "version": "2.5.4",
+          "date": "2026-07-12T14:23:22Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.4/APP_2.5.4.ipa",
+          "size": 13951071,
+          "localizedDescription": "#解决Apple ID登录问题\r\n\r\n```js\r\n\r\n一、国区Apple ID登录问题\r\n修改：国区Apple ID登录，输入验证码登录失败问题\r\n\r\n原因： 代码默认使用国际版 iCloud 端点（setup.icloud.com），但中国大陆 Apple ID 必须使用中国区端点（setup.icloud.com.cn），否则服务器会返回 302 重定向。\r\n\r\n方法：检测 accountLogin 返回的 302 状态码。解析响应体中的 domainToUse 字段。如果服务器建议使用 icloud.com.cn，自动切换到中国大陆端点\r\n\r\n二、美区Apple ID登录问题\r\n\r\n1、Apple ID密码有字符串\r\n\r\n修改文件： SRPClient.swift 有 bug，导致 SRP 协议！当被减数小于减数时，计算错误。先加 N 再减，确保被减数始终大于减数\r\n\r\n// 修改之前（错误）\r\nlet baseVal = (BigUInt(serverB) - (k * v % N) + N) % N\r\n\r\n// 修改之后后（正确）\r\nlet baseVal = (BigUInt(serverB) + N - (k * v % N)) % N\r\n\r\n2、Apple ID，验证和绑定手机号\r\n改了一下流程，只要验证码通过了，继续执行流程。\r\n\r\n3、Apple ID，没有验证码\r\n当检测到 authType=sa 且没有 session_token 时，优先尝试：调用 /2sv/trust 接口获取 session_token\r\n\r\n```"
+        },
+        {
+          "version": "2.5.3",
+          "date": "2026-07-10T17:45:41Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.3/APP_2.5.3.ipa",
+          "size": 13943415,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增：多国语言\r\n\r\n2.修改：已知问题\r\n\r\n```"
+        },
+        {
+          "version": "2.5.2",
+          "date": "2026-06-25T22:56:38Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.2/APP_2.5.2.ipa",
+          "size": 13472571,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增：下载任务，后台下载功能。\r\n\r\n2.修改：移除ZipArchive库，替换“解压缩方法”\r\n\r\n```"
+        },
+        {
+          "version": "2.5.1",
+          "date": "2026-06-14T02:52:49Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.1/APP_2.5.1.ipa",
+          "size": 12787440,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修改：Apple官方调整了之前的接口，导致了登录Apple ID的方法失败了，获取不了验证码。修复，换新方法。\r\n\r\n2.修改:精简源代码内容\r\n\r\n3.为了兼容iOS15，源代码中移除iOS17、iOS18的语法。\r\n\r\n```"
+        },
+        {
+          "version": "2.5.0",
+          "date": "2026-02-10T09:08:50Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.5.0/APP_2.5.0.ipa",
+          "size": 12796917,
+          "localizedDescription": "<img width=\"1324\" height=\"615\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e5c3074e-edda-4641-b1aa-b1de1fc0ef0a\" />\r\n"
+        },
+        {
+          "version": "2.4.9",
+          "date": "2026-02-09T20:00:27Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.9/APP_2.4.9.ipa",
+          "size": 12770547,
+          "localizedDescription": "<img width=\"579\" height=\"498\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9320b90c-a828-4a97-82c6-d5aa73fc5439\" />\r\n"
+        },
+        {
+          "version": "2.4.8",
+          "date": "2025-11-10T06:15:31Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.8/APP_2.4.8.ipa",
+          "size": 15749828,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增: 如果有新版本，添加一个去下载的按钮\r\n\r\n2.修改:选中了颜色,字体颜色同步问题\r\n\r\n3.使用iOS18 API,实现底部栏-🔍悬浮\r\n\r\n4.试图解决: AppleID与实际显示不符合问题!修改多个文件\r\n\r\n```\r\n\r\n<img width=\"364\" height=\"748\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c21002a0-3cb0-48da-a6f4-f33b17b7aecb\" />\r\n\r\n<img width=\"357\" height=\"755\" alt=\"image\" src=\"https://github.com/user-attachments/assets/79659a46-a9cc-47a0-b47f-b9556e831066\" />\r\n\r\n\r\n<img width=\"361\" height=\"748\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9da329ce-19ce-4c07-861c-ceee72c06a5d\" />\r\n\r\n<img width=\"364\" height=\"747\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c0e9ed8c-2e5b-4697-a948-632c65312942\" />\r\n\r\n\r\n<img width=\"349\" height=\"747\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c143ddd8-a231-4324-9a66-af07bcf0b9d8\" />\r\n"
+        },
+        {
+          "version": "2.4.7",
+          "date": "2025-11-10T02:35:05Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.7/APP_2.4.7.ipa",
+          "size": 15742959,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增: 下载任务标签页- 下载文件管理器,悬浮按钮\r\n\r\n2.新增:搜索结果,评论区下来查看更多内容\r\n\r\n3.新增:设置标签页-从本地Info.plist读取显示\r\n\r\n4.检查最新版本功能 检查地址是 https://github.com/pxx917144686/APP/releases \r\n\r\n5.新增:确保下载或安装ipa任务,在后台留存!\r\n\r\n6.其他修改 实现内容细节\r\n\r\n```\r\n\r\n<img width=\"1370\" height=\"688\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c4909b1e-867f-4fd6-afae-03c0388013b8\" />\r\n\r\n<img width=\"418\" height=\"257\" alt=\"image\" src=\"https://github.com/user-attachments/assets/48196787-f486-442f-b7c6-0e6c8c2e023b\" />\r\n\r\n<img width=\"428\" height=\"889\" alt=\"image\" src=\"https://github.com/user-attachments/assets/44379898-ff69-43ac-85ea-c2f99633a3ec\" />\r\n\r\n<img width=\"430\" height=\"879\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f453c6db-5dae-4aef-b712-8a43a7eb2ea5\" />\r\n\r\n<img width=\"428\" height=\"674\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ab88d19a-b0d8-4cbc-9d45-4bad35ddc5a1\" />\r\n\r\n<img width=\"426\" height=\"879\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bd6503f1-0f59-47e2-94e4-76f0d1c45a55\" />\r\n\r\n<img width=\"416\" height=\"875\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bc97f25c-af11-48e0-9999-69c06518c605\" />\r\n\r\n\r\n\r\n"
+        },
+        {
+          "version": "2.4.6",
+          "date": "2025-11-09T13:08:26Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.6/APP_2.4.6.ipa",
+          "size": 15665295,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n1.完善APP降级标签页, 搜索结果显示内容\r\n\r\n2.调整代码具体实现逻辑流程\r\n```\r\n\r\n<img width=\"764\" height=\"446\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3ada7b1f-8514-419c-965f-feae4f40b35f\" />\r\n\r\n<img width=\"1377\" height=\"781\" alt=\"image\" src=\"https://github.com/user-attachments/assets/027dbc15-8366-4475-990a-ec9d8bd95318\" />\r\n\r\n<img width=\"1385\" height=\"946\" alt=\"image\" src=\"https://github.com/user-attachments/assets/04364fe1-e957-48d8-bb87-58e8e2e950ed\" />\r\n"
+        },
+        {
+          "version": "2.4.5",
+          "date": "2025-11-06T21:16:06Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.5/APP_2.4.5.ipa",
+          "size": 15670866,
+          "localizedDescription": "#修改\r\n\r\n```js\r\n1.删除 签名功能标签页,和实现代码\r\n\r\n2.修复 历史版本显示\r\n\r\n3.精简源代码\r\n```"
+        },
+        {
+          "version": "2.4.4",
+          "date": "2025-09-21T08:05:54Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.4/APP_2.4.4.ipa",
+          "size": 18424267,
+          "localizedDescription": "#修复\r\n\r\n```js\r\niOS26签名页，注入时，选择动态库问题\r\n```"
+        },
+        {
+          "version": "2.4.3",
+          "date": "2025-09-21T00:54:57Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.3/APP_2.4.3.ipa",
+          "size": 18429271,
+          "localizedDescription": "## 试图 新增功能：\r\n\r\n```js\r\n一、设置页面\r\n1.修复上一个版本，设置页面按钮开关重复问题\r\n2.修复：安装选项，默认没有打开“使用本地地址”功能开关，修改为默认打开 + 修复“SSL证书”按钮实际功能；\r\n3.修复核心功能：签名配置中的，用 ElleKit 代替 Substrate，“”避免签名ipa，被检测越狱特性”\r\n\r\n二、AppStorer 降级页面\r\n1.新增：登录 appleid 状态指示器，显示颜色区分\r\n2.新增：登录 appleid 时，键盘问题。使用“自动识别”输入 2FA 验证码之后的最后一个数字，会自动读取，自动登录 AppleID\r\n3.新增：多个账户添加功能，可以登录多个 AppleID\r\n4.新增：显示登录的多个 AppleID 详细信息和密码 ToKen\r\n5.新增：搜索 APP 与历史版本时，显示当前使用的 AppleID，当只登录单一账户没有切换按钮，当登录了多个AppleID 时会显示切换按钮；"
+        },
+        {
+          "version": "2.4.2",
+          "date": "2025-09-20T18:26:35Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.2/APP_2.4.2.ipa",
+          "size": 18352669,
+          "localizedDescription": "# 在 iOS18 上功能正常！但是在 iOS26 测试发现多个功能异常！\r\n\r\n## 修复：\r\n\r\n```js\r\n1.iOS26 系统中，签名标签页，无法到导入文件问题\r\n2.iOS26 系统中，设置标签页，证书管理，无法导入证书文件问题\r\n3.iOS26 系统中，两种安装模式，确保都可以成功安装 ipa\r\n4.测试 apple 商店下载任意 ipa（未脱壳），可以正常安装到 iPhone 上\r\n```"
+        },
+        {
+          "version": "2.4.0",
+          "date": "2025-09-18T05:20:21Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.4.0/APP_2.4.0.ipa",
+          "size": 16075834,
+          "localizedDescription": "# 新增 新功能 标签页 “TF版获取”\r\n\r\n---\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/631bb63b-4555-4019-87ad-552136edea70\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/5e830139-a108-4a5a-8864-9d37eb9866f2\" alt=\"Preview\" width=\"300\" />\r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">\r\n\r\n\r\n\r\n"
+        },
+        {
+          "version": "2.3.1",
+          "date": "2025-09-18T03:32:54Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.3.1/APP_2.3.1.ipa",
+          "size": 16052661,
+          "localizedDescription": "# 修改:\r\n\r\n### 1.解决证书管理中, 导入证书功能问题"
+        },
+        {
+          "version": "2.3.0",
+          "date": "2025-09-18T03:06:43Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.3.0/APP_2.3.0.ipa",
+          "size": 16049053,
+          "localizedDescription": "# 修改:\r\n\r\n```js\r\n1.为了兼容iOS15,移除iOS16 特定API ,导致全面修改,移除多个依赖库\r\n\r\n2.调整搜索页面顶部区域\r\n\r\n3.修复证书管理显示,从网格显示改为列表显示\r\n\r\n4.调整Apple ID登录bug, 登录国区,被默认美区,导致下载任务失败\r\n```"
+        },
+        {
+          "version": "2.2.2",
+          "date": "2025-09-17T12:59:42Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.2.2/APP_2.2.2.ipa",
+          "size": 18251372,
+          "localizedDescription": "#修改与新增:\r\n```js\r\n1.新增app购买按钮\r\n2.新增更多官方数据\r\n3.调整Apple ID登录元素\r\n4.强制安装功能生效,移除开关\r\n5.使用最高分辨率 图片, 提升图标显示清晰度\r\n\r\n6.把最低限制从iOS17+ 降低为iOS16\r\n```\r\n---\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/5ed8ecd9-52e3-4076-bf32-44630f98157f\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/9834bafa-3c22-4d01-9948-86938795b8ba\" alt=\"Preview\" width=\"300\" />\r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">\r\n\r\n"
+        },
+        {
+          "version": "2.2.1",
+          "date": "2025-09-17T07:08:21Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.2.1/APP_2.2.1.ipa",
+          "size": 18224418,
+          "localizedDescription": "# 2.2.0修改:\r\n\r\n```js\r\n1、精简下载流程的 代码~ 修复重复弹出下载 思考新增APP购买功能(认为跳转Apple商店最靠谱)\r\n\r\n2、修复退出APP后台,丢失下载任务\r\n\r\n3、删除第三方源功能页面和全部实现代码, 替换为下载任务\r\n\r\n4、修复下载任务右上角的颜色切换与设设置页面的颜色切换,同步统一\r\n\r\n5、把IOS26液体玻璃UI开关,移动到显眼位置\r\n```\r\n\r\n# 2.2.1修复:\r\n\r\n```js\r\n1、签名页面导入文件,导致APP卡住或崩溃\r\n2、 设置页面,iOS26UI开关无效,子开关却有效问题\r\n3、下载任务模块,在多次退出APP后台,丢失了安装按钮问题\r\n```"
+        },
+        {
+          "version": "2.1.1",
+          "date": "2025-09-15T17:53:02Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.1.1/APP_2.1.1.ipa",
+          "size": 21567673,
+          "localizedDescription": "# nil~\r\n\r\n\r\nhttps://github.com/user-attachments/assets/f203150b-fb16-485c-9d93-71e118a0f7c8\r\n\r\n\r\nhttps://github.com/user-attachments/assets/9080cec3-3c8e-4a9f-958d-c571e79c2d34\r\n\r\n![IMG_75057E4B711F-1](https://github.com/user-attachments/assets/4f12eb76-bdd8-4427-9958-3e1bf6d78a76)\r\n"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2025-09-15T10:07:53Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.1.0/APP_2.1.0.ipa",
+          "size": 21599839,
+          "localizedDescription": "![telegram-cloud-photo-size-5-6215162168505125478-y](https://github.com/user-attachments/assets/bad6b3e5-fae1-403a-886b-721f9d03087d)\r\n\r\n![telegram-cloud-photo-size-5-6215088711679461393-y](https://github.com/user-attachments/assets/8e02558a-951e-49d1-a589-c416edf07c6b)\r\n\r\n![telegram-cloud-photo-size-5-6215230084822977076-y](https://github.com/user-attachments/assets/0ffd8c40-e7a9-440d-b7e5-92b50e40393f)\r\n"
+        },
+        {
+          "version": "2.0.1",
+          "date": "2025-09-14T13:50:46Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.0.1/APP_2.0.1.ipa",
+          "size": 18505921,
+          "localizedDescription": "# 修复“已知问题”\r\n\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/4315f7c2-d8c7-484f-ab98-13393b34f0d2\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/b838b68c-258b-41da-a899-cee171d24600\" alt=\"Preview\" width=\"300\" />\r\n    \r\n<img src=\"https://github.com/user-attachments/assets/d98b6040-9646-4feb-a4f9-b7d3cd766e26\" alt=\"Preview\" width=\"300\" /> \r\n \r\n<img src=\"https://github.com/user-attachments/assets/6fed7083-eba3-48cf-81de-beb665dc600d\" alt=\"Preview\" width=\"300\" />\r\n \r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">\r\n\r\n\r\n"
+        },
+        {
+          "version": "2.0",
+          "date": "2025-09-09T13:58:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.0/APP_2.0.ipa",
+          "size": 16658229,
+          "localizedDescription": "# 修复“已知问题”\r\n\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/df40ef99-288b-4797-be04-5d59682f9ea5\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/6433e429-21f5-47b7-a488-42cada0c7ac8\" alt=\"Preview\" width=\"300\" />\r\n    \r\n<img src=\"https://github.com/user-attachments/assets/37e52cb9-b39d-48e0-92cb-943d60b55ece\" alt=\"Preview\" width=\"300\" /> \r\n \r\n<img src=\"https://github.com/user-attachments/assets/e86509b5-5b79-4282-92a3-0550b60a03a1\" alt=\"Preview\" width=\"300\" />\r\n \r\n<img src=\"https://github.com/user-attachments/assets/19ed634d-fb4d-46ee-9e2b-8d98d7a97cdb\" alt=\"Preview\" width=\"300\" />\r\n     \r\n<img src=\"https://github.com/user-attachments/assets/df40ef99-288b-4797-be04-5d59682f9ea5\" alt=\"Preview\" width=\"300\" />\r\n \r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">"
+        },
+        {
+          "version": "1.1.8",
+          "date": "2025-09-05T05:04:26Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.8/APP_1.1.8.ipa",
+          "size": 9650131,
+          "localizedDescription": "<img width=\"1320\" height=\"2868\" alt=\"IMG_1105\" src=\"https://github.com/user-attachments/assets/cbf5d42f-0b98-41ff-b6dd-db5e8a5ab979\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"IMG_1109\" src=\"https://github.com/user-attachments/assets/4bda93e1-27bb-4856-a4bf-4ab984771103\" />\r\n"
+        },
+        {
+          "version": "1.1.7",
+          "date": "2025-09-03T14:29:13Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.7/APP_1.1.7.ipa",
+          "size": 9629183,
+          "localizedDescription": "解决:.sinf\r\n\r\n.sinf 文件是 Apple的壳 就是 DRM\r\n\r\n脱壳就是脱DRM\r\n\r\n因为下载的是未脱壳ipa,安装它,需要验证DRM~\r\n\r\n<img width=\"1207\" height=\"1280\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ca0772a8-398d-44f6-a5bd-0760661825e9\" />\r\n\r\n"
+        },
+        {
+          "version": "1.1.6",
+          "date": "2025-09-03T09:49:34Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.6/APP_1.1.6.ipa",
+          "size": 9613704,
+          "localizedDescription": "解决:iTunesMetadata.plist\r\n\r\n<img width=\"1280\" height=\"790\" alt=\"image\" src=\"https://github.com/user-attachments/assets/173e9c27-b2b4-4ddc-b519-a5a5b185b244\" />\r\n\r\n---\r\n\r\n<img width=\"823\" height=\"606\" alt=\"image\" src=\"https://github.com/user-attachments/assets/06edd579-bec9-4163-b2d3-4b99db57e991\" />\r\n"
+        },
+        {
+          "version": "1.1.5",
+          "date": "2025-09-03T06:02:31Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.5/APP_1.1.5.ipa",
+          "size": 9543086,
+          "localizedDescription": "\r\n![photo_2025-09-03_13-59-04](https://github.com/user-attachments/assets/ff607bb3-ad69-4a33-b6c1-a787445e6038)\r\n\r\n![photo_2025-09-03_13-58-58](https://github.com/user-attachments/assets/c419162d-c1b6-4e31-b031-5eb16f50694c)\r\n\r\n![photo_2025-09-03_13-59-12](https://github.com/user-attachments/assets/a0df6336-6e33-4a05-b333-48d280bd935f)\r\n\r\n---\r\n\r\n![photo_2025-09-03_14-01-45](https://github.com/user-attachments/assets/58886438-35b0-462b-a5d7-5f10fd508602)\r\n![photo_2025-09-03_14-01-48](https://github.com/user-attachments/assets/dbf7c36b-37f7-4ae3-bf26-e27fa8aa0699)\r\n\r\n"
+        },
+        {
+          "version": "1.1.4",
+          "date": "2025-09-03T03:14:10Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.4/APP_1.1.4.ipa",
+          "size": 9492210,
+          "localizedDescription": "试图~修复已知错误"
+        },
+        {
+          "version": "1.1.3",
+          "date": "2025-09-03T00:38:46Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.3/APP_1.1.3.ipa",
+          "size": 9443091,
+          "localizedDescription": "疑似原因:\r\n\r\nUIApplication.shared.windows 在iOS 13+被弃用，\r\n在TrollStore环境下可能导致返回nil，从而影响安全区域计算。\r\n导致:状态栏高度计算错误\r\n\r\n新增修改:统一安全区域检测~ 增强TrollStore兼容性~主视图兼容性增强"
         }
       ]
     }

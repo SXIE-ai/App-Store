@@ -29,6 +29,11 @@ APPS = [
         "bundleIdentifier": "com.example.aigroup",
         "icon": "aitongchou.png",
     },
+    {
+        "upstream": "pxx917144686/APP",
+        "bundleIdentifier": "com.pxx917144686.App",
+        "icon": "app.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
