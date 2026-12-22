@@ -1048,6 +1048,23 @@
           "localizedDescription": "\r\n![photo_2025-09-03_13-59-04](https://github.com/user-attachments/assets/ff607bb3-ad69-4a33-b6c1-a787445e6038)\r\n\r\n![photo_2025-09-03_13-58-58](https://github.com/user-attachments/assets/c419162d-c1b6-4e31-b031-5eb16f50694c)\r\n\r\n![photo_2025-09-03_13-59-12](https://github.com/user-attachments/assets/a0df6336-6e33-4a05-b333-48d280bd935f)\r\n\r\n---\r\n\r\n![photo_2025-09-03_14-01-45](https://github.com/user-attachments/assets/58886438-35b0-462b-a5d7-5f10fd508602)\r\n![photo_2025-09-03_14-01-48](https://github.com/user-attachments/assets/dbf7c36b-37f7-4ae3-bf26-e27fa8aa0699)\r\n\r\n"
         }
       ]
+    },
+    {
+      "name": "HotBox",
+      "bundleIdentifier": "com.xiaobai.hotbox",
+      "developerName": "xiaobai",
+      "subtitle": "iOS 应用数据 / 缓存清理与容器备份工具",
+      "localizedDescription": "HotBox：基于 hotd0g 沙盒链路的 iOS 清理工具。可扫描 App 容器、清理缓存（安全项直接删、谨慎项隔离 7 天可恢复），并提供工具页、HotBox 文档、容器 tar 备份与文件自动备份。此条目为手动加入的单版本 IPA；暂无公开上游仓库，不会自动跟随发版。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/hotbox.png",
+      "versions": [
+        {
+          "version": "1.4.28",
+          "date": "2026-12-22T09:20:05Z",
+          "downloadURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/HotBox-v1.4.28.ipa",
+          "size": 3037804,
+          "localizedDescription": "HotBox v1.4.28 (48)：iOS 17.0+ 清理工具，基于 hotd0g (HotBox engine)，支持清理报告、iconcache、ContainerBackups、容器数据管理与备份。"
+        }
+      ]
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"
