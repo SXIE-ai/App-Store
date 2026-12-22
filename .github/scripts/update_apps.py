@@ -9,6 +9,7 @@ description, icon, etc.) are preserved.
 """
 import json
 import os
+import urllib.error
 import urllib.request
 
 ICON_BASE = "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/"
@@ -34,6 +35,11 @@ APPS = [
         "bundleIdentifier": "com.pxx917144686.App",
         "icon": "app.png",
     },
+    {
+        "upstream": "soci-art/HotBox",
+        "bundleIdentifier": "com.sociart.hotbox",
+        "icon": "hotbox.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
@@ -56,7 +62,11 @@ def api(url):
 
 
 def fetch_versions(upstream):
-    releases = api("https://api.github.com/repos/%s/releases?per_page=100" % upstream)
+    try:
+        releases = api("https://api.github.com/repos/%s/releases?per_page=100" % upstream)
+    except urllib.error.HTTPError as e:
+        print("WARN: %s releases HTTP %s, keep existing versions" % (upstream, e.code))
+        return None
     versions = []
     for rel in releases:
         if rel.get("draft"):
@@ -82,6 +92,8 @@ def main():
 
     for cfg in APPS:
         versions = fetch_versions(cfg["upstream"])
+        if versions is None:
+            continue  # upstream unavailable, keep existing versions
         if not versions:
             raise SystemExit("No .ipa assets found in upstream releases for %s" % cfg["upstream"])
 
