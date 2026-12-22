@@ -35,11 +35,6 @@ APPS = [
         "bundleIdentifier": "com.pxx917144686.App",
         "icon": "app.png",
     },
-    {
-        "upstream": "soci-art/HotBox",
-        "bundleIdentifier": "com.sociart.hotbox",
-        "icon": "hotbox.png",
-    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(

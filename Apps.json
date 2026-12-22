@@ -1048,37 +1048,6 @@
           "localizedDescription": "\r\n![photo_2025-09-03_13-59-04](https://github.com/user-attachments/assets/ff607bb3-ad69-4a33-b6c1-a787445e6038)\r\n\r\n![photo_2025-09-03_13-58-58](https://github.com/user-attachments/assets/c419162d-c1b6-4e31-b031-5eb16f50694c)\r\n\r\n![photo_2025-09-03_13-59-12](https://github.com/user-attachments/assets/a0df6336-6e33-4a05-b333-48d280bd935f)\r\n\r\n---\r\n\r\n![photo_2025-09-03_14-01-45](https://github.com/user-attachments/assets/58886438-35b0-462b-a5d7-5f10fd508602)\r\n![photo_2025-09-03_14-01-48](https://github.com/user-attachments/assets/dbf7c36b-37f7-4ae3-bf26-e27fa8aa0699)\r\n\r\n"
         }
       ]
-    },
-    {
-      "name": "HotBox",
-      "bundleIdentifier": "com.sociart.hotbox",
-      "developerName": "soci-art",
-      "subtitle": "A probe for the hotd0g sandbox escape chain on iOS",
-      "localizedDescription": "HotBox：验证 hotd0g 链路（siri XPC → forged FileProvider bookmark → sandbox extension）是否在当前设备与签名下可用；不装 App，只证明链路通不通，并显示在哪一步失败。",
-      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/hotbox.png",
-      "versions": [
-        {
-          "version": "0.0.3",
-          "date": "2026-12-14T18:51:03Z",
-          "downloadURL": "https://github.com/soci-art/HotBox/releases/download/v0.0.3/HotBox.ipa",
-          "size": 421413,
-          "localizedDescription": "## English\r\n\r\nNo version gate, and no more early stop when the system protocol is not exported.\r\n\r\n- The probe runs the whole chain on whatever iOS it is installed on — 27.3 RC, 27.3 release, later — and reports what the system actually answered. There is no \"this version is probably patched\" rule anywhere in the code.\r\n- If a future iOS stops exporting `VCVoiceShortcutManagerXPCInterface` under that name, it now falls back to the local declaration of the same selector and keeps going. The log says `系统没导出 VCVoiceShortcutManagerXPCInterface，改用本地声明的方法签名继续尝试`.\r\n- Failure reasons come from the daemon's reply: `Couldn't communicate with a helper application` (retried three rounds), `Access was denied`, `The file doesn't exist`, or a resolve timeout.\r\n- Everything from 0.0.2 stays: traversal first for `Containers` and `Media`, `fid=<inode>` for `Library` and as fallback, carrier and verdict remembered, green / amber / red.\r\n\r\n## 简体中文\r\n\r\n去掉了版本门槛，也去掉了「系统不导出协议就提前停」这一步。\r\n\r\n- 装到哪个 iOS 上就在哪个系统上真跑一遍完整链路 —— 27.3 RC、27.3 正式版、更后面的版本都一样，结论只来自系统实际返回；代码里没有「这个版本大概修了」这类判断。\r\n- 如果以后的 iOS 不再用这个类名导出 `VCVoiceShortcutManagerXPCInterface`，探针会改用本地声明的同名方法签名继续尝试，日志写 `系统没导出 VCVoiceShortcutManagerXPCInterface，改用本地声明的方法签名继续尝试`。\r\n- 失败原因来自 daemon 的回复：`Couldn't communicate with a helper application`（已做三轮重试）、`Access was denied`、`The file doesn't exist`、resolve 超时。\r\n- 0.0.2 的内容全部保留：`Containers`、`Media` 遍历优先，`Library` 与后备用 `fid=<inode>`，载体与结果记住，绿 / 橙 / 红三态。"
-        },
-        {
-          "version": "0.0.2",
-          "date": "2026-12-14T16:41:35Z",
-          "downloadURL": "https://github.com/soci-art/HotBox/releases/download/v0.0.2/HotBox.ipa",
-          "size": 421288,
-          "localizedDescription": "## English\r\n\r\nRetry fix for the \"helper not responding\" case.\r\n\r\n- `Containers` and `Media` now try the `PhotosFileProvider` traversal first (the proven path); `LocalStorage fid=<inode>` is only the fallback. `Library` keeps `fid` only.\r\n- `Couldn't communicate with a helper application` is treated as transient, not a refusal: the whole candidate set is retried three times, 0.5 s and 1.0 s apart, and the success line notes which round got through. Only after three dead rounds does a root report `helper 没应答（瞬时）`.\r\n- The partial banner says `没通` instead of `被拒`.\r\n- Removed the leftover debugging copy of `HBEscape.m`.\r\n\r\nSame probe as 0.0.1: three roots — `/private/var/mobile/Containers` and `Media` via `PhotosFileProvider` traversal, `/private/var/mobile/Library` via `LocalStorage fid=<inode>`; carrier and last verdict remembered; green / amber / red verdict.\r\n\r\n## 简体中文\r\n\r\n修掉「helper 没应答」导致的偶发部分通。\r\n\r\n- `Containers`、`Media` 先走 `PhotosFileProvider` 遍历（已验证的路径），`LocalStorage fid=<inode>` 只作后备；`Library` 仍只有 `fid` 一条路。\r\n- `Couldn't communicate with a helper application` 按瞬时失败处理，不再当成被拒：整组候选重试三轮，间隔 0.5s、1.0s，成功后日志标出第几轮通过；三轮都撞不上才写 `helper 没应答（瞬时）`。\r\n- 部分通的横幅从「被拒」改成「没通」。\r\n- 删掉遗留的 `HBEscape.m` 调试副本。\r\n\r\n探测内容与 0.0.1 相同：三个根 —— `Containers`、`Media` 走 `PhotosFileProvider` 遍历，`Library` 走 `LocalStorage fid=<inode>`；载体与上次结果会记住；绿 / 橙 / 红三态判定。"
-        },
-        {
-          "version": "0.0.1",
-          "date": "2026-12-13T21:39:04Z",
-          "downloadURL": "https://github.com/soci-art/HotBox/releases/download/v0.0.1/HotBox.ipa",
-          "size": 418948,
-          "localizedDescription": "## English\r\n\r\nFirst probe build. A pure diagnostic for the hotd0g chain — no container, no LiveContainer code in this repository.\r\n\r\n- Runs the chain on demand: XPC connection → forged FileProvider bookmark → `sandbox_extension_consume`.\r\n- Covers all three roots hotd0g reaches, each opened its own way:\r\n\r\n| Root | provider | item |\r\n|---|---|---|\r\n| `/private/var/mobile/Containers` | `PhotosFileProvider` | `../../../../` |\r\n| `/private/var/mobile/Media` | `PhotosFileProvider` | `../../../../../Media` |\r\n| `/private/var/mobile/Library` | `FileProvider.LocalStorage` | `fid=<inode>` |\r\n\r\n- `Library` is not reachable by traversal; it needs the directory inode handed to `LocalStorage`, which resolves it with `fsgetpath`.\r\n- The carrier folder and the last verdict are remembered, so reopening the app re-grants silently. **Clear memory** resets everything.\r\n- Verdict is explicit: green when all three roots are granted, amber when some are, red with the reason when the chain is down.\r\n- Signing: set this target's Bundle ID to your provisioning profile's App ID. Wildcard profiles need no change.\r\n\r\nVerified on device, 3/3 roots, with the carrier under **On My iPhone**.\r\n\r\n## 简体中文\r\n\r\n首个探针版本。只做检测，不含任何容器代码。\r\n\r\n- 按需跑 hotd0g 链路：XPC 连接 → 伪造 FileProvider bookmark → `sandbox_extension_consume`。\r\n- 覆盖 hotd0g 能到达的全部三个根：\r\n\r\n| 根 | provider | item |\r\n|---|---|---|\r\n| `/private/var/mobile/Containers` | `PhotosFileProvider` | `../../../../` |\r\n| `/private/var/mobile/Media` | `PhotosFileProvider` | `../../../../../Media` |\r\n| `/private/var/mobile/Library` | `FileProvider.LocalStorage` | `fid=<inode>` |\r\n\r\n- `Library` 用 `..` 遍历拿不到，必须把目录 inode 交给 `LocalStorage`，让它用 `fsgetpath` 反查真实路径。\r\n- 载体文件夹与上次结果都会记住，重开 App 自动恢复授权；「清除记忆」一键重置。\r\n- 判定直白：三个根全亮为绿色，部分点亮为橙色，链路不通为红色并写明原因。\r\n- 签名：把本工程的 Bundle ID 改成描述文件里的 App ID；通配描述文件不用改。\r\n\r\n真机已验证 3/3，载体取自「我的 iPhone」。"
-        }
-      ]
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png"
