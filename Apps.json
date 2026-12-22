@@ -348,6 +348,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
         {
+          "version": "3.3.0",
+          "date": "2026-12-22T09:21:21Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.0/APP_3.3.0.ipa",
+          "size": 70074513,
+          "localizedDescription": "```js\r\n\r\n1.修复：修复已知问题\r\n\r\n```"
+        },
+        {
           "version": "3.2.9",
           "date": "2026-12-22T04:48:11Z",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.9/APP_3.2.9.ipa",
@@ -1039,13 +1046,6 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.6/APP_1.1.6.ipa",
           "size": 9613704,
           "localizedDescription": "解决:iTunesMetadata.plist\r\n\r\n<img width=\"1280\" height=\"790\" alt=\"image\" src=\"https://github.com/user-attachments/assets/173e9c27-b2b4-4ddc-b519-a5a5b185b244\" />\r\n\r\n---\r\n\r\n<img width=\"823\" height=\"606\" alt=\"image\" src=\"https://github.com/user-attachments/assets/06edd579-bec9-4163-b2d3-4b99db57e991\" />\r\n"
-        },
-        {
-          "version": "1.1.5",
-          "date": "2025-09-03T06:02:31Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.5/APP_1.1.5.ipa",
-          "size": 9543086,
-          "localizedDescription": "\r\n![photo_2025-09-03_13-59-04](https://github.com/user-attachments/assets/ff607bb3-ad69-4a33-b6c1-a787445e6038)\r\n\r\n![photo_2025-09-03_13-58-58](https://github.com/user-attachments/assets/c419162d-c1b6-4e31-b031-5eb16f50694c)\r\n\r\n![photo_2025-09-03_13-59-12](https://github.com/user-attachments/assets/a0df6336-6e33-4a05-b333-48d280bd935f)\r\n\r\n---\r\n\r\n![photo_2025-09-03_14-01-45](https://github.com/user-attachments/assets/58886438-35b0-462b-a5d7-5f10fd508602)\r\n![photo_2025-09-03_14-01-48](https://github.com/user-attachments/assets/dbf7c36b-37f7-4ae3-bf26-e27fa8aa0699)\r\n\r\n"
         }
       ]
     },
