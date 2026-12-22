@@ -62,6 +62,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
         {
+          "version": "0.9.12",
+          "date": "2026-12-22T11:38:49Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.12/account-manager-ios-unsigned.ipa",
+          "size": 23612801,
+          "localizedDescription": "- fix: 优化弹窗图片防抖、高度布局与顶部标签切换\n- fix: restore community and sponsor QR images in public/ deleted in dcef554\n- fix: 修复代理加载超时竞态、Muse空间预览与Noise握手重试及Android 16闪退\n- release: v0.9.12 修复Windows代理与卡顿、优化协议审批与群聊视频接力、设置重构及全量英文翻译\n- chore: update WeChat community QR code and labels from group 3 to group 4\n"
+        },
+        {
           "version": "0.9.11",
           "date": "2026-12-21T17:34:13Z",
           "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.11/account-manager-ios-unsigned.ipa",
