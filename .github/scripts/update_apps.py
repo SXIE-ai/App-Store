@@ -40,6 +40,11 @@ APPS = [
         "bundleIdentifier": "com.zhosix.sidekite",
         "icon": "sidekite.png",
     },
+    {
+        "upstream": "bdvajstudio/javdb",
+        "bundleIdentifier": "com.example.astarte-prod3",
+        "icon": "javdb.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(

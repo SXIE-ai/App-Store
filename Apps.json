@@ -1196,6 +1196,23 @@
           "localizedDescription": "## 简体中文\r\n\r\n1. 重要：品牌图标名称和bundle id等焕新为SideKite，需通过app内备份等功能做数据迁移，部分服务旧版本可能不支持，更新最新版，不建议自行更换bundleid来覆盖旧版本\r\n2. 签名页新增插件增强功能，可实现“1.插件语言切换2.控制插件加载3.自动禁用问题插件4.控制插件弹窗5.直接打开或隐藏插件操作入口6.屏蔽插件的自动外部跳转7.插件及活动诊断”\r\n3. 优化越狱源相关模型，支持付费源下载，优化软件源/越狱源性能\r\n4. 新增批量签名功能，新增签名页新布局设置\r\n5. 新增ipa/deb等文件编辑依赖/解压/封装等功能\r\n6. 注入功能支持自定义注入路径/弱依赖/强依赖等\r\n7. 优化签名逻辑，新增共享容器兼容功能，解决自签情况下App Group与证书权限不匹配造成的闪退等问题\r\n8. 解决和优化其他细节与问题\r\n\r\n## English\r\n\r\n1. Important: The brand icon, name, bundle ID, and related identities have been refreshed as SideKite. Migrate your data using the in-app backup features. Older versions may not support some services; update to the latest version. Changing the bundle ID yourself to overwrite the old app is not recommended.\r\n2. Added plugin enhancements to the signing page: 1) switch plugin language; 2) control plugin loading; 3) automatically disable problematic plugins; 4) control plugin pop-ups; 5) directly open or hide plugin controls; 6) block plugins from automatically opening external destinations; 7) plugin and activity diagnostics.\r\n3. Improved jailbreak repository models, added support for downloads from paid repositories, and optimized app source and jailbreak repository performance.\r\n4. Added batch signing and new layout settings for the signing page.\r\n5. Added dependency editing, extraction, packaging, and related tools for IPA, DEB, and other files.\r\n6. Injection now supports custom paths, weak dependencies, strong dependencies, and more.\r\n7. Improved signing logic and added shared-container compatibility to address crashes and related issues caused by App Group entitlements not matching the certificate during self-signing.\r\n8. Fixed and refined other details and issues."
         }
       ]
+    },
+    {
+      "name": "JavDB",
+      "bundleIdentifier": "com.example.astarte-prod3",
+      "developerName": "javdb",
+      "subtitle": "Online Information source for adult movies.",
+      "iconURL": "https://jav.app/img/logo.5a6a7422.png",
+      "localizedDescription": "JavDB, the most comprehensive online database of adult videos, and you can search and view all of adult videos in Japan with Censored, Uncensored, Western, Anime and FC2.",
+      "versions": [
+        {
+          "version": "1.9.46",
+          "date": "2026-12-22T11:09:02Z",
+          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.46/jdb_official_v1.9.46.2.ipa",
+          "size": 14724142,
+          "localizedDescription": "JavDB, the most comprehensive online database of adult videos, and you can search and view all of adult videos in Japan with Censored, Uncensored, Western, Anime and FC2."
+        }
+      ]
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png",
