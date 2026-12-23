@@ -48,7 +48,7 @@ ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
 OUT = os.path.join(ROOT, "Apps.json")
 
 
-def api(url):
+def api(url, attempts=5):
     headers = {
         "User-Agent": "App-Store-source-updater",
         "Accept": "application/vnd.github+json",
@@ -56,9 +56,18 @@ def api(url):
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         headers["Authorization"] = "Bearer " + token
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            raise
+        except Exception as e:
+            last = e
+            print("WARN: %s read attempt %d failed: %s" % (url, i + 1, e))
+    raise last
 
 
 def fetch_versions(upstream):
@@ -108,6 +117,9 @@ def main():
 
         app["versions"] = versions
         app["iconURL"] = ICON_BASE + cfg["icon"]
+        # SideStore 严格解码要求每个 app 必须有 localizedDescription
+        if not app.get("localizedDescription"):
+            app["localizedDescription"] = app.get("subtitle") or app.get("name") or cfg["upstream"]
         print("%s latest=%s date=%s versions=%d" % (
             cfg["bundleIdentifier"], versions[0]["version"], versions[0]["date"], len(versions)))
 
