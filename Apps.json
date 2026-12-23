@@ -62,6 +62,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
         {
+          "version": "0.9.13",
+          "date": "2026-12-23T06:51:41Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.13/account-manager-ios-unsigned.ipa",
+          "size": 23833096,
+          "localizedDescription": "- release: v0.9.13 支持前端增量热更与最低版本校验、macOS 13 兼容、群聊媒体互传、小豆多媒体同步、前置代理直连与 vless 支持及 WebDAV 导入修复\n"
+        },
+        {
           "version": "0.9.12",
           "date": "2026-12-22T11:38:49Z",
           "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.12/account-manager-ios-unsigned.ipa",
@@ -1070,6 +1077,121 @@
           "downloadURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/HotBox-v1.4.28.ipa",
           "size": 3037804,
           "localizedDescription": "HotBox v1.4.28 (48)：iOS 17.0+ 清理工具，基于 hotd0g (HotBox engine)，支持清理报告、iconcache、ContainerBackups、容器数据管理与备份。"
+        }
+      ]
+    },
+    {
+      "name": "SideKite",
+      "bundleIdentifier": "com.zhosix.sidekite",
+      "developerName": "zhosix",
+      "subtitle": "一款全能、美观、高效的 iOS 端签名工具",
+      "localizedDescription": "SideKite brings app discovery, Apple ID and certificate signing, installation, JIT, plugin management, and file tools together on your iPhone or iPad.（iOS 端签名工具）",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/sidekite.png",
+      "versions": [
+        {
+          "version": "2.3.1",
+          "date": "2026-12-23T09:08:20Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.3.1/SideKite_2.3.1.ipa",
+          "size": 64217163,
+          "localizedDescription": "## What's New\n\n1. Refinements, enhancements, and fixes across features, details, and overall experience for better usability and higher efficiency\n\n## 更新日志\n\n1. 一些问题、功能、细节和体验等优化、增强和修复，体验更好，效率更高\n"
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-23T00:54:06Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.3.0/SideKite_2.3.0.ipa",
+          "size": 64168709,
+          "localizedDescription": "## SideKite 2.3.0\n\n1. 重磅更新：新增免回环免Wi-Fi配对，有网就能用ID签，包括续签、ID签安装、高级应用管理等操作，全都不需要开本地回环，也不需要连Wi-Fi\n2. 新增Entitlements权限配置功能，可自行配置内存扩充、扩充虚拟地址空间等权限功能\n3. 一些问题、功能、细节和体验等优化、增强和修复，体验更好，效率更高\n\n---\n\n1. Major Update: Loopback-free & Wi-Fi-free pairing — use Apple ID signing anywhere with internet access, including renewal, Apple ID installation, and advanced app management, with no local loopback and no Wi-Fi required\n2. Added Entitlements configuration, allowing you to customize capabilities such as Increased Memory Limit and Extended Virtual Addressing\n3. Refinements, enhancements, and fixes across features, details, and overall experience for better usability and higher efficiency\n"
+        },
+        {
+          "version": "2.2.8",
+          "date": "2026-12-18T22:51:27Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.2.8/SideKite_2.2.8.ipa",
+          "size": 61747465,
+          "localizedDescription": "## What's New\n\n1. Refinements, enhancements, and fixes across features, details, and overall experience for better usability and higher efficiency\n\n## 更新日志\n\n1. 一些问题、功能、细节和体验等优化、增强和修复，体验更好，效率更高\n"
+        },
+        {
+          "version": "2.2.7",
+          "date": "2026-12-18T13:35:49Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.2.7/SideKite_2.2.7.ipa",
+          "size": 61455090,
+          "localizedDescription": "## What's New\n\n1. Refinements, enhancements, and fixes across features, details, and overall experience for better usability and higher efficiency\n\n## 更新日志\n\n1. 一些问题、功能、细节和体验等优化、增强和修复，体验更好，效率更高\n"
+        },
+        {
+          "version": "2.2.6",
+          "date": "2026-12-10T13:27:48Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.2.6/SideKite_2.2.6.ipa",
+          "size": 58283977,
+          "localizedDescription": "## What's New\r\n\r\n1. Adds version downgrading and decryption (dumping) for delisted App Store apps\r\n2. Deeply refines and upgrades Kite Assistant to handle and manage everything—including direct device control—so even beginners can master SideKite's powerful features\r\n3. Refinements, enhancements, and fixes across features, details, and overall experience for better usability and higher efficiency\r\n\r\nTips: Delisted LocalDevVPN can be downloaded directly from Purchased Apps in SideKite (without decryption) and installed directly without signing, or shared with others who can import it on SideKite's Signed Files page and install via Full Local or Semi-Local mode (permanent installation, no signing required).\r\n\r\n## 更新日志\r\n\r\n1. 新增已下架app版本降级和解密（脱壳）功能\r\n2. 全面深入优化小鸢助手，管控处理一切问题，包括直接操控你的设备，新手也能玩转sidekite强大功能\r\n3. 一些问题、功能、细节和体验等优化、增强和修复，体验更好，效率更高\r\n\r\nTips：已下架的localdevvpn可在sidekite里直接通过已购项目下载localdevvpn（不解密），并且不需要签名可以直接安装，或者直接分享给别人，别人导入sidekite已签名文件页面直接通过完全本地或半本地安装（永久安装，不需要签名）"
+        },
+        {
+          "version": "2.2.5",
+          "date": "2026-12-07T16:58:08Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.2.5/SideKite_2.2.5.ipa",
+          "size": 52719566,
+          "localizedDescription": "## What's New\r\n\r\n1. Adds version downgrading and decryption (dumping) for App Store and TestFlight apps\r\n2. Adds Kite Assistant (AI Agent) to manage and handle everything, including taking direct control of your device, so beginners can make full use of SideKite's powerful features\r\n3. Adds a built-in official software source\r\n4. A wide range of refinements and fixes across features, details, and the overall experience for greater efficiency\r\n\r\n## 更新日志\r\n\r\n1. 新增App Store和TestFlight的app版本降级和解密（脱壳）功能\r\n2. 新增小鸢助手（Ai Agent），管控处理一切，包括直接接管设备，新手也能玩转sidekite强大功能\r\n3. 新增内置官方软件源\r\n4. 一系列问题、功能、细节和体验等优化和修复，体验更好，效率更高\r\n"
+        },
+        {
+          "version": "2.2.2",
+          "date": "2026-11-21T15:19:08Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.2.2/SideKite_2.2.2.ipa",
+          "size": 41101914,
+          "localizedDescription": "## What's New\r\n\r\nFixed Apple ID sign-in issues and other bug fixes.\r\n\r\n## 更新日志\r\n\r\n修复Apple ID登录问题和其他一些问题"
+        },
+        {
+          "version": "2.2.1",
+          "date": "2026-11-20T09:39:20Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.2.1/SideKite_2.2.1.ipa",
+          "size": 41047388,
+          "localizedDescription": "## What's New\r\n\r\nFixed the Apple ID sign-in failures that started today.\r\n\r\n## 更新日志\r\n\r\n修复今天开始出现的Apple ID登录失败问题"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-11-18T22:53:09Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.2.0/SideKite_2.2.0.ipa",
+          "size": 41019849,
+          "localizedDescription": "## What's New\r\n\r\nVarious improvements and fixes across features, details, and the overall experience.\r\n\r\n## 更新日志\r\n\r\n一些问题、功能、细节和体验等优化和修复"
+        },
+        {
+          "version": "2.1.9",
+          "date": "2026-11-08T10:17:56Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.1.9/SideKite_2.1.9.ipa",
+          "size": 40655387,
+          "localizedDescription": "## What's New\r\n\r\n1. Various improvements and fixes across features, details, and the overall experience.\r\n\r\n## 更新日志\r\n\r\n1. 一系列问题、功能、细节和体验等优化和修复\r\n"
+        },
+        {
+          "version": "2.1.8",
+          "date": "2026-11-06T22:09:33Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.1.8/SideKite_2.1.8.ipa",
+          "size": 40500440,
+          "localizedDescription": "## What's New\r\n\r\n1. Various fixes and refinements to details and the user experience.\r\n2. With this update, users of SideKite 2.1.7 installed using Apple ID signing can also update in the app with one tap. Connect to Wi-Fi and turn on your VPN.\r\n\r\n## 更新日志\r\n\r\n1. 一些问题和细节、体验等优化和修复\r\n2. 此次更新2.1.7版本id签用户也可以app内一键更新，需连wifi和开vpn\r\n"
+        },
+        {
+          "version": "2.1.7",
+          "date": "2026-11-05T11:14:06Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.1.7/SideKite_2.1.7.ipa",
+          "size": 40454024,
+          "localizedDescription": "## English\r\n\r\n1. Improved advanced plugin management, including enabling and disabling plugins instantly without restarting the app, blocking external redirects, analyzing plugin crashes, and opening each plugin’s control panel directly without searching through the app.\r\n2. Improved signing logic and added automatic repair of damaged IPA files.\r\n3. Added renewal over cellular. All related Shortcuts can be exported directly from SideKite to your device for immediate use.\r\n4. Added self-pairing without a computer on iOS 27 and later.\r\n5. Added a built-in loopback VPN that can be turned on and off through Control Center, Shortcuts, and other quick actions. Not supported in SideKite installed using Apple ID signing.\r\n6. Improved SideKite’s self-reinstallation flow with fully automatic installation.\r\n7. Various fixes and refinements to details and the user experience.\r\n8. Updated the website and SideKite Pair. Apple ID-signed installations can use a handoff code for an out-of-the-box experience without configuration.\r\n\r\n## 简体中文\r\n\r\n1. 优化高级插件管理功能，功能强大，涵盖即时启停插件（无需重启app），禁止插件外部跳转，自我分析插件闪退异常，直接打开各插件操作面板（无需到处查找）等等功能\r\n2. 优化签名逻辑，新增自动修复损坏ipa文件\r\n3. 新增蜂窝续签，所有相关快捷指令可直接在sidekite里导出到设备上直接使用\r\n4. 新增自我配对功能（无需电脑，系统ios27及以上）\r\n5. 新增内置回环vpn，可通过控制中心、捷径等快捷开启、关闭（id签安装的sidekite不支持）\r\n6. sidekite自我覆盖安装流程优化，可全自动安装\r\n7. 一些问题和细节、体验等优化\r\n8. 官网和sidekitepair更新，id签可通过接续码安装，开箱即用，无需配置"
+        },
+        {
+          "version": "2.1.6",
+          "date": "2026-10-29T03:52:01Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.1.6/SideKite_2.1.6.ipa",
+          "size": 39226155,
+          "localizedDescription": "## English\r\n\r\n1. Improved Apple ID signing renewal, with substantially faster and more reliable renewals.\r\n2. Fixed file import through sharing in Apple ID-signed SideKite. To apply the fix, sign and reinstall over your existing installation once through the official website, or use SideKite 2.1.6 to sign and reinstall SideKite twice: the second installation must also be version 2.1.6 signed using version 2.1.6. SideKite installations signed by other methods need no action.\r\n3. Improved compatibility and stability, and fixed freezes during some operations and on certain pages.\r\n4. Apps and their extensions can now share one App ID slot. Signing an app with multiple plugins uses only one App ID slot, addressing insufficient slots when signing these apps with an Apple ID.\r\n5. Fixed failures to retrieve information for some apps in App Management.\r\n6. Improved signing logic for better performance and stability.\r\n7. Added “Pause selected plugins at launch” to the signing page. Control plugin loading on the first launch after installation, together with advanced plugin management.\r\n8. Other fixes, refinements, and performance improvements.\r\n9. Added compatibility with iPhone duo.\r\n\r\n## 简体中文\r\n\r\n1. 优化id签续签流程，id签续签速度和稳定性大幅提升\r\n2. 修复id签的sidekite分享导入文件异常的问题，需通过官网重新进行id签覆盖安装（进行一次）或通过 2.1.6版本sidekite来id签覆盖旧的sidekite（需进行两次，也就是用2.1.6版本来签2.1.6版本），不是id签的sidekite不用管\r\n3. 提高兼容性稳定性，修复部分操作或页面卡死情况\r\n4. 新增应用和扩展共用同一appid名额的功能，实现签名多插件应用只占用一个appid名额，解决多插件应用id签名额不足的问题\r\n5. 修复应用管理里的部分app信息获取失败的问题\r\n6. 优化签名逻辑，提升性能与稳定性\r\n7. 签名页新增“启动时暂停指定插件”功能，可控制应用在初次安装启动时的插件加载，配合高级插件管理功能使用\r\n8. 优化和修复其他问题和细节，提升性能\r\n9. 适配iPhone duo\r\n"
+        },
+        {
+          "version": "2.1.5",
+          "date": "2026-10-25T11:57:29Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.1.5/SideKite_2.1.5.ipa",
+          "size": 39204810,
+          "localizedDescription": "## 简体中文\r\n\r\n1. 新增ID签功能，具备自动续签、多账户登录、导出对应ID证书等等功能，在签名页把不同apple id当作不同证书来签名ipa\r\n2. 新增jit功能，可设置app自动开启jit权限\r\n3. 插件增强管理功能优化，适配性更强\r\n4. 高级应用管理增加设备app详情功能，能够查看app有效期、权限等等信息\r\n5. 新增修复档案导入功能，解决自签环境下部分app导入文件功能失效问题\r\n6. 优化签名逻辑，解决自签app用不了控制中心组件的问题\r\n7. 优化安装流程，发起安装不必返回前台\r\n8. 新增idevice安装方式，搭配高级安装，实现App Store版的安装体验\r\n9. 优化和解决其他一些已知问题\r\n\r\n## English\r\n\r\n1. Added Apple ID signing with automatic renewal, multi-account login, export of each account's signing certificate, and more. Use different Apple IDs as separate signing certificates on the signing page to sign IPAs.\r\n2. Added JIT support, including automatic JIT activation for apps.\r\n3. Improved plugin enhancement management for broader compatibility.\r\n4. Advanced App Management now shows details of device apps, including expiry, entitlements, and more.\r\n5. Added file-import repair to fix importing not working in some self-signed apps.\r\n6. Improved signing logic to fix Control Center controls not working in self-signed apps.\r\n7. Improved the installation flow: starting an installation no longer requires returning to the foreground.\r\n8. Added the idevice installation method, which works with Advanced Install for an App Store-like installation experience.\r\n9. Other improvements and fixes for known issues.\r\n"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-10-04T18:55:38Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.1.0/SideKite_2.1.0.ipa",
+          "size": 33187743,
+          "localizedDescription": "## 简体中文\r\n\r\n1. 重要：品牌图标名称和bundle id等焕新为SideKite，需通过app内备份等功能做数据迁移，部分服务旧版本可能不支持，更新最新版，不建议自行更换bundleid来覆盖旧版本\r\n2. 签名页新增插件增强功能，可实现“1.插件语言切换2.控制插件加载3.自动禁用问题插件4.控制插件弹窗5.直接打开或隐藏插件操作入口6.屏蔽插件的自动外部跳转7.插件及活动诊断”\r\n3. 优化越狱源相关模型，支持付费源下载，优化软件源/越狱源性能\r\n4. 新增批量签名功能，新增签名页新布局设置\r\n5. 新增ipa/deb等文件编辑依赖/解压/封装等功能\r\n6. 注入功能支持自定义注入路径/弱依赖/强依赖等\r\n7. 优化签名逻辑，新增共享容器兼容功能，解决自签情况下App Group与证书权限不匹配造成的闪退等问题\r\n8. 解决和优化其他细节与问题\r\n\r\n## English\r\n\r\n1. Important: The brand icon, name, bundle ID, and related identities have been refreshed as SideKite. Migrate your data using the in-app backup features. Older versions may not support some services; update to the latest version. Changing the bundle ID yourself to overwrite the old app is not recommended.\r\n2. Added plugin enhancements to the signing page: 1) switch plugin language; 2) control plugin loading; 3) automatically disable problematic plugins; 4) control plugin pop-ups; 5) directly open or hide plugin controls; 6) block plugins from automatically opening external destinations; 7) plugin and activity diagnostics.\r\n3. Improved jailbreak repository models, added support for downloads from paid repositories, and optimized app source and jailbreak repository performance.\r\n4. Added batch signing and new layout settings for the signing page.\r\n5. Added dependency editing, extraction, packaging, and related tools for IPA, DEB, and other files.\r\n6. Injection now supports custom paths, weak dependencies, strong dependencies, and more.\r\n7. Improved signing logic and added shared-container compatibility to address crashes and related issues caused by App Group entitlements not matching the certificate during self-signing.\r\n8. Fixed and refined other details and issues."
         }
       ]
     }

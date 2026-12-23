@@ -35,6 +35,11 @@ APPS = [
         "bundleIdentifier": "com.pxx917144686.App",
         "icon": "app.png",
     },
+    {
+        "upstream": "zhosix/sidekite",
+        "bundleIdentifier": "com.zhosix.sidekite",
+        "icon": "sidekite.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
