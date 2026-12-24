@@ -24,14 +24,19 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/update_apps.py
 
+      - name: Inject external-player tweak when upstream JavDB updates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/inject_extplayer.py
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- Apps.json; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Apps.json ipa
+          if git diff --cached --quiet; then
             echo "No upstream changes"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Apps.json
-          git commit -m "chore: sync Apps.json with upstream releases"
+          git commit -m "chore: sync Apps.json with upstream releases (+ inject extplayer)"
           git push
