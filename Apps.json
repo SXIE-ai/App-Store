@@ -64,13 +64,6 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
         {
-          "version": "0.9.14",
-          "date": "2026-12-24T13:06:19Z",
-          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.14/account-manager-ios-unsigned.ipa",
-          "size": 24080716,
-          "localizedDescription": "- release: v0.9.14\n- feat: 内置大脑直连编排、Muse视频切号、网关模型兼容、密码与E2EE重置、代理池与赞助商展示优化\n- chore: sync sponsors in README\n"
-        },
-        {
           "version": "0.9.13",
           "date": "2026-12-23T06:51:41Z",
           "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.13/account-manager-ios-unsigned.ipa",
@@ -370,13 +363,6 @@
       "localizedDescription": "pxx917144686/APP 的 iOS 应用发布。仓库说明：未完待续~ 不是最终版本~（To be continued, not the final version）。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
-        {
-          "version": "3.3.1",
-          "date": "2026-12-24T08:52:22Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.1/APP_3.3.1.ipa",
-          "size": 70117452,
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e70bd4df-6535-41e5-96d2-13f3b6cef110\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/972dcc4f-c51b-49ba-a971-be2110e05f2e\" />\r\n"
-        },
         {
           "version": "3.3.0",
           "date": "2026-12-22T09:21:21Z",
@@ -1069,6 +1055,13 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.7/APP_1.1.7.ipa",
           "size": 9629183,
           "localizedDescription": "解决:.sinf\r\n\r\n.sinf 文件是 Apple的壳 就是 DRM\r\n\r\n脱壳就是脱DRM\r\n\r\n因为下载的是未脱壳ipa,安装它,需要验证DRM~\r\n\r\n<img width=\"1207\" height=\"1280\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ca0772a8-398d-44f6-a5bd-0760661825e9\" />\r\n\r\n"
+        },
+        {
+          "version": "1.1.6",
+          "date": "2025-09-03T09:49:34Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.6/APP_1.1.6.ipa",
+          "size": 9613704,
+          "localizedDescription": "解决:iTunesMetadata.plist\r\n\r\n<img width=\"1280\" height=\"790\" alt=\"image\" src=\"https://github.com/user-attachments/assets/173e9c27-b2b4-4ddc-b519-a5a5b185b244\" />\r\n\r\n---\r\n\r\n<img width=\"823\" height=\"606\" alt=\"image\" src=\"https://github.com/user-attachments/assets/06edd579-bec9-4163-b2d3-4b99db57e991\" />\r\n"
         }
       ]
     },
@@ -1267,16 +1260,16 @@
       "name": "JavDB 外部播放版",
       "bundleIdentifier": "com.javdb6.com",
       "developerName": "SXIE",
-      "subtitle": "官方 v1.9.46 + 外部播放器跳转按钮",
-      "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，播放视频时右下角出现「▶ 外部播放」悬浮按钮（可拖动、位置会记住），一键把当前直链交给 Lenna / SenPlayer / Infuse / VidHub（x-callback-url play?url=），也可只复制直链。已补 LSApplicationQueriesSchemes，未检测到播放器时会给出提示。Bundle ID 与原版相同（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite 重签安装。此条目为手工维护，不随上游自动更新。",
+      "subtitle": "官方 v1.9.46 + 外部播放器跳转按钮（自动注入）",
+      "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口（可拖动、位置会记住），一键把当前播放直链交给 lenna / SenPlayer / SenPlayer（下载）/ Alook，也可只复制直链。••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目由 workflow 在上游发新版时自动重新注入。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/javdb-ext.png",
       "versions": [
         {
           "version": "1.9.46",
-          "date": "2026-12-24T00:47:00Z",
+          "date": "2026-12-22T11:09:02Z",
           "downloadURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/JavDB-extplayer-1.9.46.ipa",
-          "size": 14695518,
-          "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，播放视频时右下角出现「▶ 外部播放」悬浮按钮（可拖动、位置会记住），一键把当前直链交给 Lenna / SenPlayer / Infuse / VidHub（x-callback-url play?url=），也可只复制直链。已补 LSApplicationQueriesSchemes，未检测到播放器时会给出提示。Bundle ID 与原版相同（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite 重签安装。此条目为手工维护，不随上游自动更新。"
+          "size": 14697987,
+          "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口（可拖动、位置会记住），一键把当前播放直链交给 lenna / SenPlayer / SenPlayer（下载）/ Alook，也可只复制直链。••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目由 workflow 在上游发新版时自动重新注入。"
         }
       ]
     }
