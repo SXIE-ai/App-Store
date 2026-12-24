@@ -1255,6 +1255,23 @@
           "localizedDescription": "1.9.39 正式版更新內容：\r\n\r\n- 通知：在「我的」裡查看站內通知，有新消息時會顯示小紅點\r\n- 我的回饋：可以查看自己提交過的回饋，和客服來回對話，回覆裡也能附圖片\r\n- 高級搜索：可以按類別、日期、評分、演員、片商、類別標籤等條件組合搜索\r\n- 手氣不錯：首頁新增入口，隨機推薦影片，可以一鍵換一組\r\n- 改版「看短評」板塊\r\n- 平板介面初步適配\r\n- Android 新增畫中畫（設定中開啟，預設關閉）\r\n- 影片列表新增「今日首種」「昨日首種」標籤\r\n- 磁鏈列表新增 ED2K 連結\r\n- 切到後台時，最近任務裡的 App 畫面會被模糊，保護隱私\r\n- 設置裡新增「高刷新率」（僅安卓）和「螢幕常亮」開關，預設都開啟\r\n- 重構離線下載：支援斷點續傳，下載完直接儲存成 MP4\r\n- 最佳化註冊帳號流程\r\n- 新增簡體中文介面：可在「設置 → 多語言」選擇「簡體中文」。\r\n- 新增「預測性返回」開關（Android 14 以上）：位於「設置」。\r\n- 首頁「我的關注」：預設標籤可刪除，刪光後可一鍵加回常用標籤\r\n- 播放器左右滑動調整進度更精準：小幅滑動微調，大幅滑動快速跳轉\r\n- 回饋輸入框支援換行\r\n- 未付款訂單新增「補充信息給客服」：可按客服留言補充文字或截圖。\r\n- 修正安卓連續快速滑動返回後，之後每次返回都會一次退兩頁的問題。\r\n- 修正 Android 15 使用三鍵導覽時，畫面底部被系統導覽列遮住、按鈕無法點擊的問題。\r\n- 修正 Android 返回手勢導致畫面無法點擊的問題\r\n- 修正深色模式下，進入或返回頁面時畫面閃白的問題\r\n- 修正影片詳情頁底部磁鏈列表上拉不順的問題\r\n- 其他最佳化和 BUG 修復\r\n\r\n\r\n⚠️ Android 版系統要求： Android 12+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore](https://altstore.io/) 工具的側載安裝。"
         }
       ]
+    },
+    {
+      "name": "JavDB 外部播放版",
+      "bundleIdentifier": "com.javdb6.com",
+      "developerName": "SXIE",
+      "subtitle": "官方 v1.9.46 + 外部播放器跳转按钮",
+      "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，播放视频时右下角出现「▶ 外部播放」悬浮按钮（可拖动、位置会记住），一键把当前直链交给 Lenna / SenPlayer / Infuse / VidHub（x-callback-url play?url=），也可只复制直链。已补 LSApplicationQueriesSchemes，未检测到播放器时会给出提示。Bundle ID 与原版相同（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite 重签安装。此条目为手工维护，不随上游自动更新。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/javdb-ext.png",
+      "versions": [
+        {
+          "version": "1.9.46",
+          "date": "2026-12-24T00:47:00Z",
+          "downloadURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/JavDB-extplayer-1.9.46.ipa",
+          "size": 14695518,
+          "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，播放视频时右下角出现「▶ 外部播放」悬浮按钮（可拖动、位置会记住），一键把当前直链交给 Lenna / SenPlayer / Infuse / VidHub（x-callback-url play?url=），也可只复制直链。已补 LSApplicationQueriesSchemes，未检测到播放器时会给出提示。Bundle ID 与原版相同（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite 重签安装。此条目为手工维护，不随上游自动更新。"
+        }
+      ]
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png",
