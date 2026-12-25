@@ -378,6 +378,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
         {
+          "version": "3.3.2",
+          "date": "2026-12-25T17:39:02Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.2/APP_3.3.2.ipa",
+          "size": 70257601,
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />\r\n"
+        },
+        {
           "version": "3.3.1",
           "date": "2026-12-24T08:52:22Z",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.1/APP_3.3.1.ipa",
@@ -1069,13 +1076,6 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.8/APP_1.1.8.ipa",
           "size": 9650131,
           "localizedDescription": "<img width=\"1320\" height=\"2868\" alt=\"IMG_1105\" src=\"https://github.com/user-attachments/assets/cbf5d42f-0b98-41ff-b6dd-db5e8a5ab979\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"IMG_1109\" src=\"https://github.com/user-attachments/assets/4bda93e1-27bb-4856-a4bf-4ab984771103\" />\r\n"
-        },
-        {
-          "version": "1.1.7",
-          "date": "2025-09-03T14:29:13Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.7/APP_1.1.7.ipa",
-          "size": 9629183,
-          "localizedDescription": "解决:.sinf\r\n\r\n.sinf 文件是 Apple的壳 就是 DRM\r\n\r\n脱壳就是脱DRM\r\n\r\n因为下载的是未脱壳ipa,安装它,需要验证DRM~\r\n\r\n<img width=\"1207\" height=\"1280\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ca0772a8-398d-44f6-a5bd-0760661825e9\" />\r\n\r\n"
         }
       ]
     },
