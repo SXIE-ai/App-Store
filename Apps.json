@@ -1105,6 +1105,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/sidekite.png",
       "versions": [
         {
+          "version": "2.3.2",
+          "date": "2026-12-26T11:04:42Z",
+          "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.3.2/SideKite_2.3.2.ipa",
+          "size": 64589454,
+          "localizedDescription": "## What's New\n\n1. Fixed an issue causing Apple ID sign-in failures that occurred today\n2. Refinements, enhancements, and fixes across features, details, and overall experience for better usability and higher efficiency\n\n## 更新日志\n\n1. 修复今天出现的Apple ID登录失败问题\n2. 一些问题、功能、细节和体验等优化、增强和修复，体验更好，效率更高\n"
+        },
+        {
           "version": "2.3.1",
           "date": "2026-12-23T09:08:20Z",
           "downloadURL": "https://github.com/zhosix/sidekite/releases/download/v2.3.1/SideKite_2.3.1.ipa",
