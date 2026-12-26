@@ -378,11 +378,25 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
         {
+          "version": "3.3.4",
+          "date": "2026-12-26T09:57:05Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.4/APP_3.3.4.ipa",
+          "size": 70370411,
+          "localizedDescription": "```js\r\n\r\n1.改进：TF页的ipa下载器，从 Swift 改成 Rust\r\n\r\n```"
+        },
+        {
+          "version": "3.3.3",
+          "date": "2026-12-26T07:32:44Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.3/APP_3.3.3.ipa",
+          "size": 70289665,
+          "localizedDescription": "```js\r\n\r\n1.改进：下架应用 图标显示\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/588a1955-d2ce-45a6-a906-49d069d3b5fc\" />\r\n<img width=\"1320\" height=\"2368\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bba25b82-6919-4f66-8f4a-b4a50a66d844\" />\r\n"
+        },
+        {
           "version": "3.3.2",
           "date": "2026-12-25T17:39:02Z",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.2/APP_3.3.2.ipa",
           "size": 70257601,
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />\r\n"
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c1215a7c-89b2-4945-bced-50abc9ba5025\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9f724790-6c0f-43be-b5d6-fa94ec311e5b\" />\r\n\r\n\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />\r\n"
         },
         {
           "version": "3.3.1",
@@ -1062,20 +1076,6 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.0.1/APP_2.0.1.ipa",
           "size": 18505921,
           "localizedDescription": "# 修复“已知问题”\r\n\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/4315f7c2-d8c7-484f-ab98-13393b34f0d2\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/b838b68c-258b-41da-a899-cee171d24600\" alt=\"Preview\" width=\"300\" />\r\n    \r\n<img src=\"https://github.com/user-attachments/assets/d98b6040-9646-4feb-a4f9-b7d3cd766e26\" alt=\"Preview\" width=\"300\" /> \r\n \r\n<img src=\"https://github.com/user-attachments/assets/6fed7083-eba3-48cf-81de-beb665dc600d\" alt=\"Preview\" width=\"300\" />\r\n \r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">\r\n\r\n\r\n"
-        },
-        {
-          "version": "2.0",
-          "date": "2025-09-09T13:58:18Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.0/APP_2.0.ipa",
-          "size": 16658229,
-          "localizedDescription": "# 修复“已知问题”\r\n\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/df40ef99-288b-4797-be04-5d59682f9ea5\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/6433e429-21f5-47b7-a488-42cada0c7ac8\" alt=\"Preview\" width=\"300\" />\r\n    \r\n<img src=\"https://github.com/user-attachments/assets/37e52cb9-b39d-48e0-92cb-943d60b55ece\" alt=\"Preview\" width=\"300\" /> \r\n \r\n<img src=\"https://github.com/user-attachments/assets/e86509b5-5b79-4282-92a3-0550b60a03a1\" alt=\"Preview\" width=\"300\" />\r\n \r\n<img src=\"https://github.com/user-attachments/assets/19ed634d-fb4d-46ee-9e2b-8d98d7a97cdb\" alt=\"Preview\" width=\"300\" />\r\n     \r\n<img src=\"https://github.com/user-attachments/assets/df40ef99-288b-4797-be04-5d59682f9ea5\" alt=\"Preview\" width=\"300\" />\r\n \r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">"
-        },
-        {
-          "version": "1.1.8",
-          "date": "2025-09-05T05:04:26Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/1.1.8/APP_1.1.8.ipa",
-          "size": 9650131,
-          "localizedDescription": "<img width=\"1320\" height=\"2868\" alt=\"IMG_1105\" src=\"https://github.com/user-attachments/assets/cbf5d42f-0b98-41ff-b6dd-db5e8a5ab979\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"IMG_1109\" src=\"https://github.com/user-attachments/assets/4bda93e1-27bb-4856-a4bf-4ab984771103\" />\r\n"
         }
       ]
     },
