@@ -64,6 +64,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
         {
+          "version": "0.9.16",
+          "date": "2026-12-27T19:29:47Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.16/account-manager-ios-unsigned.ipa",
+          "size": 24138610,
+          "localizedDescription": "- ci: 错峰调度社区版桌面构建于 iOS 之后，确保同时最多占用 2 个 macOS runner\n- ci: 添加 workflow concurrency 防并发占满 macOS runner 并用预编译 xcodegen 加速 iOS 构建\n- ci(ios): iOS 构建切至 macos-15-intel 避开 arm64 runner 排队超时\n- ci(macos): 桌面 macOS 构建切至 macos-15-intel 避开 arm64 runner 排队超时\n- fix(linux): 修复 read_linux_cookie_specs max_age_secs 类型为 i64 并修正 direct_chat cfg 分支\n- ci: 桌面 macOS 切至 macos-26 并输出完整 Linux 无色编译诊断标注\n- ci(linux): 补全 xcap/enigo/AppImage 依赖、分流 macOS runner 并输出 Linux 失败诊断标注\n- fix(linux): 补全 Linux 剪贴板写入条件编译并配置 tauri.linux.conf.json 规避 deb 中文包名报错\n- release: v0.9.16\n- feat: Ubuntu构建与社区版隔离更新、IP纯净度与测速链路可视化、iOS内置代理恢复、Windows防闪退与6+成员群聊性能优化、Muse协议修复及邮箱验证码60s冷却\n- chore: sync sponsors in README\n\n## 版本说明与可验证性\n- **源码提交**：`8b4ee695f789c312d1a246f7d9b44c90a3bbd469`\n- **官方版（本页面 `account-manager-*`）**：包含官方私有扩展（Pro 功能）与官方服务地址配置；匿名使用统计默认开启（可在设置中随时关闭，使用每日轮换匿名 ID，不携带云账号 Token）。\n- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包已单独发布至 [叠号社区版 v0.9.16-community](https://github.com/ldjx7/multi-agent-account-manager/releases/tag/v0.9.16-community)。\n- **校验文件**：`SHA256SUMS.txt`；网络请求与隐私清单见仓库 `PRIVACY.md`。\n"
+        },
+        {
           "version": "0.9.15",
           "date": "2026-12-25T05:43:17Z",
           "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.15/account-manager-ios-unsigned.ipa",
