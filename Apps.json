@@ -9,6 +9,13 @@
       "developerName": "soci-art",
       "versions": [
         {
+          "version": "1.0.8",
+          "date": "2026-12-28T06:36:44Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.8/3uFPSync-iOS-1.0.8-unsigned.ipa",
+          "size": 10494332,
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.8.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.8\n\n## 更新内容\n\n- 支持 **3uTools（c1f2）与 i4（a775）** 双授权路线\n- 内置 LocalDevVPN 同时提供 c1f2 与 a775 版本\n- 手动导入的 IPA 会根据当前授权服务自动处理，支持 c1f2/a775 互转\n- 新增 iOS 15/16 支持：\n  - 通过任意回环（内置回环、LocalDevVPN 或其他反射方案）连接 `10.7.0.1:62078`\n  - 使用 classic pairing file 完成首次授权\n  - classic ATC 支持明文与 TLS\n  - classic AFC 上传 + installation_proxy 安装\n  - 支持安装进度、取消和失败分类\n- iOS 17/18/26/27 保持原有 RSD/RemotePairing 路径，不受 classic 分支影响\n- 授权记录按 3u/i4 分开保存在 Keychain，卸载重装/更换配对文件不丢\n- 支持分别显示 3uTools 与 i4 的首次授权时间\n- 日志与进度：\n  - 3u/i4 动态日志\n  - 6 语言翻译\n  - 上传前清理旧 staging\n  - 128 KB 上传、60 秒超时、取消立即断链\n- 拒绝 c1f2/a775 混合 selector 包\n- 源凭证仅保存在本机 Keychain，日志 UDID 掩码\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除"
+        },
+        {
           "version": "1.0.6",
           "date": "2026-12-21T16:04:17Z",
           "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.6/3uFPSync-iOS-1.0.6-unsigned.ipa",
@@ -63,6 +70,20 @@
       "localizedDescription": "基于 Tauri 2 构建的跨平台 AI 助手多账号隔离、多智能体群聊编排与本地/远程电脑操控工作台。支持 Muse、Hark、Cue、小豆、ChatGPT·Dot 等多平台账号隔离与原生协议直连、端到端加密多端同步、代理池与 iOS 内置 sing-box。安装后应用名称为「叠号」。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
+        {
+          "version": "0.9.18",
+          "date": "2026-12-28T09:26:25Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.18/account-manager-ios-unsigned.ipa",
+          "size": 24192327,
+          "localizedDescription": "- release: v0.9.18 修复 Muse 连接 GitHub 授权拦截、多活动抽奖并存、赞助商弹窗优化与热更字段透传\n\n## 版本说明与可验证性\n- **源码提交**：`58ac3cf892e4cd50cbb59d258458f449fdb88c24`\n- **官方版（本页面 `account-manager-*`）**：包含官方私有扩展（Pro 功能）与官方服务地址配置；匿名使用统计默认开启（可在设置中随时关闭，使用每日轮换匿名 ID，不携带云账号 Token）。\n- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包已单独发布至 [叠号社区版 v0.9.18-community](https://github.com/ldjx7/multi-agent-account-manager/releases/tag/v0.9.18-community)。\n- **校验文件**：`SHA256SUMS.txt`；网络请求与隐私清单见仓库 `PRIVACY.md`。\n"
+        },
+        {
+          "version": "0.9.17",
+          "date": "2026-12-28T06:01:04Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.17/account-manager-ios-unsigned.ipa",
+          "size": 24164144,
+          "localizedDescription": "- fix: Android Muse cloud browser and desktop/mobile proxy speedtest & TUN bypass\n- release: v0.9.17 支持 R2 预签名直连同步、快照 304 协商与最低版本升级提示\n\n## 版本说明与可验证性\n- **源码提交**：`d71eb8013864de60a91edf802faf8940b8847061`\n- **官方版（本页面 `account-manager-*`）**：包含官方私有扩展（Pro 功能）与官方服务地址配置；匿名使用统计默认开启（可在设置中随时关闭，使用每日轮换匿名 ID，不携带云账号 Token）。\n- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包已单独发布至 [叠号社区版 v0.9.17-community](https://github.com/ldjx7/multi-agent-account-manager/releases/tag/v0.9.17-community)。\n- **校验文件**：`SHA256SUMS.txt`；网络请求与隐私清单见仓库 `PRIVACY.md`。\n"
+        },
         {
           "version": "0.9.16",
           "date": "2026-12-27T19:29:47Z",
@@ -384,6 +405,13 @@
       "localizedDescription": "pxx917144686/APP 的 iOS 应用发布。仓库说明：未完待续~ 不是最终版本~（To be continued, not the final version）。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
+        {
+          "version": "3.3.5",
+          "date": "2026-12-28T04:15:36Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.5/APP_3.3.5.ipa",
+          "size": 69128217,
+          "localizedDescription": "```js\r\n\r\n1.搜索页：下架记录-返回错误（没有清空 legacyResults下架应用结果）\r\n2.TF页：下载ipa，提升加载速度\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e6137cde-3e3f-4ce3-93cf-f24d150593c8\" />\r\n"
+        },
         {
           "version": "3.3.4",
           "date": "2026-12-26T09:57:05Z",
@@ -1076,13 +1104,6 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.1.0/APP_2.1.0.ipa",
           "size": 21599839,
           "localizedDescription": "![telegram-cloud-photo-size-5-6215162168505125478-y](https://github.com/user-attachments/assets/bad6b3e5-fae1-403a-886b-721f9d03087d)\r\n\r\n![telegram-cloud-photo-size-5-6215088711679461393-y](https://github.com/user-attachments/assets/8e02558a-951e-49d1-a589-c416edf07c6b)\r\n\r\n![telegram-cloud-photo-size-5-6215230084822977076-y](https://github.com/user-attachments/assets/0ffd8c40-e7a9-440d-b7e5-92b50e40393f)\r\n"
-        },
-        {
-          "version": "2.0.1",
-          "date": "2025-09-14T13:50:46Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.0.1/APP_2.0.1.ipa",
-          "size": 18505921,
-          "localizedDescription": "# 修复“已知问题”\r\n\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/4315f7c2-d8c7-484f-ab98-13393b34f0d2\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/b838b68c-258b-41da-a899-cee171d24600\" alt=\"Preview\" width=\"300\" />\r\n    \r\n<img src=\"https://github.com/user-attachments/assets/d98b6040-9646-4feb-a4f9-b7d3cd766e26\" alt=\"Preview\" width=\"300\" /> \r\n \r\n<img src=\"https://github.com/user-attachments/assets/6fed7083-eba3-48cf-81de-beb665dc600d\" alt=\"Preview\" width=\"300\" />\r\n \r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">\r\n\r\n\r\n"
         }
       ]
     },
@@ -1234,6 +1255,13 @@
       "localizedDescription": "JavDB, the most comprehensive online database of adult videos, and you can search and view all of adult videos in Japan with Censored, Uncensored, Western, Anime and FC2.",
       "versions": [
         {
+          "version": "1.9.47",
+          "date": "2026-12-28T07:55:11Z",
+          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.47/jdb_official_v1.9.47.7.ipa",
+          "size": 14786667,
+          "localizedDescription": "- TOP250 榜單新增「VR」和「LTX破解」兩個分類\r\n- 影片列表新增「含LTX磁鏈」標識，方便快速識別帶 LTX 破解磁鏈的影片\r\n- 新增磁鏈提交功能，並在「我的」中新增「我的磁鏈提交」查看審核記錄\r\n- 影片詳情頁增加「想看破解版」按鈕 和「我的-求LTX破解」頁面，可收到LTX資源上線紅點通知。\r\n- 短評互動體驗優化：\r\n  - 支持直接點擊短評中的番號跳轉搜索\r\n  - 支持點擊短評中的磁鏈、ED2K 鏈接，彈出操作菜單快捷複製或打開\r\n- 詳情頁、清單、收藏、看過 / 想看等多個頁面頂部欄補充快捷搜索入口\r\n- 支付與訂單體驗優化\r\n- 其他性能和內存佔用優化以及 BUG 修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的側載安裝。"
+        },
+        {
           "version": "1.9.46",
           "date": "2026-12-22T11:09:02Z",
           "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.46/jdb_official_v1.9.46.2.ipa",
@@ -1288,16 +1316,16 @@
       "name": "JavDB 外部播放版",
       "bundleIdentifier": "com.javdb6.com",
       "developerName": "SXIE",
-      "subtitle": "官方 v1.9.46 + 外部播放器跳转按钮（自动注入）",
-      "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口（可拖动、位置会记住），一键把当前播放直链交给 lenna / SenPlayer / SenPlayer（下载）/ Alook，也可只复制直链。••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目由 workflow 在上游发新版时自动重新注入。",
+      "subtitle": "官方 v1.9.47 + 外部播放器跳转按钮（自动注入）",
+      "localizedDescription": "基于官方 JavDB v1.9.47 IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口（可拖动、位置会记住），一键把当前播放直链交给 lenna / SenPlayer / SenPlayer（下载）/ Alook，也可只复制直链。••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目由 workflow 在上游发新版时自动重新注入。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/javdb-ext.png",
       "versions": [
         {
-          "version": "1.9.46",
-          "date": "2026-12-22T11:09:02Z",
-          "downloadURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/JavDB-extplayer-1.9.46.ipa",
-          "size": 14697987,
-          "localizedDescription": "基于官方 JavDB v1.9.46 IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口（可拖动、位置会记住），一键把当前播放直链交给 lenna / SenPlayer / SenPlayer（下载）/ Alook，也可只复制直链。••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目由 workflow 在上游发新版时自动重新注入。"
+          "version": "1.9.47",
+          "date": "2026-12-28T07:55:11Z",
+          "downloadURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/JavDB-extplayer-1.9.47.ipa",
+          "size": 14761594,
+          "localizedDescription": "基于官方 JavDB v1.9.47 IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口（可拖动、位置会记住），一键把当前播放直链交给 lenna / SenPlayer / SenPlayer（下载）/ Alook，也可只复制直链。••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目由 workflow 在上游发新版时自动重新注入。"
         }
       ]
     }
