@@ -243,6 +243,7 @@ def check_output_ipa(path):
 def description(ver):
     return ("基于官方 JavDB v%s IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口"
             "（可拖动、位置会记住），一键把当前播放直链交给 %s，也可只复制直链。"
+            "面板与按钮为液态玻璃材质，白天浅色、夜间深色自动切换。"
             "••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。"
             "已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（%s），安装会替换原版；"
             "IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。"
@@ -270,11 +271,22 @@ def main():
     out_path = os.path.join(IPA_DIR, out_name)
     log("upstream latest=%s extplayer current=%s target=%s" % (ver, cur, out_name))
     if cur == ver and os.path.isfile(out_path) and os.path.getsize(out_path) == (ext["versions"][0].get("size") or -1):
-        log("up to date, nothing to do")
-        return
-    if cur == ver and os.path.isfile(out_path):
-        # 文件在但 size 记录不对，只修元数据
-        log("ipa exists but size mismatch in manifest, fixing metadata")
+        # 版本与 size 都对上，还要确认包里的 dylib 就是当前预编译那份（dylib 升级但版本号没变时需重建）
+        try:
+            with zipfile.ZipFile(out_path) as z:
+                embedded = z.read("Payload/Runner.app/Frameworks/JDBExtPlayer.dylib")
+            with open(DYLIB, "rb") as f:
+                want = f.read()
+        except Exception as e:
+            embedded = b""
+            want = b"?"
+            log("dylib check failed (%s), rebuild" % e)
+        if embedded == want:
+            log("up to date, nothing to do")
+            return
+        log("embedded dylib differs from repo dylib, rebuilding")
+    elif cur == ver and os.path.isfile(out_path):
+        log("ipa exists but size mismatch in manifest, rebuilding")
 
     work = tempfile.mkdtemp(prefix="extinject-")
     try:
