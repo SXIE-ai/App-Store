@@ -21,11 +21,6 @@ APPS = [
         "icon": "3uFPSync.png",
     },
     {
-        "upstream": "ldjx7/multi-agent-account-manager",
-        "bundleIdentifier": "com.ldjx.accountmanager",
-        "icon": "diehao.png",
-    },
-    {
         "upstream": "linqianyi-vip/ai-tongchou",
         "bundleIdentifier": "com.example.aigroup",
         "icon": "aitongchou.png",
