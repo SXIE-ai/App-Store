@@ -45,6 +45,11 @@ APPS = [
         "bundleIdentifier": "com.example.astarte-prod3",
         "icon": "javdb.png",
     },
+    {
+        "upstream": "aimod-cc/Agent2API",
+        "bundleIdentifier": "com.agent2api.mobile",
+        "icon": "agent2api.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
