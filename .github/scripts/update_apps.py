@@ -35,6 +35,11 @@ APPS = [
         "bundleIdentifier": "com.zhosix.sidekite",
         "icon": "sidekite.png",
     },
+    {
+        "upstream": "FrizzleM/SideInstaller",
+        "bundleIdentifier": "com.frizzlem.sideinstaller",
+        "icon": "sideinstaller.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
