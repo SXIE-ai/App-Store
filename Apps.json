@@ -1349,6 +1349,23 @@
           "localizedDescription": "基于官方 JavDB v1.9.47 IPA 重打包：注入 JDBExtPlayer.dylib，视频详情页出现「•••」悬浮入口（可拖动、位置会记住），一键把当前播放直链交给 lenna / SenPlayer / SenPlayer（下载）/ Alook，也可只复制直链。面板与按钮为液态玻璃材质，白天浅色、夜间深色自动切换。••• 只在视频详情页显示；切换影片会等待新直链，避免交出过期地址。已补 LSApplicationQueriesSchemes。Bundle ID 与原版一致（com.javdb6.com），安装会替换原版；IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目由 workflow 在上游发新版时自动重新注入。"
         }
       ]
+    },
+    {
+      "name": "Agent2API",
+      "bundleIdentifier": "com.agent2api.mobile",
+      "developerName": "aimod-cc",
+      "subtitle": "本地 AI 路由网关 + Agent 客户端接管（手机端）",
+      "localizedDescription": "Agent2API 手机端：本地 AI 路由网关 + Agent 客户端接管的配套 App。\n网关复用各家 Agent 客户端登录态（WorkBuddy、CodeBuddy、Qoder、ModelScope 等 50+ 家），统一成 OpenAI / Anthropic / 生图接口，支持多账号选路、签到、余额与请求报表；手机端连上网关后可看总览与用量、管理账号、一键签到、查看模型、对话测试和开关反代。\n\n注意：① 需自行部署 Agent2API 网关（Windows / macOS / Linux / Docker，默认端口 3065），也可以手机浏览器直接打开 http://<网关IP>:3065/m 用 PWA；② Release 里的 IPA 未签名，需用 SideStore / SideKite / LiveContainer 等重签安装。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/agent2api.png",
+      "versions": [
+        {
+          "version": "3.7.8",
+          "date": "2026-12-29T06:19:33Z",
+          "downloadURL": "https://github.com/aimod-cc/Agent2API/releases/download/v3.7.8/Agent2API-3.7.8.ipa",
+          "size": 4300560,
+          "localizedDescription": "## 核心更新\n\n1. 新增：管理面板登录安全入口保护，支持在设置中自定义或随机生成入口路径（支持环境变量配置与应急旁路），未通过安全入口访问面板或登录接口直接返回 404；桌面端远端连接与手机端同步支持自动识别或填写安全入口。\n2. 新增：跨端插件登录、短信验证与定时任务人机验证新增 7 款引擎（腾讯验证码、极验四代、网易易盾、顶象、Cloudflare Turnstile、Google reCAPTCHA v2、hCaptcha，累计 10 款），桌面端、网页端与手机端同步支持，并为来源敏感引擎提供受控独立承载页。\n3. 新增：调试报文模式升级为「关闭 / 仅错误 / 全部」三档，支持仅自动留存真实失败请求的上下游原始报文、错误自动分类与敏感信息脱敏，并优化请求详情原文切换与导出体验。\n4. 新增：账号并发与本地限速升级为先来先服务（FIFO）公平排队与精准定向唤醒，消除新请求插队且不阻塞其他空闲账号；请求列表与详情页同步展示实时排队位次、排队耗时与各阶段耗时瀑布图。\n5. 新增：阿里云百炼与腾讯云国内版 Token Plan 预置提供商模板及配套模型定价（#1117）。\n6. 优化：IP 黑名单细化网关与面板隔离，API Key 认证失败触发的自动封禁不再连坐管理面板；新增全屏封禁状态提示页（展示封禁原因、倒计时与内网代理透传提醒），解封后自动恢复刷新。\n7. 修复：增强流式空闲超时识别，过滤空分片与纯保活心跳防止卡死请求无限挂起；为 Gemini、Antigravity、智谱清言及插件流式补充结束标记后的短宽限收口，完整保留晚到的用量统计并及时释放连接。\n8. 修复：CatPaw 对话托管新增官方余额不足提示识别，避免余额不足文案被当成正常成功回答返回并阻断自动切号。\n\n## 其他更新\n\n1. 新增：桌面端与手机端「网关密钥」页支持按启用状态、用量额度、有效期、并发与限制范围进行多维度筛选。\n2. 优化：优化账号列表限流状态、额度窗口展示与加载反馈，手机端新增跨页面数据缓存以提升切页流畅度；网页端细化脚本加载失败诊断并在服务升级后引导刷新。\n3. 修复：修复 Windows 下 Antigravity 独立多开扫描进程遇到中文路径时发生越界崩溃的问题（#1160），并清理新建 Agent 配置时多余的默认模型自动覆盖。\n4. 更新：同步升级软件内置「Agent2API 插件制作」技能至 `1.0.16`，并更新主程序插件开发文档、六语安装文档、六语 README 反馈说明及多语言界面文案。\n5. 版本：3.7.7 → 3.7.8\n\n"
+        }
+      ]
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/3uFPSync.png",
