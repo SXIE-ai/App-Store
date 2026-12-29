@@ -9,6 +9,13 @@
       "developerName": "soci-art",
       "versions": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-29T09:43:28Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
+          "size": 9889565,
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0（build 2）\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n- 构建号升至 2（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`，build 2）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`\n"
+        },
+        {
           "version": "1.0.9",
           "date": "2026-12-28T17:03:14Z",
           "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
@@ -77,6 +84,13 @@
       "localizedDescription": "基于 Tauri 2 构建的跨平台 AI 助手多账号隔离、多智能体群聊编排与本地/远程电脑操控工作台。支持 Muse、Hark、Cue、小豆、ChatGPT·Dot 等多平台账号隔离与原生协议直连、端到端加密多端同步、代理池与 iOS 内置 sing-box。安装后应用名称为「叠号」。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/diehao.png",
       "versions": [
+        {
+          "version": "0.9.19",
+          "date": "2026-12-29T10:03:28Z",
+          "downloadURL": "https://github.com/ldjx7/multi-agent-account-manager/releases/download/v0.9.19/account-manager-ios-unsigned.ipa",
+          "size": 24495735,
+          "localizedDescription": "- release: v0.9.19 优化测速引擎与跨平台 TUN 绕过、支持订阅私有 DoH 解析、修复多账号切换串号与进度条显示异常、优化 Muse 实时视频额度自动切号及群聊/同步稳定性\n\n## 版本说明与可验证性\n- **源码提交**：`8cc6a7597cd1879fb704227c9c498d7ce2efa565`\n- **官方版（本页面 `account-manager-*`）**：包含官方私有扩展（Pro 功能）与官方服务地址配置；匿名使用统计默认开启（可在设置中随时关闭，使用每日轮换匿名 ID，不携带云账号 Token）。\n- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包将单独发布至 [叠号社区版 v0.9.19-community](https://github.com/ldjx7/multi-agent-account-manager/releases/tag/v0.9.19-community)。\n- **校验文件**：`SHA256SUMS.txt`；网络请求与隐私清单见仓库 `PRIVACY.md`。\n"
+        },
         {
           "version": "0.9.18",
           "date": "2026-12-28T09:26:25Z",
@@ -412,6 +426,13 @@
       "localizedDescription": "pxx917144686/APP 的 iOS 应用发布。仓库说明：未完待续~ 不是最终版本~（To be continued, not the final version）。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
+        {
+          "version": "3.3.7",
+          "date": "2026-12-29T06:59:28Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.7/APP_3.3.7.ipa",
+          "size": 69202904,
+          "localizedDescription": "```js\r\n\r\n1.改进：“玻璃”的效果\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1ea73982-0074-4477-a789-fd6a841dbd79\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4e20142e-e2f9-401e-976f-f6be4484fbd3\" />\r\n"
+        },
         {
           "version": "3.3.6",
           "date": "2026-12-28T14:57:59Z",
@@ -1104,13 +1125,6 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.2.1/APP_2.2.1.ipa",
           "size": 18224418,
           "localizedDescription": "# 2.2.0修改:\r\n\r\n```js\r\n1、精简下载流程的 代码~ 修复重复弹出下载 思考新增APP购买功能(认为跳转Apple商店最靠谱)\r\n\r\n2、修复退出APP后台,丢失下载任务\r\n\r\n3、删除第三方源功能页面和全部实现代码, 替换为下载任务\r\n\r\n4、修复下载任务右上角的颜色切换与设设置页面的颜色切换,同步统一\r\n\r\n5、把IOS26液体玻璃UI开关,移动到显眼位置\r\n```\r\n\r\n# 2.2.1修复:\r\n\r\n```js\r\n1、签名页面导入文件,导致APP卡住或崩溃\r\n2、 设置页面,iOS26UI开关无效,子开关却有效问题\r\n3、下载任务模块,在多次退出APP后台,丢失了安装按钮问题\r\n```"
-        },
-        {
-          "version": "2.1.1",
-          "date": "2025-09-15T17:53:02Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.1.1/APP_2.1.1.ipa",
-          "size": 21567673,
-          "localizedDescription": "# nil~\r\n\r\n\r\nhttps://github.com/user-attachments/assets/f203150b-fb16-485c-9d93-71e118a0f7c8\r\n\r\n\r\nhttps://github.com/user-attachments/assets/9080cec3-3c8e-4a9f-958d-c571e79c2d34\r\n\r\n![IMG_75057E4B711F-1](https://github.com/user-attachments/assets/4f12eb76-bdd8-4427-9958-3e1bf6d78a76)\r\n"
         }
       ]
     },
