@@ -11,7 +11,7 @@
 
 用法：
   python3 inject_extplayer.py [--source-ipa /path/to/local.ipa]
-默认从 Apps.json 里官方条目的最新版本 downloadURL 下载；--source-ipa 供本地验证用。
+默认从上游 bdvajstudio/javdb 的最新 Release 下载官方 IPA（不再依赖 Apps.json 里的官方条目）；--source-ipa 供本地验证用。
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ DYLIB = os.path.join(ROOT, ".github", "scripts", "javdb_extplayer", "JDBExtPlaye
 ICON_URL = "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/javdb-ext.png"
 RAW_BASE = "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/"
 
-OFFICIAL_ID = "com.example.astarte-prod3"
+UPSTREAM = "bdvajstudio/javdb"
 EXT_ID = "com.javdb6.com"
 EXT_NAME = "JavDB 外部播放版"
 PLAYERS = "lenna / SenPlayer / SenPlayer（下载）/ Alook"
@@ -250,6 +250,43 @@ def description(ver):
             "此条目由 workflow 在上游发新版时自动重新注入。") % (ver, PLAYERS, EXT_ID)
 
 
+def upstream_latest():
+    """Latest upstream release's IPA, straight from the GitHub API.
+
+    Deliberately independent of the Apps.json official entry, so the source can
+    list only the repacked extplayer build. Returns None when upstream is
+    unavailable, in which case the current extplayer entry is left untouched.
+    """
+    headers = {"User-Agent": "App-Store-extplayer-injector",
+               "Accept": "application/vnd.github+json"}
+    tok = os.environ.get("GITHUB_TOKEN")
+    if tok:
+        headers["Authorization"] = "Bearer " + tok
+    try:
+        req = urllib.request.Request(
+            "https://api.github.com/repos/%s/releases?per_page=30" % UPSTREAM,
+            headers=headers)
+        with urllib.request.urlopen(req, timeout=45) as r:
+            releases = json.load(r)
+    except Exception as e:
+        log("WARN upstream releases unavailable: %s" % e)
+        return None
+    releases.sort(key=lambda r: r.get("published_at") or r.get("created_at") or "",
+                  reverse=True)
+    for rel in releases:
+        if rel.get("draft"):
+            continue
+        for asset in rel.get("assets", []):
+            if not asset.get("name", "").lower().endswith(".ipa"):
+                continue
+            return {"version": (rel.get("tag_name") or "").lstrip("v"),
+                    "date": rel.get("published_at") or rel.get("created_at"),
+                    "downloadURL": asset.get("browser_download_url"),
+                    "size": asset.get("size")}
+    log("WARN no .ipa asset in upstream releases")
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source-ipa", help="本地官方 IPA，跳过下载（仅用于验证）")
@@ -258,14 +295,17 @@ def main():
     if not os.path.isfile(DYLIB):
         die("prebuilt dylib missing: " + DYLIB)
     data = load_json(APPS_JSON)
-    official = find_entry(data, OFFICIAL_ID)
     ext = find_entry(data, EXT_ID)
-    if not official or not ext:
-        die("Apps.json missing official/extplayer entry")
-    ov = (official.get("versions") or [{}])[0]
+    if not ext:
+        die("Apps.json missing extplayer entry")
+    ov = upstream_latest()
+    if ov is None:
+        log("upstream unavailable, keep current extplayer entry")
+        return
     ver = ov.get("version")
-    if not ver:
-        die("official entry has no versions")
+    if not ver or not ov.get("downloadURL"):
+        log("upstream release has no usable version/url, keep current extplayer entry")
+        return
     cur = (ext.get("versions") or [{}])[0].get("version")
     out_name = "JavDB-extplayer-%s.ipa" % ver
     out_path = os.path.join(IPA_DIR, out_name)
