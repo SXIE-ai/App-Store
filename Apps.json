@@ -1006,6 +1006,359 @@
       ]
     },
     {
+      "name": "SideInstaller",
+      "bundleIdentifier": "com.frizzlem.sideinstaller",
+      "developerName": "FrizzleM & Cyberfilo",
+      "subtitle": "无需电脑，在 iPhone 上装好 SideStore 和 LiveContainer",
+      "localizedDescription": "无需电脑，直接在 iPhone 上安装 SideStore 与 LiveContainer（iOS 27 上完全在设备端完成配对、签名与安装）。由 FrizzleM & Cyberfilo 开发，最低系统 iOS 17.4。IPA 直接指向官方 GitHub Releases，未重打包、未重签；作者提醒仅从官方源 https://sideinstaller.net/ 与 https://github.com/FrizzleM/SideInstaller 获取，谨防仿冒构建。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/sideinstaller.png",
+      "versions": [
+        {
+          "version": "2.7.4",
+          "date": "2026-12-29T17:56:23Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.4/SideInstaller.ipa",
+          "size": 14075619,
+          "localizedDescription": "## v2.7.4: Very large sources no longer hang Sources\n\n### Fixed\n- **A very large source no longer hangs Sources** (#280). With a source of some 11,000 apps the page built a row for every app at once and decoded every icon at full size, so iOS closed SideInstaller a few seconds after the page was opened, every time, and the source could not be removed. The list now builds only the rows on screen, icons are decoded at the size they are drawn, off the main thread, and the list of apps is sorted once per change, not on every redraw.\n"
+        },
+        {
+          "version": "2.7.3",
+          "date": "2026-12-28T11:36:44Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.3/SideInstaller.ipa",
+          "size": 14065473,
+          "localizedDescription": "## v2.7.3: Sign-in gets past error -29004\n\n### Fixed\n- **Sign-in no longer stops at error -29004**, \"possible environment mismatch\". Apple turns down most new anisette identities made without a serial number, so SideInstaller now makes them with one, as iLoader does. A first sign-in takes seconds instead of minutes. If you're signed in, you stay signed in.\n- **A new SideStore installed by SideInstaller gets the same serial number**, so its own sign-in shouldn't stop there either. A SideStore you've already opened is left as it is: the [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has the steps for it.\n\n### Can't sign in to update?\nIn 2.7.2, go to **Settings › Anisette Server › Client config**, enter `C02000000000` (C02 and nine zeros) as the serial number, save, and sign in again.\n"
+        },
+        {
+          "version": "2.7.2",
+          "date": "2026-12-27T01:17:13Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.2/SideInstaller.ipa",
+          "size": 14057392,
+          "localizedDescription": "## v2.7.2: What siboot had, and a faster refresh\n\n### Added\n- **Tools › Developer portal** shows what Apple has for your team: App IDs, provisioning profiles, app groups and devices. You can register, rename and delete them.\n- **JIT for the apps inside LiveContainer**, also from a new Shortcuts action, Open App with JIT.\n- **Sources** offers an app's beta builds, shows screenshots, and keeps a source's apps when it can't be reached.\n- **Settings › Anisette Server › Client config**, which reads and writes SideStore's file.\n\n### Changed\n- **A refresh renews an app with a new provisioning profile, without signing it again.** It takes seconds and almost no free space. It's on unless you had turned it off yourself.\n- **Sources offers an update when only the build or the marketing version is newer** (#266).\n\n### Fixed\n- **An install is no longer cancelled while it waits for the 2FA code.**\n- **Refresh all does SideInstaller's own copy last**, so the apps after it are refreshed too (#268).\n- **A refresh no longer turns a fork into the original app**, and an app can be refreshed after its IPA is deleted.\n- **JIT's Auto mode reads a fork's own code**, not the original app's with the same bundle ID.\n- **An app opens again after Customize takes two injected libraries out of it.**\n- **Location spoofing reads more CSV files.**\n\nEverything is in the [changelog](https://github.com/FrizzleM/SideInstaller/blob/main/CHANGELOG.md).\n"
+        },
+        {
+          "version": "2.7.1",
+          "date": "2026-12-25T19:20:21Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.1/SideInstaller.ipa",
+          "size": 13495981,
+          "localizedDescription": "## v2.7.1: Sign-in works again (error -20970)\n\n### Fixed\n- **Error -20970 at sign-in**, shown as \"Incorrect Apple ID or password\" even when they're right. Since 25 December Apple gives that answer to sign-ins that don't say which app they come from, before it checks the password. SideInstaller now says it's SideInstaller.\n- **Error -29004 at sign-in** comes up less. Apple now turns down about eleven in twelve new anisette identities, so SideInstaller tries up to 20 on each of two servers instead of six.\n- **The message for -20970** no longer says the password is wrong. It asks you to check the address for a typo, and warns that too many attempts can lock the account.\n\n### Good to know\n- **The first sign-in can take a while**: about 40 seconds on average, up to two and a half minutes. The identity Apple accepts is kept for the next ones. Cancel can take over a minute to stop it.\n- **An older version that can't sign in can't update itself.** The [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has other ways to get this one.\n- Sign-in was tested with a real Apple ID on an iPhone 16. If -20970 still comes up, check the address for a typo, then tell us in [#260](https://github.com/FrizzleM/SideInstaller/issues/260).\n\nEverything is in the [changelog](https://github.com/FrizzleM/SideInstaller/blob/main/CHANGELOG.md).\n"
+        },
+        {
+          "version": "2.7.0",
+          "date": "2026-12-24T11:56:48Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.0/SideInstaller.ipa",
+          "size": 13499342,
+          "localizedDescription": "## v2.7.0: Sign-in works again and no VPN mode\n\n### Fixed\n- **Error -29004 at sign-in**, \"possible environment mismatch\". Since about 20 December Apple turns down roughly half of all new anisette identities, and SideInstaller kept using a refused one. It now makes another and tries again. Apple asks for a verification code once more after that.\n- **HTTP 503 through jkcoxson's anisette servers.**\n- **A wrong pairing code** no longer stops the install: tap \"Pair with SideInstaller\" again for a new one, up to five tries. A right code is no longer refused now and then either.\n- **Re-signing SideInstaller with your own certificate could delete your IPAs** (2.6.0).\n- **An IPA can no longer reach files outside its own app.** A link hidden in one could overwrite SideInstaller's own files, such as the pairing file, or send along others.\n- **An IPA or tweak with a malformed executable no longer crashes SideInstaller.** Neither does a malformed answer while it connects to the iPhone.\n- **A pairing file the iPhone refuses** is now reported right away, instead of starting a new pairing by itself.\n- Pairing works on a Wi-Fi that gives no IPv4 address.\n- **iOS 17.4 to 17.7** is no longer turned away with \"iOS 18 required\". This hasn't been tested on a device yet.\n- **Installing from a source** works when the download link carries a token or a signature.\n- **Setting a location** no longer fails the first time after an install or a refresh.\n- Re-signing SideInstaller, if it stops halfway, no longer leaves your certificate and pairing file in the new copy's files.\n- SideStore isn't installed with a certificate that can't run it (\"App Group Container Inaccessible\").\n- An app that needs a newer iOS stops before it's signed, and installs leave no unpacked copies behind.\n\n### Added\n- **No VPN with a pairing file made on a computer** (one with a lockdown record, as iLoader exports). An iPhone that paired itself (iOS 27) still needs Loopback, and SideInstaller says so from the start.\n- **Import a certificate** (.p12 from SideInstaller on another device) on the Certificates page, so both sign with the same one.\n- **Pause to switch VPNs**, for where Apple is only reached through another VPN: Settings › Backup connection.\n- **Refresh with profiles only (Beta)**: seconds instead of a full reinstall, under Settings › Advanced. Off by default.\n- **Pick the app's colors**, search in JIT, rename saved places, pause a route in Location, and see how far along a download is.\n- **Sources** offers the newest version your iOS runs.\n\n### Changed\n- **Apps from your own IPA no longer get your pairing file**, unless they're SideStore, LiveContainer + SideStore, Madeira or AltStore. For others, use Tools › Pairing.\n- **Shortcuts ask first** before getting or replacing the pairing file.\n- **The log and problem reports hide more**: tokens in links, the pairing file's name, and an Apple ID in what you write.\n- **iLoader's anisette server is the default.** lillq's is offline.\n- Every page says what's wrong with the connection, and only when something is.\n- Clearer messages for pairing, sign-in and app-limit errors.\n\nMany of these come from [wozofa-ship-it](https://github.com/wozofa-ship-it)'s fork. Everything is in the [changelog](https://github.com/FrizzleM/SideInstaller/blob/main/CHANGELOG.md).\n\n"
+        },
+        {
+          "version": "2.6.0",
+          "date": "2026-12-20T18:52:22Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.6.0/SideInstaller.ipa",
+          "size": 13030842,
+          "localizedDescription": "## v2.6.0: Your own certificate, Customize\n\n### Added\n- **Sign with your own certificate.** A paid developer account's certificate (.p12) and provisioning profile, or an enterprise one, can sign in place of the Apple ID: import them under Settings › Signing, or open a link in Feather's format (`sideinstaller://import-certificate?…`). No sign-in or App IDs, and apps last as long as the profile, up to a year. Apps keep their own bundle IDs.\n- **SideInstaller moves onto your certificate.** On a free Apple ID, the Install tab offers to re-sign SideInstaller itself; the new copy takes over the certificate and pairing file. Updates signed with your certificate replace SideInstaller in place.\n- **Certificates bought on sideinstaller.net** come in with `sideinstaller://order?id=…`, and a SideInstaller installed from the order page imports its certificate the first time it opens. The import also takes the certificate's .zip.\n- **Customize an app before it's signed**, as Feather does: icon, name, identifier, version, frameworks and extensions to leave out, Info.plist switches. Choices are kept per app. SideStore, LiveContainer + SideStore, Madeira and AltStore can be customized too (Install tab › Advanced), and Side by Side offers it for a custom .ipa.\n- **Tweaks** (.deb, .dylib, .framework), with ElleKit for Substrate tweaks, and **entitlements from a file**, under Customize › Modify.\n- **iLoader 2 (Mac ADI)**, iLoader's second anisette server.\n- **SideInstaller signs with the certificate siboot left**, so a free Apple ID no longer stops on error 7460.\n\n### Changed\n- **SideStore and LiveContainer + SideStore install their nightly builds only**, and Nightly is the default wherever there's a choice.\n\n### Fixed\n- A code by text message no longer ends the sign-in when Apple sent it to another number.\n- **JIT** follows LiveContainer when it relaunches itself, holds on while the app it opened is in front, and attaches the debugger more reliably.\n- Wi-Fi is found on any `en` interface, not only `en0`.\n- Turkish: Side by Side's steps are translated.\n"
+        },
+        {
+          "version": "2.5.0",
+          "date": "2026-12-10T11:15:15Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.5.0/SideInstaller.ipa",
+          "size": 12088921,
+          "localizedDescription": "## v2.5.0: Loopback in WireGuard\n\nLocalDevVPN was taken down from the App Store, so SideInstaller now works through **WireGuard**, free on the App Store.\n\n- **Turn on Loopback** shows how wherever it's off: get WireGuard, tap **Share Loopback.conf** and pick WireGuard, then turn Loopback on. Settings › Loopback has the same steps and shows which app carries it. Loopback.conf is also at [sideinstaller.net/loopback](https://sideinstaller.net/loopback).\n- SideInstaller answers WireGuard itself, as SideStore's em_proxy does, so Loopback works while SideInstaller is open. Loopback.conf is SideStore.conf's tunnel: SideStore's **EMProxy (WireGuard) Server** answers it too.\n- If SideStore or siboot is answering WireGuard, SideInstaller says to close it.\n- WireGuard stops in Airplane Mode, so **Mobile Data Mode** isn't offered through it: join Wi-Fi.\n- LocalDevVPN keeps working where it's still installed, Mobile Data Mode included.\n- The Shortcuts action Is LocalDevVPN Connected is now **Is Loopback On**.\n"
+        },
+        {
+          "version": "2.4.2",
+          "date": "2026-12-07T09:15:00Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.4.2/SideInstaller.ipa",
+          "size": 12014652,
+          "localizedDescription": "## v2.4.2 fixes\n\n- SideStore's certificate imports again when SideStore sends it with the wrong password (\"MAC tag mismatch\", #130).\n- Tools › Pairing has an **Import pairing file** button, next to generating and exporting one (#126).\n- When Apple asks which certificate to revoke, the one SideInstaller itself is signed with is marked and listed last, since revoking it stops SideInstaller from opening (#133). Tools › Certificates marks it too.\n- JIT and Location spoofing download the developer disk image from raw.githubusercontent.com or jsDelivr when github.com doesn't answer (#179).\n- IPAs whose files carry setuid or setgid bits no longer stop at \"Sign the app\" with \"Operation not permitted\" (#119).\n"
+        },
+        {
+          "version": "2.4.1",
+          "date": "2026-12-04T08:36:13Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.4.1/SideInstaller.ipa",
+          "size": 11996821,
+          "localizedDescription": "## v2.4.1 fixes\n\n- Signing in works with an Apple ID typed with a capital letter (Name@icloud.com used to fail as a wrong password).\n- Every custom IPA is kept, one per app, so My apps and Shortcuts can refresh all your custom apps, not only the last one imported (#192, #194). Settings › Downloaded IPAs lists them.\n- SideInstaller shows in My apps after it installs itself (#194).\n- Apps that carry an Apple Watch app install without deleting its folder by hand, and so do IPAs zipped on a Mac (`._` files).\n- The Device IP set under Settings › Advanced is kept between launches, for example a reflector's over Tailscale (#198).\n\n## siboot 2.1.0\n\n- `siboot refresh` refreshes the apps siboot installed, so a Shortcut can keep them going ([how](https://github.com/FrizzleM/siboot/tree/main/ashell#refreshing-from-shortcuts)).\n- Pairing recovers after the Picture in Picture was closed, and the pairing popup lists what to check when \"Pair with siboot\" doesn't show.\n- Apps that carry an Apple Watch app install, as in SideInstaller.\n"
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-11-30T22:11:26Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.4.0/SideInstaller.ipa",
+          "size": 11989802,
+          "localizedDescription": "## Brand new siboot\r\n\r\nSiboot now has a SideInstaller-like UI and has almost any feature sideinstaller has. This includes being able to install any app (Sidestore, Livecontainer, Altstore, Madeira or custom .ipas) and use any tool (JIT, Pairing, Certificates, etc.)\r\n\r\n## v2.4.0 changes\r\n\r\n- New “My Apps” tab, where users can view the apps they have side loaded with their account’s free dev cert and refresh them at any time (as long as they were installed by Sideinstaller). This was already available in the tools but adding a tab for it makes it easier for users to be aware of."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-11-30T08:02:46Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.3.0/SideInstaller.ipa",
+          "size": 11924303,
+          "localizedDescription": "# Added\n\n* Mobile Data Mode (beta). On mobile data without Wi-Fi, SideInstaller can still reach the iPhone through Airplane Mode: it tells you when to turn it on and off, and keeps the connection it opened. Wi-Fi stays the stable way.\n* Release notes in the app, under About and on the update banner (#173).\n* Routes from KML, GeoJSON, JSON, CSV and plain text files, not only GPX.\n* Pairing compatibility with Ksign, StosDebug and Auto Capture\n\n\n# Changed\n\n* From iOS 26.4, the developer disk image goes on as a cryptex, as StikDebug does, so Location spoofing and JIT work on newer iPhones.\n\n\n# Fixed\n\n* Connections on iOS 27.2 no longer cut each other off.\n* A steadier tunnel (jktcp 0.1.8).\n* Sideloaded StikDebug gets the pairing file where it reads it.\n* An install that has to pair no longer waits for Wi-Fi.\n"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-11-24T07:55:43Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.2.0/SideInstaller.ipa",
+          "size": 11642855,
+          "localizedDescription": "# Added\n\n* JIT. Please keep SideInstaller in the background to keep JIT running\n* Sources. Add an AltStore-format source as an https link, an altstore:// or sidestore:// link, or a .json file. Thanks to @TinusTK (#143).\n* Shortcuts actions, such as location spoofing, app installing and app refreshing.\n* Pairing compatibility with ARMSX3\n\n\n# Fixed\n\n* Sign-in reports a current Mac again. 2.1.1 signed in as a Mac on macOS 10.15.7. Apple sometimes answers that Mac with a text-message code it never sends, or with -22410 or -23782. SideInstaller now signs in as the macOS 26.6 Mac it used up to 2.1.0, spelled \\\"Mac OS X\\\", and that Mac gets the code on trusted devices. The first sign-in with a password makes a new anisette identity, so Apple may ask for a code one more time.\n* SideStore gets client info Apple lets through. Since 20 November Apple has answered SideStore's default client info with HTTP 503 (SideStore #1745). After installing SideStore, SideInstaller now sets it to the same Mac, spelled \\\"Mac OS X\\\". If SideStore then fails with -22410, open its Settings › User Customizations, tick \\\"Keep header customizations\\\" and tap Reset adi.pb.\n"
+        },
+        {
+          "version": "2.1.1",
+          "date": "2026-11-21T12:07:42Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.1.1/SideInstaller.ipa",
+          "size": 10958767,
+          "localizedDescription": "### Changed\n- **lillq is the first anisette server.** anisette.lillq.me, a pool of anisette servers that checks every hour which clients Apple lets through, is now on the list in Settings › Anisette Server, and a first sign-in starts there. With Auto on, it comes right after the server that signed in last and the others that share its anisette identity, which keep the saved sign-in.\n\n### Fixed\n- **Signing in to Apple works again.** Since 20 November Apple has answered sign-ins through every Mac anisette server with HTTP 503 (#146–#161), turning away any client that calls its system “macOS”. SideInstaller now signs in as a Mac on macOS 10.15.7, the newest that still calls itself “Mac OS X”, which Apple lets through and which is new enough for the accounts that need macOS 10.13 or later.\n- **The device link finds the pairing port when it isn't 49152.** When 49152 refuses and the port the iPhone advertises doesn't answer either, SideInstaller knocks on the iPhone's other ports, 32 at a time, and opens the link on the one that answers as its pairing listener, as siboot 0.19.1 does.\n- **The device link no longer waits for ever on a port something else holds.** Each port is asked for the pairing handshake first (8 s to connect, 10 s to answer), and one that doesn't answer as the pairing listener is passed over.\n"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-16T18:27:35Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.1.0/SideInstaller.ipa",
+          "size": 10860622,
+          "localizedDescription": "### Added\n- **Pick the developer team that signs.** An Apple Account on more than one developer team (a paid Apple Developer Program membership or a company's team, besides the free one every account has) is asked once which team signs, each marked Free or Paid. The question starts on the team that signed SideInstaller itself, so a copy siboot installed with another team now refreshes itself in place. The pick is remembered for the Apple ID and used for installs, refreshes, Certificates and Entitlements; swipe the Apple ID in Settings › Account and tap Team to pick again.\n"
+        },
+        {
+          "version": "2.0.1",
+          "date": "2026-11-12T20:00:38Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.0.1/SideInstaller.ipa",
+          "size": 10770716,
+          "localizedDescription": "### Changed\n- **Blue is back.** The greys from 2.0.0 are blues again: night-blue pages, cards and popups under a still navy wash at the top, a solid blue main button, and a lighter blue for progress, links, selections and switches. The app icon and the logo tiles have their colour back, in a brighter blue than before 2.0.0. The Live Activities and sideinstaller.net match.\n"
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-12T16:22:11Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.0.0/SideInstaller.ipa",
+          "size": 10634541,
+          "localizedDescription": "# The main change\r\nThe reason why I have chosen v2.0.0 for this release is because of the huge change in the way SideInstaller is now installed. Enterprise certs are no longer needed as I have developed a method that is no longer subject to blacklists. Full info is at https://sideinstaller.net/install.html\r\n\r\n# App changes\r\n\r\n### Added\r\n- **AltStore.** AltStore Classic is on the Install tab and in Side by Side, from AltStore's own source, with the download checked against the SHA-256 it lists. Its pairing file goes where AltStore reads it, so setting up Remote AltServer skips pairing.\r\n\r\n### Changed\r\n- **A quieter look.** A still, near-black background with plain cards and an off-white main button. Blue marks only progress, selections and links. The pairing code shows one key per digit, on the Lock Screen too, and nothing pulses, breathes or bounces any more.\r\n- **Setup takes three pages** (the terms, the sideinstaller.net question and your Apple ID) under a progress bar, and picks up where it stopped.\r\n- **The app picker shows each app's icon.**\r\n\r\n### Fixed\r\n- **AltStore installed as a custom IPA gets its pairing file again.** AltStore 2.3.1 and later read it from their Documents, and SideInstaller now writes it there.\r\n"
+        },
+        {
+          "version": "1.7.0",
+          "date": "2026-11-09T17:55:39Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.7.0/SideInstaller.ipa",
+          "size": 10739837,
+          "localizedDescription": "### Added\n- **Turkish.** Pick Türkçe in Settings › Language. Thanks to Mr3242-Scripter (#111).\n- **A nudge to update to iOS 27 at setup** on devices that can run it: on iOS 27 the iPhone pairs with itself, no computer needed.\n\n### Changed\n- **Side by Side goes step by step** and can now install SideStore and LiveContainer + SideStore too (Stable or Nightly), each set up with the pairing file on the other iPhone.\n- **Your Apple ID session and pairing stay on this iPhone:** private files are left out of backups, and the saved password is kept in the Keychain for this device only. After restoring a backup, sign in and pair again.\n\n### Fixed\n- Keys and passwords no longer end up in the activity log or problem reports.\n- Side by Side no longer keeps the other person's signing key on your iPhone.\n- A stalled pairing can be cancelled, and gives up by itself.\n- Two sign-ins running at once no longer share one 2FA code; the number pad comes back after a wrong code.\n- Local Network turned off is noticed in about two seconds instead of a minute.\n- Pairing keeps going through a call, Siri, an alarm or AirPods connecting.\n- The app stays smooth while the activity log fills.\n"
+        },
+        {
+          "version": "1.6.5",
+          "date": "2026-11-02T22:21:12Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.6.5/SideInstaller.ipa",
+          "size": 10380171,
+          "localizedDescription": "# Added\r\n\r\n- Madeira is now fetched from its main repo, with stable and nightly releases being given as a choice to the user\r\n\r\n# Fixed\r\n\r\n- An imported SideStore, LiveContainer + SideStore or Madeira .ipa is now set up just like the download, including SideStore's pairing file and certificate (#108). Where GitHub can't be reached, as in mainland China, a card explains how to bring the .ipa this way.\r\n- Apps with an ExtensionKit extension (in Extensions rather than PlugIns) install instead of failing with “Mismatched bundle IDs”: those extensions now get the app's new bundle ID, its provisioning profile and their own signature (#110).\r\n- Apps with data after a binary's signature, such as IPAs taken from a TrollStore install, can be signed instead of stopping with “cannot grow a code signature that is not at the end of the Mach-O slice” (#109).\r\n- Side by Side's progress bar now moves during “Install on their iPhone” too.\r\n\r\n# Changed\r\n\r\n- A certificate can be exported without a password (#99). Feather and other signing apps import such a .p12; a Mac's Keychain needs one with a password.\r\n"
+        },
+        {
+          "version": "1.6.4",
+          "date": "2026-10-31T14:30:24Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.6.4/SideInstaller.ipa",
+          "size": 10345806,
+          "localizedDescription": "# Fixed\n\n- Inside LiveContainer, “Use SideStore's certificate” now works (#95). SideStore's reply can't reach SideInstaller there, so SideInstaller takes the certificate LiveContainer holds instead (its built-in SideStore's, or the copy LiveContainer imported) and checks it against your Apple ID as before.\n- Inside LiveContainer, “Get it from SideStore” now imports the pairing file LiveContainer's built-in SideStore keeps, asking first, instead of opening SideStore for a reply that never came. In Multitask Mode, or when there's no file to take, it says what to do instead.\n"
+        },
+        {
+          "version": "1.6.3",
+          "date": "2026-10-31T10:40:37Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.6.3/SideInstaller.ipa",
+          "size": 10328448,
+          "localizedDescription": "# Fixed\n\n- With a pairing file made on a computer, “Open the device link” no longer stops with “peer closed connection without sending TLS close_notify” before iOS 26.4 (#105, #107). SideInstaller now answers the iPhone’s heartbeat while the link is open, as SideStore and StikDebug do.\n"
+        },
+        {
+          "version": "1.6.2",
+          "date": "2026-10-29T08:30:09Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.6.2/SideInstaller.ipa",
+          "size": 10307778,
+          "localizedDescription": "# Added\n\n- Custom .ipas now get automatically signed with Extended Memory Limit\n- Downloads now get paused instead of cancelled, so users can resume at anytime\n- Sound effects, which can be disabled with silent mode or on the app’s settings\n\n# Fixed\n\n- Bug reports now attach the full log to GitHub\n- Fixed GitHub’s “Whoops, something went wrong!” when reporting an error\n- When the device refuses the connection, SideInstaller asks which port it advertises for remote pairing and tries that one before giving up (#56, #100).\n\n# Changed\n\n- Madeira is now fetched from the official repo. It was fetched from a fork of mine before since it was needed for it to be compatible, but since it has been merged the source is now the main repo.\n- Key bytes take one line in the log, not one line per byte. Private keys stay redacted.\n"
+        },
+        {
+          "version": "1.6.1",
+          "date": "2026-10-23T11:25:00Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.6.1/SideInstaller.ipa",
+          "size": 10201016,
+          "localizedDescription": "# Main changes:\r\n- Fixed Apple ID sign-in failing with error -80046 (\"This action cannot be completed at this time\") after entering the verification code\r\n    - SideInstaller now signs in through Mac anisette servers, starting with \"SideStore (New)\", and reports a current Mac through them, the fix SideStore users found\r\n    - The first sign-in makes a new anisette identity, so Apple asks for your verification code once more\r\n    - With Auto, the Android anisette servers are no longer tried, since Apple refuses to finish signing in through them\r\n    - Thanks to SealedButRamen in my Discord server for helping me fix this\r\n- SideStore installed by SideInstaller now signs in out of the box: its on-device anisette and auto-rotation are turned off and \"SideStore (New)\" is picked. If it still fails, use Reset adi.pb in SideStore's Settings › User Customizations, with \"Keep header customizations\" unticked\r\n- Added Korean, kudos to [kes158](https://github.com/kes158) (#85)\r\n\r\n## Fixes:\r\n- If Apple won't send the code by text, it's now sent to your Apple devices instead\r\n- A slow or failing anisette server no longer holds up sign-in\r\n- \"jkcoxson (Windows ADI)\" and \"StikStore (Windows ADI)\" now show as Mac servers, which they've become, and \"iLoader (Mac ADI)\" was added\r\n"
+        },
+        {
+          "version": "1.6.0",
+          "date": "2026-10-23T08:22:02Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.6.0/SideInstaller.ipa",
+          "size": 10156874,
+          "localizedDescription": "# Main changes:\n- Installs now keep going when you leave SideInstaller\n    - On iOS 26 and later the install runs in the background: switch apps or lock your iPhone and it carries on, with its progress in the Dynamic Island and on the Lock Screen, where you can also stop it\n    - Below iOS 26, a Live Activity shows the progress for the ~30 seconds iOS allows, then says the install is paused and carries on once you open SideInstaller again\n    - The Dynamic Island turns orange when the install needs you (2FA code, App ID confirmation, VPN or Wi-Fi, Trust prompt) and red with the reason if it fails\n- Certificate changes\n    - SideInstaller can now sign with SideStore's certificate instead of revoking it. When \"A certificate already exists\" shows up, tap \"Use SideStore's certificate\": SideStore exports it to SideInstaller, nothing gets revoked and your SideStore apps keep working. The same button is on the Certificates page\n    - Added the option to export the certificate SideInstaller signs with as a password-protected .p12, to use in LiveContainer or other signing apps (fixes #81)\n- You can now use proxy VPNs (ClashMi, Shadowrocket, sing-box, Loon...) instead of LocalDevVPN, as long as they loop the Device IP back to your iPhone (fixes #30 and #83)\n- Big upgrades to the location spoofer\n    - Save places and tap them to jump there\n    - Import a .gpx file and your iPhone moves along its route (ported from StikDebug)\n    - Plan a route through your stops (Drive, Cycle or Walk) over OpenStreetMap. Drives go at each road's speed limit, with a speed limit sign while it plays\n- Added a Developer Mode section in Settings\n    - It can show the Developer Mode switch in Privacy & Security, or turn Developer Mode on (only on iPhones without a passcode, and it restarts the iPhone)\n    - It needs a working link to the iPhone, so on iOS 27 it can't bring back a Developer Mode switch that disappeared (#29 is still open)\n- Added sideinstaller:// links\n    - `sideinstaller://install?url=` installs an .ipa in one tap from a website or a post\n    - `sideinstaller://pairingFile?data=` imports a pairing file. On iOS 18-26, the new \"Get it from SideStore\" button uses it to bring over the pairing file SideStore already has\n    - Both always ask you to confirm first\n- App ID changes\n    - A custom .ipa now shows how many App IDs it will use and how many you have left before it's signed. If you don't have enough, it tells you when the next one frees up\n    - App extensions no longer use up App IDs: SideStore with its widget now costs 1 App ID instead of 2\n- Added \"Report a problem\" (in About, Settings and on the popup when an install fails)\n    - It opens a GitHub issue already filled with your SideInstaller version, iOS, iPhone model and the error, and saves a report file with the activity log and crash logs (from SideInstaller, SideStore, LiveContainer and Madeira) for you to attach\n- Update banner changes\n    - It now offers three ways to update: from sideinstaller.net, signed with your Apple ID, or inside LiveContainer\n    - It now checks the latest GitHub release, so it shows up as soon as a release is out. Betas don't trigger it\n- Side by Side changes\n    - The other iPhone's IP address is now optional\n    - The pairing with the other iPhone is now deleted once SideInstaller is installed on it\n- Anisette server changes\n    - The anisette server setting now has an \"Auto\" option (the default), which tries the servers most likely to work first. If you pick a specific server, only that one is tried\n    - Added \"StikStore (Mac ADI)\"\n- Madeira now installs from the GitHub releases of [FrizzleM/Madeira](https://github.com/FrizzleM/Madeira) (the build that renews its own signing) instead of a fixed download link\n- SideInstaller is now ready for the iPhone Duo: it fills both screens and fits the open and tent layouts. On iPad, pages keep to a column in the middle\n- SideInstaller now asks if you downloaded it from sideinstaller.net before you enter your Apple ID, since anyone can publish a modified copy that steals it\n\n## Fixes:\n\n- Fixed pairing stopping at \"Local Network denied\" when SideInstaller runs inside LiveContainer, even with Local Network turned on (fixes #38 and #84)\n- Fixed SideInstaller saying LocalDevVPN isn't installed when it runs inside LiveContainer (fixes #69)\n- A failed Apple ID sign-in now shows the error that explains it, with the server it came from, instead of whatever the last server said (#82, #89)\n    - Apple's \"A Mac with macOS version 10.13 or later is required\" now skips the other Mac servers, since they all report the same Mac\n    - The message now says how many servers were tried and skipped, instead of \"all 20\"\n- Fixed Side by Side's IP field having no dot key (fixes #54)\n- Fixed \"Operation not permitted\" when the Device IP was the address on LocalDevVPN's main screen (10.7.1.1). SideInstaller now switches to the right one (10.7.0.1) by itself\n- Lockdown pairing files on iOS 26.4 and later no longer fail with a raw \"Broken pipe\" error. iOS 26.4 refuses them, so SideInstaller now explains this and shows how to make a remote pairing file with idevice_pair (iLoader's exported pairing file works too)\n- Added a \"Copy logs\" button to error popups that don't already tell you how to fix the problem\n- Dates and units now follow the app's language when it's set to Automatic\n- Translated the \"Install pairing into all apps\" button and its messages, which were still in English\n\n**Full Changelog**: https://github.com/FrizzleM/SideInstaller/compare/v1.5.3...v1.6.0\n"
+        },
+        {
+          "version": "1.5.3",
+          "date": "2026-10-16T17:52:51Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.5.3/SideInstaller.ipa",
+          "size": 9208665,
+          "localizedDescription": "Strengthened the Anisette servers by adding new ones that use a Windows protocol. Also improved LocalDevVPN compatibility.\r\n\r\n\r\n### Fixed\r\n- **Switching between anisette servers no longer breaks sign-in.** SideInstaller now keeps a separate anisette identity for each kind of server (Android, Windows, Mac). If a server goes down, sign-in can move to another kind without making a new identity and asking for your verification code again.\r\n\r\n### Changed\r\n- LocalDevVPN's auto launch now occurs only when it is needed, rather than on the app's launch.\r\n- **New sign-ins start on a Windows anisette server** (\"jkcoxson (Windows ADI)\"). If you have signed in before, SideInstaller stays on the server you used and keeps your saved sign-in. If that server fails, the Windows servers are tried next. \"StikStore (Windows ADI)\" has been added to the list.\r\n- **The Mac anisette servers are supported but tried last.** Through \"jkcoxson\" and \"SideStore (New)\", Apple has asked accounts that have trusted devices for a code by text and then refused to send it.\r\n- **Apple refusing one kind of device no longer ends sign-in.** If Apple refuses the Mac or the Windows PC twice (HTTP 503), SideInstaller tries the servers that sign in as the other one.\r\n- **The anisette server now decides which device SideInstaller signs in as**, when the server names its own device. Servers that still name the old Mac, which Apple refuses, get the Windows PC instead.\r\n- **Sign-in reports the same device from start to finish**, including the verification-code requests. If Apple turns those away, they are sent again as a Mac."
+        },
+        {
+          "version": "1.5.2",
+          "date": "2026-10-15T07:49:16Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.5.2/SideInstaller.ipa",
+          "size": 9150282,
+          "localizedDescription": "Apple fixed the patch v1.5.0, so I switched the login device to Windows and it now works\r\n- Fixed the Apple ID login error\r\n- This is a temporary fix, and will likely be patched by Apple as well, just like the Android in v1.5. A permanent one is in the works."
+        },
+        {
+          "version": "1.5.1",
+          "date": "2026-10-14T09:25:30Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.5.1/SideInstaller.ipa",
+          "size": 9141048,
+          "localizedDescription": "Improved certain aspects of the Apple ID login\r\n- **2FA with SMS and calls work again**. They stopped working in v1.5.0 because requests are now sent from Android which doesn't support those methods, and to fix it, SideInstaller makes that request from a Mac and the rest is still done from an Android.\r\n- Added an error message for Apple accounts with unverified emails, with clear instructions on how to do so."
+        },
+        {
+          "version": "1.5.0",
+          "date": "2026-10-13T17:27:12Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.5.0/SideInstaller.ipa",
+          "size": 7945191,
+          "localizedDescription": "- Fixed the urgent anisette error -80045\r\n   - Please note, apps such as Sidestore and Livecontainer may still need to patch this error, so you may still get it on those apps. That doesn't depend on me\r\n- The app now uses glass for its buttons\r\n- Improved accessibility by making the ToS checkbox an actual checkbox"
+        },
+        {
+          "version": "1.4.0",
+          "date": "2026-10-12T13:21:32Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.4.0/SideInstaller.ipa",
+          "size": 9107400,
+          "localizedDescription": "# Main changes:\r\n- Added Madeira as an installable app\r\n    - Madeira runs Windows PC games on your iPhone. It needs iOS 26 or later; on older versions SideInstaller tells you right away instead of using up an App ID\r\n    - It's signed with the Increased Memory Limit entitlement it needs (Madeira shows it as Memory+)\r\n    - Your pairing file is put inside Madeira, so \"In-app with pairing file\" is already done in its JIT setup. This works with the pairing SideInstaller makes on iOS 27, or an imported pairing file that has an RPPairing record\r\n    - Madeira renews its own signing: SideInstaller gives it a token for Apple's developer service (not your Apple ID password), so it refreshes itself whenever it's open with LocalDevVPN connected, even without SideInstaller. When the token expires, install Madeira again to hand it a new one\r\n    - Madeira can also receive the pairing file from the Pairing tab\r\n- The pairing code now follows you into Settings\r\n    - While your iPhone pairs, a Live Activity shows the code in the Dynamic Island (as a banner on iPhones without one) and on the Lock Screen, so you no longer have to switch back to SideInstaller to read it\r\n    - Builds from the install page can't include the Live Activity for now, so they show the code as a notification instead. SideInstaller asks to allow notifications the first time you pair; if you don't, the code still shows in the app as before\r\n    - Sideloading SideInstaller with a free Apple ID now uses 2 App IDs instead of 1, since the Live Activity needs its own\r\n- Installing is faster: reinstalling SideStore on an iPhone 16 now takes about 8.5s (was about 11s)\r\n    - Most of the app is copied to your iPhone while it's being signed, and only the files signing changes are sent afterwards. Every file sent early is checked against the signed app, and if that install fails, the whole app is sent again\r\n    - If the install needs you to tap Trust, it now asks right after connecting, so you can answer while everything else runs\r\n    - If SideStore or LiveContainer is already installed, the pairing file goes in while the app is being signed\r\n- SideInstaller now installs on iOS 17.4 and later (was iOS 18). Like on iOS 18–26, you need a pairing file made on a computer\r\n- Added crypto donations (Bitcoin, Ethereum and Solana) to the About tab, with a QR code and a copy button for each. They're completely optional and don't unlock anything\r\n\r\n## Other changes:\r\n- LiveContainer + SideStore comes from the official LiveContainer repository again whenever it's online\r\n    - While it's offline (it has been since 4 October), SideInstaller installs LiveContainer's last nightly (18 September) from the mirror, but only if it's exactly the official file (SHA-256 check). Anything else under that link is refused\r\n- If Apple asks for a 2FA code while your iPhone is asking you to tap Trust, SideInstaller's code prompt now waits until you've answered\r\n- All new text is translated into Chinese, French, Italian, Japanese, Portuguese, Spanish and Vietnamese\r\n\r\n## Fixes:\r\n- Fixed a confusing \"GitHub answered HTTP 404: Not Found\" error when an app's GitHub repository is gone. SideInstaller now says the repository is unavailable and that nothing is wrong with your iPhone or network, and shows how to install from an .ipa you got elsewhere\r\n- Fixed downloads stopping with \"The network connection was lost\" when the connection dropped, e.g. while the VPN comes up. SideInstaller now tries twice more before giving up\r\n- Fixed apps that pick their background task from their own Info.plist losing their background work after signing (e.g. Madeira's Steam downloads)\r\n- Fixed a 2FA prompt popping up after an install had already been stopped\r\n- Fixed files left on the iPhone by an interrupted install ending up in the next install\r\n\r\n## Install page:\r\n- Added the SideInstaller trailer and crypto donations\r\n- The signed builds now update as soon as a release is published, instead of once a week\r\n\r\n**Full Changelog**: https://github.com/FrizzleM/SideInstaller/compare/v1.3.1...v1.4.0\r\n\r\n### P.S: Thanks for the 1k stars on GitHub :3\r\n\r\n\r\n"
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-10-06T15:06:36Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.3.1/SideInstaller.ipa",
+          "size": 8901679,
+          "localizedDescription": "- Added experimental support for installing Altstore using the \"Custom .ipa\" feature\r\n    - Added support for \"ALTDeviceID\" for those who install Altstore using Custom .ipa\r\n    - SideInstaller will auto-insert the pairing file into Altstore if installed using Custom.ipa\r\n- Fixed a bug caused by background task IDs (iLoader issue #649)\r\n- Added app groups to extensions"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-10-05T18:55:57Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.3.0/SideInstaller.ipa",
+          "size": 8883213,
+          "localizedDescription": "# Main changes:\r\n- Switched app signing to apple-codesign-quick (the same signer iLoader uses)\r\n    - Signing is about 6-9x faster\r\n    - SideInstaller is about 5 MB smaller\r\n- Popups that appear together are now merged into one card\r\n    - The pairing code and its Settings steps are now one popup\r\n    - An error and its fix steps are now one popup\r\n    - The \"Installed\" message, the trust step and LiveContainer's certificate import are now one \"Success: last steps\" popup\r\n- Added clear explanations and steps for more errors\r\n    - Apple Accounts that are too young to use developer services (error 1102)\r\n    - Running out of App IDs for the week (error 9120)\r\n    - Already having 3 apps installed with a free Apple ID\r\n- Logging in now automatically retries when Apple temporarily rate limits it (HTTP 429)\r\n- Added PanicAnalyzer to the apps that can receive the pairing file\r\n\r\n## Fixes:\r\n\r\n- Fixed LiveContainer + SideStore not downloading while the official LiveContainer GitHub is down (it now uses a temporary mirror, which only has the nightly build)\r\n- Fixed imported .ipa files with spaces, symbols or non-Latin letters in their name failing to sign (error 35)\r\n- Fixed some imported .ipa files that still had parts of an old signature failing to install\r\n- Fixed Side by Side: when two people pair the same iPhone, the second one no longer breaks the first one's pairing\r\n- Fixed not being able to revoke \"Apple Development\" certificates (the ones Xcode makes) in the Certificates tool (error 7252)\r\n- Fixed AutoFill filling in the email and password separately on the login page"
+        },
+        {
+          "version": "1.2.2",
+          "date": "2026-10-04T08:49:05Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.2.2/SideInstaller.ipa",
+          "size": 9379704,
+          "localizedDescription": "- Fixed a bug in the installation of the latest nightly of SidesStore\r\n    - The app would put the pairing file in the wrong path as it has been changed with an update. Issue has been fixed.\r\n- Improved visibility of popups"
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-09-30T16:26:11Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.2.1/SideInstaller.ipa",
+          "size": 9349679,
+          "localizedDescription": "- Closing certain popups will warn the user as it will end the process\r\n- Added an error for network issues\r\n- Removed certain personal data from logs to improve privacy"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-09-30T14:26:55Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.2.0/SideInstaller.ipa",
+          "size": 9331555,
+          "localizedDescription": "- Messages are now shown as popups to improve clarity\r\n- Added advanced options to the install page\r\n   - Users can now choose the Sidestore (+ Livecontainer) version\r\n   - Users can now manually import the pairing file on iOS 27+ #60 \r\n- Made transitions between pages smoother"
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-09-19T13:41:50Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.1.0/SideInstaller.ipa",
+          "size": 9269862,
+          "localizedDescription": "- Strongly optimized the install process\r\n   - It can now be as short as 11.1s in ideal conditions\r\n- Fixed a bug in Side by Side #52 "
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-09-14T17:59:20Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v1.0.0/SideInstaller.ipa",
+          "size": 9243749,
+          "localizedDescription": "This is the biggest update SideInstaller has had so far. Enjoy v1, alongside iOS 27’s official release <3\r\n\r\n# Main changes:\r\n- Added a Tools page\r\n    - Added “Side by Side”, which lets one iPhone/iPad wirelessly install SideInstaller on another iPhone/iPad\r\n    - Certificates and Pairing are now in the Tools tab\r\n    - Added a location spoofer that lets your iPhone believe you are in any location\r\n    - Added an entitlement manager (mainly to let users add increased memory limit)\r\n- Added partial iOS 26-17 support\r\n    - Users on iOS 26-17 can now use SideInstaller, but only if they already have their pairing file, which they will need a pc to get\r\n    - iOS 26-17 devices cannot use the Pairing tool\r\n- Huge changes to the Apple ID logging in\r\n    - 2FA now supports SMS and calls\r\n    - Fixed the HTTP 503 error on log in\r\n    - Session IDs are now saved and reused to avoid Apple giving rate limits\r\n- Added support for URLs in the import .ipa\r\n- Added a new dark and glass app icon\r\n- Added Portuguese and Japanese (credits to @so-5699) languages\r\n\r\n## Fixes: \r\n\r\n- Fixed the LV + SS nightly bug that would make it ask for the certificate’s password\r\n- Added a LocalDevVPN start at launch\r\n- Fixed compatibility error with LocalDevVPN’s update\r\n- Improved the looks of the progress bar\r\n- Fixed the import .ipa bug that didn’t let users select any file\r\n- Reduced the amount of times the app will require to be approved in Privacy and Security\r\n- Changing the anisette server in the settings now persists\r\n\r\n"
+        },
+        {
+          "version": "0.9.0",
+          "date": "2026-08-07T14:00:16Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.9.0/SideInstaller.ipa",
+          "size": 7908297,
+          "localizedDescription": "Sorry for the instability these days. This update makes SideInstaller fully compatible with the latest releases of all apps, including SideStore Nightly.\r\n\r\n## Changes: \r\n\r\n- SideStore, LiveContainer + SideStore and Feather now accept the pairing file SideInstaller puts in them, instead of asking you for one as though nothing had been placed.\r\nSideInstaller now switches on the setting those apps need to reach your iPhone over your local tunnel, which nothing was doing before.\r\n- The install may ask you to unlock your iPhone and tap Trust once, and it remembers the result so it won't ask again for that device.\r\nIf that extra step doesn't work, your install still finishes exactly as it did before, and the log tells you what went out.\r\nPairing tab\r\n- One button now writes the pairing file into every supported app it found, instead of you tapping through them one at a time.\r\n- One app refusing the pairing file no longer stops the others from getting it.\r\n- Export now shares the pairing file that every app can read, so importing it by hand works as well as letting SideInstaller place it."
+        },
+        {
+          "version": "0.8.0",
+          "date": "2026-08-06T21:03:48Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.8.0/SideInstaller.ipa",
+          "size": 8436151,
+          "localizedDescription": "# Note from the dev\r\nV1 is planned to be released by the time that Apple releases iSO 27’s official build. To ensure that, my goal currently is to bring a stable version of the app rather than introducing any new features. This update significantly brings us closer to that goal as it fixes the 2 most common and irritating errors reported so far. Please, keep testing it and share your issues on GitHub or on the discord server. <3\r\n\r\n# Changes\r\n\r\n- Fixed the SideStore nightly error “`Domain=AltSign.Error Code=1 The app extension is missing a valid provisioning profile. UserInfo={NSLocalizedFailureReason =The app extension is missing a valid provisioning profile.}`”\r\n\r\n- To fix it, the app now writes embedded.mobileprovision into each .appex before sign::sign, and rust-core/Cargo.toml redirects the git dep to it\r\n- Fixed a bug that occurred when the app downloaded an .ipa from GitHub\r\n    - The app now relies on the release’s download link rather than the GitHub API to ensure there are no API cap problems\r\n- [Updated dependencies](https://raw.githubusercontent.com/FrizzleM/SideInstaller/refs/heads/main/v0.8-dependency-updates.txt)"
+        },
+        {
+          "version": "0.7.0",
+          "date": "2026-08-03T13:58:44Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.7.0/SideInstaller.ipa",
+          "size": 7626179,
+          "localizedDescription": "This update brings significant changes to the backend. The app is now more optimized with LocalDevVPN, which should cause much less issues with tunnel connections being refused or expired.\r\n\r\n## Custom IPAs\r\n- Users can now import any IPA from Files and SideInstaller signs and installs that instead of downloading. \r\n- Documents is now visible in **Files › On My iPhone › SideInstaller**. If you put a SideStore.ipa there, the install uses it. This can be useful for those who cannot access GitHub servers. #9 \r\n- A failed download falls back to a copy from an earlier run.\r\n- Imports are now backgrounded, work off iCloud Drive, don't destroy the previous file if they fail, and catch a truncated archive at import.\r\n\r\n## Security\r\n- The pairing file and your signing certificate moved out of Documents to Application Support. This fixes a huge security flaw since apps could abusively access your pairing files without your consent, giving them access to potential security exploits.\r\n\r\n## Tunnel and VPN\r\n- Any loopback VPN works, not just LocalDevVPN. The UI now says so and names ClashMi too. #9 \r\n- A tunnel on a mask other than /24 is detected; a Wi-Fi LAN on the same range no longer reads as a tunnel.\r\n- Entering LocalDevVPN's own address in Device IP is caught before the run starts, instead of failing at Connect.\r\n- Wi-Fi is only required for pairing. Installing with a saved pairing file works on cellular.\r\n\r\n## Fixes\r\n- Added new languages, such as Chinese\r\n- Pairing tab no longer fails with \"adapter closed\" after sitting idle, it re-establishes the device link first.\r\n- The tunnel/Wi-Fi poll no longer redraws the UI twice a second.\r\n- Large builds are mapped rather than read into memory whole during upload.\r\n- The activity log is capped at 2000 lines.\r\n- Removed the copy button from the code since it can't be pasted into the settings app, meaning it was useless\r\n\r\n**Full changelog:** https://github.com/FrizzleM/SideInstaller/compare/v0.6.5...v0.7.0"
+        },
+        {
+          "version": "0.6.5",
+          "date": "2026-07-21T18:23:55Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.6.5/SideInstaller.ipa",
+          "size": 7581370,
+          "localizedDescription": "- Fixed urgent heartbeat bug\r\n- Improved translations"
+        },
+        {
+          "version": "0.6.4",
+          "date": "2026-07-21T17:07:22Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.6.4/SideInstaller.ipa",
+          "size": 7581179,
+          "localizedDescription": "Fixed an urgent bug caused by translations"
+        },
+        {
+          "version": "0.6.3",
+          "date": "2026-07-21T14:46:53Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.6.3/SideInstaller.ipa",
+          "size": 7581349,
+          "localizedDescription": "- Added Spanish, Vietnamese, Italian, and French languages"
+        },
+        {
+          "version": "0.6.2",
+          "date": "2026-07-19T15:46:20Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.6.2/SideInstaller.ipa",
+          "size": 7554853,
+          "localizedDescription": "- Added a stable/nightly release selector"
+        },
+        {
+          "version": "0.6.1",
+          "date": "2026-07-09T13:06:19Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.6.1/SideInstaller.ipa",
+          "size": 7546083,
+          "localizedDescription": "Fixed a bug with the check for updates"
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-07-09T12:57:41Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.6.0/SideInstaller.ipa",
+          "size": 7546033,
+          "localizedDescription": "- Fixed a few tab transitioning bugs\r\n- Moved the .ipa downloads to the app's settings \r\n- Added a welcome screen with the necessity to accept the TOS"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-07-03T12:13:21Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.5.0/SideInstaller.ipa",
+          "size": 7540187,
+          "localizedDescription": "# New feature: Pairing\r\nUsers can now extract their pairing file fully on device on SideInstaller. Once that is done, they can either export it as a raw file or insert it directly into the apps that can use it (StikDebug, Feather, Livecontainer, ect.)\r\n\r\n<img width=\"292\" height=\"588\" alt=\"76728520-7438-467F-BA2C-5C766445F353_4_5005_c\" src=\"https://github.com/user-attachments/assets/fbd2a4d4-5a10-451d-a25b-afdb49cc05c2\" />\r\n\r\n# Other changes\r\n- New UI\r\n- New installable app: StikDebug\r\n- Fixed error \"Developer error 8220: Your team has no devices from which to generate a provisioning profile.\"\r\n- App now checks for updates and notifies user when there is one\r\n- App now better explains how to revoke a certificate if the user reaches their 3 cert limit\r\n- The app to install is now selected with a dropdown menu\r\n"
+        },
+        {
+          "version": "0.2.6",
+          "date": "2026-06-28T13:47:22Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.2.6/SideInstaller.ipa",
+          "size": 7474250,
+          "localizedDescription": "- Added Discord, GitHub and Ko-Fi URLs to the settings page"
+        },
+        {
+          "version": "0.2.5",
+          "date": "2026-06-23T12:54:07Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.2.5/SideInstaller.ipa",
+          "size": 7467575,
+          "localizedDescription": "- App is now compatible with devices that do not have developer mode on\r\n- If the above condition is true, the app will autonomously register the account to Apple's developer program\r\n- This is done autonomously, no user interaction required"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-06-23T10:19:07Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.2.0/SideInstaller.ipa",
+          "size": 7456091,
+          "localizedDescription": "- Remade UI \r\n- Fixed most bugs found in v0.1.0\r\n- Added \"downloads\" that lets the user delete the downloaded ipa files."
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-06-22T11:33:44Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v0.1.0/SideInstaller.ipa",
+          "size": 7073668,
+          "localizedDescription": "Beta phase. Will be unstable."
+        }
+      ]
+    },
+    {
       "name": "JavDB 外部播放版",
       "bundleIdentifier": "com.javdb6.com",
       "developerName": "SXIE",
