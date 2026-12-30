@@ -9,6 +9,7 @@ description, icon, etc.) are preserved.
 """
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 
@@ -40,6 +41,13 @@ APPS = [
         "bundleIdentifier": "com.frizzlem.sideinstaller",
         "icon": "sideinstaller.png",
     },
+    {
+        "upstream": "kolbicz/Cyanide-terminus",
+        "bundleIdentifier": "com.zeroxjf.ios-cyanide1",
+        "icon": "cyanide.png",
+        # 上游 tag 是 beta-7 这类名字，真实版本号在 IPA 文件名里（Cyanide-2.0.9-beta7.ipa）
+        "versionRegex": r"Cyanide-(\d+\.\d+\.\d+)",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
@@ -70,7 +78,8 @@ def api(url, attempts=5):
     raise last
 
 
-def fetch_versions(upstream):
+def fetch_versions(cfg):
+    upstream = cfg["upstream"]
     try:
         releases = api("https://api.github.com/repos/%s/releases?per_page=100" % upstream)
     except urllib.error.HTTPError as e:
@@ -84,8 +93,13 @@ def fetch_versions(upstream):
         for asset in rel.get("assets", []):
             if not asset.get("name", "").lower().endswith(".ipa"):
                 continue
+            ver = rel["tag_name"].lstrip("v")
+            if cfg.get("versionRegex"):
+                m = re.search(cfg["versionRegex"], asset.get("name", ""))
+                if m:
+                    ver = m.group(1)
             versions.append({
-                "version": rel["tag_name"].lstrip("v"),
+                "version": ver,
                 "date": date,
                 "downloadURL": asset["browser_download_url"],
                 "size": asset["size"],
@@ -100,7 +114,7 @@ def main():
         data = json.load(f)
 
     for cfg in APPS:
-        versions = fetch_versions(cfg["upstream"])
+        versions = fetch_versions(cfg)
         if versions is None:
             continue  # upstream unavailable, keep existing versions
         if not versions:
