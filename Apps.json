@@ -1359,6 +1359,23 @@
       ]
     },
     {
+      "name": "WorkBuddy 本机服务",
+      "bundleIdentifier": "wb.api.local",
+      "developerName": "WorkBuddy2API",
+      "subtitle": "把 WorkBuddy 账号变成本机 OpenAI / Anthropic 兼容 API 网关",
+      "localizedDescription": "WorkBuddy 本机服务（WorkBuddy2API iOS 版）：把 WorkBuddy 账号变成本机可用的 OpenAI / Anthropic 兼容 API 网关，内置 Web 管理面板（/panel），默认监听 127.0.0.1:7863，提供 /healthz、账号池、用量统计等功能。最低系统 iOS 15.0，仅 arm64。IPA 未签名，需用 SideStore / SideKite / LiveContainer 重签安装。此条目为用户提供的单版本本地 IPA，没有公开上游 Release，不会自动跟随发版。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/workbuddy.png",
+      "versions": [
+        {
+          "version": "0.5.7",
+          "date": "2026-12-30T03:27:44Z",
+          "downloadURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/ipa/WorkBuddy-0.5.7-b22-lc.ipa",
+          "size": 6097824,
+          "localizedDescription": "WorkBuddy 本机服务 0.5.7 (b22)：WorkBuddy2API 的 iOS 本机构建，把 WorkBuddy 账号转成 OpenAI / Anthropic 兼容 API（127.0.0.1:7863），带 Web 管理面板 /panel 与 /healthz；最低 iOS 15.0，未签名需重签。"
+        }
+      ]
+    },
+    {
       "name": "JavDB 外部播放版",
       "bundleIdentifier": "com.javdb6.com",
       "developerName": "SXIE",
