@@ -1463,6 +1463,72 @@
       ]
     },
     {
+      "name": "PlayBox",
+      "bundleIdentifier": "com.blmay.playbox",
+      "developerName": "MartyrsBlog",
+      "subtitle": "多源浏览与视频播放（iOS 15+）",
+      "localizedDescription": "PlayBox：多源浏览与视频播放客户端（Flutter，iOS 15+，iPhone / iPad），支持多源浏览、搜索、收藏、播放器、青少年模式等。官方安装页 https://martyrsblog.github.io/playbox/ 提供订阅源 https://martyrsblog.github.io/playbox/altsource.json 与 LCSign 源；此条目直接引用官方 GitHub Releases 的未签名 IPA，未重打包、未重签，需用 SideStore / AltStore / LCSign 自签安装，以后上游发新版由 workflow 自动同步。⚠️ 上游 README 声明：应用源码私有，仅用于技术研究与学习交流，禁止在中国境内使用、下载、安装、运行或传播；使用者需自行确认并遵守所在地法律法规及平台条款。",
+      "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/playbox.png",
+      "versions": [
+        {
+          "version": "1.6.0",
+          "date": "2026-12-29T14:55:06Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.6.0/PlayBox-1.6.0-13-unsigned.ipa",
+          "size": 10979527,
+          "localizedDescription": "修复已知问题"
+        },
+        {
+          "version": "1.5.2",
+          "date": "2026-12-24T21:48:33Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.5.2/PlayBox-1.5.2-12-unsigned.ipa",
+          "size": 10815183,
+          "localizedDescription": "修复已知问题"
+        },
+        {
+          "version": "1.5.1",
+          "date": "2026-12-24T21:18:34Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.5.1/PlayBox-1.5.1-11-unsigned.ipa",
+          "size": 10814718,
+          "localizedDescription": "修复已知问题"
+        },
+        {
+          "version": "1.5.0",
+          "date": "2026-12-24T16:08:35Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.5.0/PlayBox-1.5.0-10-unsigned.ipa",
+          "size": 10739733,
+          "localizedDescription": "修复已知问题"
+        },
+        {
+          "version": "1.4.0",
+          "date": "2026-12-23T19:35:30Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.4.0/PlayBox-1.4.0-9-unsigned.ipa",
+          "size": 11777485,
+          "localizedDescription": "修复已知问题"
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-23T17:44:18Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.3.0/PlayBox-1.3.0-8-unsigned.ipa",
+          "size": 11757372,
+          "localizedDescription": "修复已知问题"
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-22T16:02:29Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.2.1/PlayBox-1.2.1-7-unsigned.ipa",
+          "size": 11033819,
+          "localizedDescription": "修复已知问题"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-22T07:16:54Z",
+          "downloadURL": "https://github.com/MartyrsBlog/playbox/releases/download/v1.2.0/PlayBox-1.2.0-6-unsigned.ipa",
+          "size": 10720166,
+          "localizedDescription": "修复已知问题"
+        }
+      ]
+    },
+    {
       "name": "JavDB 外部播放版",
       "bundleIdentifier": "com.javdb6.com",
       "developerName": "SXIE",
