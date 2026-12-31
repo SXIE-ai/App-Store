@@ -48,6 +48,11 @@ APPS = [
         # 上游 tag 是 beta-7 这类名字，真实版本号在 IPA 文件名里（Cyanide-2.0.9-beta7.ipa）
         "versionRegex": r"Cyanide-(\d+\.\d+\.\d+)",
     },
+    {
+        "upstream": "MartyrsBlog/playbox",
+        "bundleIdentifier": "com.blmay.playbox",
+        "icon": "playbox.png",
+    },
 ]
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(
