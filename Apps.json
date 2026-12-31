@@ -9,18 +9,18 @@
       "developerName": "soci-art",
       "versions": [
         {
-          "version": "1.1.0-build8",
-          "date": "2026-12-30T15:48:09Z",
-          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build8/3uFPSync-iOS-1.1.0-build8-unsigned.ipa",
-          "size": 9883945,
-          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build8.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n## 修复内容\n\n- 修复 iOS 15/16 开启 LocalDevVPN 后仍显示「隧道未连接」、安装阶段 0 报「无法连接配对端口 10.7.0.1:62078」的问题\n- 修复 iOS 15/16 点击「设备授权 / 重新授权」后 App 闪退的问题（issue #18）\n- 修复 iOS 15/16 安装流程结束时报错退出的问题\n- 修复 iOS 15/16 授权时提示「响应包被截断」导致授权失败的问题（issue #18）\n- 修复 iOS 15/16 授权时提示「无法取得 SecIdentity」导致授权失败的问题（issue #18）\n- 修复 iOS 15/16 classic ATC 在 TLS 握手后被设备立即关闭、发送 RequestingSync 超时的问题（issue #18）\n- iOS 15/16 安装阶段增加超时，不再无限等待\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍在真机验证中\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build8-unsigned.ipa`，build 8）：\n`ccb62a90323de7495dbe83bbf8f9a35863953a4169bbe2488760d4d314e59c24`\n"
+          "version": "1.1.0-build10",
+          "date": "2026-12-31T06:09:14Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build10/3uFPSync-iOS-1.1.0-build10-unsigned.ipa",
+          "size": 9892501,
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build10.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n## 修复内容\n\n- 修复 iOS 15/16 开启 LocalDevVPN 后仍显示「隧道未连接」、安装阶段 0 报「无法连接配对端口 10.7.0.1:62078」的问题\n- 修复 iOS 15/16 点击「设备授权 / 重新授权」后 App 闪退的问题（issue #18）\n- 修复 iOS 15/16 安装流程结束时报错退出的问题\n- 修复 iOS 15/16 授权时提示「响应包被截断」导致授权失败的问题（issue #18）\n- 修复 iOS 15/16 授权时提示「无法取得 SecIdentity」导致授权失败的问题（issue #18）\n- 修复 iOS 15/16 classic ATC 在 TLS 握手后被设备立即关闭、发送 RequestingSync 超时的问题（issue #18）\n- 修复 iOS 15/16 首次授权时闪退的问题（issue #18）\n- 修复 iOS 15/16 网络 lockdown 下服务连接在 TLS 握手后被设备立即断开（缺少 heartbeat 会话）导致授权、安装失败的问题（issue #18）\n- iOS 15/16 安装阶段增加超时，不再无限等待\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍在真机验证中\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build10-unsigned.ipa`，build 10）：\n`50bb4fce137471c0b192ff34e5fa050c7002415108b3fb269ff4be96695f37e6`\n"
         },
         {
           "version": "1.1.0",
           "date": "2026-12-29T09:43:28Z",
           "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
           "size": 9889565,
-          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> iOS 15/16 系统如果遇到问题，请更新到[预发行版本](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0-build8)。\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`\n"
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> iOS 15/16 系统如果遇到问题，请更新到[预发行版本](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0-build10)。\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`\n"
         },
         {
           "version": "1.0.9",
@@ -164,6 +164,13 @@
       "localizedDescription": "pxx917144686/APP 的 iOS 应用发布。仓库说明：未完待续~ 不是最终版本~（To be continued, not the final version）。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
+        {
+          "version": "3.3.9",
+          "date": "2026-12-31T08:32:46Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.9/APP_3.3.9.ipa",
+          "size": 69427040,
+          "localizedDescription": "```js\r\n\r\n1.修改：找了找 bug\r\n2.改进：Rust下载器，修改了lib.rs文件\r\n\r\n```"
+        },
         {
           "version": "3.3.8",
           "date": "2026-12-30T12:09:07Z",
@@ -856,13 +863,6 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.3.0/APP_2.3.0.ipa",
           "size": 16049053,
           "localizedDescription": "# 修改:\r\n\r\n```js\r\n1.为了兼容iOS15,移除iOS16 特定API ,导致全面修改,移除多个依赖库\r\n\r\n2.调整搜索页面顶部区域\r\n\r\n3.修复证书管理显示,从网格显示改为列表显示\r\n\r\n4.调整Apple ID登录bug, 登录国区,被默认美区,导致下载任务失败\r\n```"
-        },
-        {
-          "version": "2.2.2",
-          "date": "2025-09-17T12:59:42Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.2.2/APP_2.2.2.ipa",
-          "size": 18251372,
-          "localizedDescription": "#修改与新增:\r\n```js\r\n1.新增app购买按钮\r\n2.新增更多官方数据\r\n3.调整Apple ID登录元素\r\n4.强制安装功能生效,移除开关\r\n5.使用最高分辨率 图片, 提升图标显示清晰度\r\n\r\n6.把最低限制从iOS17+ 降低为iOS16\r\n```\r\n---\r\n<!-- 左右排列 -->\r\n<div style=\"display: flex; justify-content: space-evenly; align-items: center; width: 100%; overflow: auto; gap: 40px;\"> <img src=\"https://github.com/user-attachments/assets/5ed8ecd9-52e3-4076-bf32-44630f98157f\" alt=\"Preview\" width=\"300\" />\r\n<img src=\"https://github.com/user-attachments/assets/9834bafa-3c22-4d01-9948-86938795b8ba\" alt=\"Preview\" width=\"300\" />\r\n</div>\r\n\r\n<hr style=\"border: 1px solid #ccc; margin: 20px 0;\">\r\n\r\n"
         }
       ]
     },
