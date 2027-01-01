@@ -165,6 +165,13 @@
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/app.png",
       "versions": [
         {
+          "version": "3.4.0",
+          "date": "2027-01-01T07:40:02Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.4.0/APP_3.4.0.ipa",
+          "size": 69461021,
+          "localizedDescription": "```js\r\n\r\n1.新增：搜索页-搜索结果-显示：版本更新内容+文件大小\r\n\r\n```\r\n<img width=\"1320\" height=\"2357\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dd96127c-cb58-496e-bdfb-c0967641f9d2\" />\r\n<img width=\"1320\" height=\"2720\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d8fa3f80-9802-4c34-badd-f5ab39c5ba93\" />\r\n<img width=\"1320\" height=\"2728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cc4c2d5b-8bc7-4284-89d1-6120a6b54299\" />\r\n"
+        },
+        {
           "version": "3.3.9",
           "date": "2026-12-31T08:32:46Z",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.9/APP_3.3.9.ipa",
@@ -856,13 +863,6 @@
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.3.1/APP_2.3.1.ipa",
           "size": 16052661,
           "localizedDescription": "# 修改:\r\n\r\n### 1.解决证书管理中, 导入证书功能问题"
-        },
-        {
-          "version": "2.3.0",
-          "date": "2025-09-18T03:06:43Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.3.0/APP_2.3.0.ipa",
-          "size": 16049053,
-          "localizedDescription": "# 修改:\r\n\r\n```js\r\n1.为了兼容iOS15,移除iOS16 特定API ,导致全面修改,移除多个依赖库\r\n\r\n2.调整搜索页面顶部区域\r\n\r\n3.修复证书管理显示,从网格显示改为列表显示\r\n\r\n4.调整Apple ID登录bug, 登录国区,被默认美区,导致下载任务失败\r\n```"
         }
       ]
     },
@@ -1013,6 +1013,13 @@
       "localizedDescription": "无需电脑，直接在 iPhone 上安装 SideStore 与 LiveContainer（iOS 27 上完全在设备端完成配对、签名与安装）。由 FrizzleM & Cyberfilo 开发，最低系统 iOS 17.4。IPA 直接指向官方 GitHub Releases，未重打包、未重签；作者提醒仅从官方源 https://sideinstaller.net/ 与 https://github.com/FrizzleM/SideInstaller 获取，谨防仿冒构建。",
       "iconURL": "https://raw.githubusercontent.com/SXIE-ai/App-Store/main/icon/sideinstaller.png",
       "versions": [
+        {
+          "version": "2.7.5",
+          "date": "2027-01-01T11:43:39Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.5/SideInstaller.ipa",
+          "size": 14078940,
+          "localizedDescription": "## v2.7.5: Sign-in gets past Apple's error -20970\n\n### Fixed\n- **Sign-in gets past Apple's error -20970**, \"Your account information was entered incorrectly\". Since 1 January 2027 Apple refuses the serial number SideInstaller 2.7.3 and 2.7.4 signed in with, whatever the address, so your account and your password are fine. SideInstaller now uses another one, as iLoader 2.4.9 does. Apple may ask for a verification code again.\n- **SideStore gets the new number too.** Installing it again with SideInstaller replaces the old one, also in a SideStore you've already opened.\n- With the old number typed by hand in Settings › Anisette Server › Client config, the error now points there.\n\n### Updating from 2.7.2, 2.7.3 or 2.7.4\nThese versions can't sign in to sign their own update until you change the number by hand: open Settings › Anisette Server › Client config, enter `C02000010000` as the serial number, save, and sign in again. Or install 2.7.5 from [sideinstaller.net](https://sideinstaller.net/).\n\nThanks to @Maotechh for the fix (#297).\n"
+        },
         {
           "version": "2.7.4",
           "date": "2026-12-29T17:56:23Z",
